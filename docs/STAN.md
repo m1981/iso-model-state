@@ -1,11 +1,11 @@
 # Stan prac
 
-Nadpisywany na końcu każdej sesji. Zaktualizowano: **2026-10-27**. Model **v0.7 / DEC-PRO-010**. Pakiet korekt przyjęty i zweryfikowany; niezależny przegląd bez otwartych ustaleń blokujących. **E2 v0.7 odebrane przez użytkownika — DEC-PRO-012.** Wykonano E3.1–E3.4. Najnowsze E3.4 sprawdza zgodę na zmianę, wpływ na zależne produkty i wydania; generator, badanie TLC, czułość mutantów i niezależne odtworzenie są ukończone. E3 pozostaje w toku.
+Nadpisywany na końcu każdej sesji. Zaktualizowano: **2026-10-28**. Model **v0.7 / DEC-PRO-010**. Pakiet korekt przyjęty i zweryfikowany; niezależny przegląd bez otwartych ustaleń blokujących. **E2 v0.7 odebrane przez użytkownika — DEC-PRO-012.** Wykonano E3.1–E3.4. Najnowsze E3.4 sprawdza zgodę na zmianę, wpływ na zależne produkty i wydania; generator, badanie TLC, czułość mutantów i niezależne odtworzenie są ukończone. E3 pozostaje w toku.
 
 ## Gdzie jesteśmy
 
 - **Cel:** kontrola kontekstu, zatwierdzeń i skutków zmian we współpracy operatora z agentem; dokument zamiaru `docs/KARTA-CELU-I-ZAKRESU.md`. Plan E2–E5 i DoD zachowane.
-- **Polecenie bieżące:** „wykonaj zgodnie z powyzszym”: wykonanie całego przygotowanego E3.4, z TDD, niezależną wyrocznią, recenzją i commit/push na e3-checks. Nie jest to odbiór E3. Zgody DEC-PRO-012/013 zachowane.
+- **Polecenie bieżące:** U przyjął N1–N3 z powrotem do E3 bezpośrednio po N3 — DEC-PRO-014. Zapisano plan, [rejestr zmian i postępu](registers/n1-n3-changes.yaml) oraz uzasadnienie diagramu logicznego w N2 (§10.3 dokumentu przyrostu). Następny krok A: N1. Rejestr pokazuje N1–N3 jako planned; samo przygotowanie dokumentacji nie zamyka napraw.
 - **Wdrożono:** W04 blokuje późne pytania; T10 zachowuje licznik; W01 ma globalne bramki również przy pustym zakresie; nowe suspect w zakresie cofa ready/reviewed nawet po zmianie spoza zakresu. Accepted pozostaje niezmienne.
 - **Sprawdzenia:** 28/28 przejść i T04 dla pięciu typów; niezależne wyrocznie 16 właściwości S1–S15 (S7a/S7b); 43 próby WIT i 5 regresji korekty, trzy instancje maszyny Hypothesis (zakres podstawowy, bez p1, pusty).
 - **Niezależność:** S14/S15 napisał osobny subagent; drugi rozszerzył sekwencje i atomowość obserwatorów. Końcowy recenzent zbadał repozytorium bez historii tworzenia i zamknął jedyną uwagę dotyczącą brakującej macierzy W01.
@@ -13,8 +13,41 @@ Nadpisywany na końcu każdej sesji. Zaktualizowano: **2026-10-27**. Model **v0.
 - **E3.2 wykonane:** [raport](E3-02-RAPORT.md), [wyrocznia](E3-02-WYROCZNIA.md), [recenzja](reviews/E3-02-WYKONANIE-2026-10-27.md). 433 testy passed, 413 kontroli spójności OK, 31 przebiegów TLC odtworzonych niezależnie; 8 kontekstów, 3 kontrole danych, 8 mutantów z wykonanymi świadkami, 3 osobne monitory historii i zatwierdzenie po dwóch odrzuceniach.
 - **E3.3 wykonane:** [raport](E3-03-RAPORT.md), [wyrocznia](E3-03-WYROCZNIA.md), [recenzja](reviews/E3-03-WYKONANIE-2026-10-27.md). 449 testów passed, 413 kontroli spójności OK, 27 przebiegów TLC odtworzonych niezależnie; baza 83 stany / 298 krawędzi, osiem mutantów z wykonanymi świadkami, osiem kroków PLAN–REQ i dwie odmowy.
 - **E3.4 wykonane:** [raport](E3-04-RAPORT.md), [wyrocznia](E3-04-WYROCZNIA.md), [czułość](E3-04-CZULOSC.md), [recenzja](reviews/E3-04-WYKONANIE-2026-10-27.md). 514 testów passed, 413 kontroli OK; 79 przebiegów TLC odtworzonych niezależnie. Baza 19 797 stanów / 38 340 krawędzi; 60 prób, 34 mutanty, trzy monitory. [Przygotowanie](preparations/e3-04/README.md) zachowane bez zmian.
-- **Następny krok / A:** przygotować mapowanie pozostałych przejść T06–T10/T14 i W/P, w tym pełnego cyklu wydań, przed dalszym generatorem. Potem pełne S/L/F, jawna metoda CTL L1 i OBS. Osobny R ocenia zakres przed kodem; Java/TLC dostępne zgodnie z DEC-PRO-013.
+- **Kontynuacja E3 / A (zachowana w planie):** przygotować mapowanie pozostałych przejść T06–T10/T14 i W/P, w tym pełnego cyklu wydań, przed dalszym generatorem. Potem pełne S/L/F, jawna metoda CTL L1 i OBS. Osobny R ocenia zakres przed kodem; Java/TLC dostępne zgodnie z DEC-PRO-013.
 - **Materiały:** `docs/E2-RAPORT.md`, `docs/reviews/E2-V07-PRZEGLAD-2026-10-26.md`, przyjęty pakiet `model/proposals/e2-hardening.md`. Polecenie `.venv/bin/python scripts/run_e2.py --output artifacts/e2`: 0 = sprawdzenia OK, 1 = niepowodzenie, 2 = błąd raportu. Skrypt nie odczytuje decyzji odbioru; jego status awaiting_acceptance nie jest aktualnym statusem projektu. Odbiór E2 zapisuje DEC-PRO-012.
+
+## Plan działań naprawczych SWE-052/SWE-054 — 2026-10-28
+
+- Dostarczone `SWE-054.txt` przeczytano w całości; sekcje 1–8, 690 linii, jawne braki treści/tabel i ślady redakcyjne. Źródło zachowano bez zmiany. §8.1 dokumentu przyrostu zapisuje hash obu głównych źródeł i ograniczenia ich użycia.
+- Gotowe: macierz wytycznych, diagnoza i hipoteza przyczyn, CA-MI-01–06 z właścicielami i dowodami zamknięcia, profil do opracowania, 12 prób skuteczności, plan N1–N3 oraz warunek zakończenia. Szczegóły w [dokumencie przyrostu](PRZYROST-MODEL-INFORMACJI.md), §8–12. To plan, nie wykonanie napraw, nie gotowy model informacji i nie niezależna recenzja.
+- **Decyzja przyjęta / U:** DEC-PRO-014 — wykonać N1–N3 przed dalszym E3 i wrócić do E3 bezpośrednio po N3. Konkretne zmiany przyjętych zasad nadal wymagają zatwierdzenia przed zastosowaniem; plan nie stanowi ich automatycznej akceptacji.
+- **Następny krok / A:** N1 orientacja i katalog dokumentów; N2 macierz 13 WP i minimalny profil; N3 przykład, niezależna recenzja i propozycja wdrożenia. Zakończyć pakiet i wrócić do E3; bez nowego CLI/API, migracji całej historii, budżetów, terminów i zasobów. Zgoda została udzielona; nie pytać ponownie o rozpoczęcie pakietu.
+- MI-DA03/04 w §12: jeden istniejący dokument planu i jawny stop przed budową narzędzia. Model v0.7, kod i przyjęte dowody bez zmian; nie powtarzano testów niezmienionego wykonawcy.
+
+## Wskazówki SWE-052 dla przyrostu informacji — 2026-10-28
+
+- Na prośbę U przeanalizowano lokalne `../docs/sources/swe052.txt` (§1, §3.1–3.5, §4, §7–8), `npr-full.txt` (§3.12.1, §4.1.5–4.1.7), `nasa-8739-8a.txt` (§3.12.1) i wymaganie SWE-040 z `swe040.txt`. Analiza dotyczy dostarczonych wersji; nie deklaruje aktualności dokumentów NASA ani zgodności naszego projektu z NASA.
+- Rozdzielono wymaganie NPR, wskazówki handbook i własny projekt rozwiązania. Handbook odwołuje się w §7.1 do 8739.8B, lokalny plik standardu jest wersją A — wersji nie traktować jako identycznych. Źródłem zakresu SWE-052 jest tabela §3.12.1, nie dowolny przykład poradnika.
+- Istotne uzupełnienia: wymagania ↔ niezgodności; weryfikacja obejmuje także analizę/przegląd, nie wyłącznie testy; relacje wiele-do-wielu; wymagania pochodne mogą wynikać z decyzji projektowych z uzasadnieniem. Osierocony element wymaga oceny, nie automatycznego usunięcia lub dopisania fikcyjnego wymagania.
+- Rekomendacje A do opracowania: jawny profil relacji i zakres/etap kontroli; pojedynczy zapis krawędzi i widoki odwrotne; oddzielenie nawigacji od kierunkowej analizy wpływu; osobne wyniki i wersje dowodów; rejestr ustaleń z właścicielem, następnym krokiem i dowodem zamknięcia; inwentarz niezależny od rejestru relacji. Obecność relacji nie dowodzi poprawności ani pełnego pokrycia wymagania.
+- Unikać: domyślnego pokrycia wszystkich REQ przez wspólny DES, automatycznego traktowania każdego braku jako błędu funkcji, zakazu cykli w całym wielotypowym grafie, traktowania raportu jako zgody U, automatycznej aktualizacji hashy przeglądu oraz przenoszenia klas i obowiązków bezpieczeństwa NASA bez ustalenia zastosowania.
+- Następny krok / A: włączyć te wskazania do profilu traceability proponowanego przyrostu oraz scenariuszy negatywnych, z jawnym odróżnieniem propozycji od obecnej semantyki v0.7. Nie zmieniono modelu, kodu, DoD ani planu etapów.
+
+## Porównanie traceability — 2026-10-28
+
+- Na prośbę U przeanalizowano lokalne `../docs/sessions` oraz `../byte-brewery/packages/vcs_lite`: instrukcje, implementacje, rejestry, raporty i testy mechanizmów; bez importu sesji i zmian w porównywanych repozytoriach.
+- Wykonano w sessions: check (567 węzłów / 934 relacje, zero błędów), inventory (96 traced / 0 untraced / 105 deferred), readiness oraz 66 testów traceability/inventory/readiness — OK. W vcs_lite: reguły 200–206 bez błędów, macierz zgodna z generatorem; 21 testów OK, jeden test zapisujący TRACE.md celowo pominięty i zastąpiony porównaniem w pamięci. Nie wykonano pełnych testów produktów ani aktualnej bramki verify dla wszystkich ich wymagań.
+- Ocena A: sessions dojrzalsze w zakresie typowanych relacji, aktualności dowodów, jawnego długu i raportu gotowości; vcs_lite prostsze w utrzymaniu, z relacjami w dokumentach/tagach/nazwach testów i Trace modułów. Oba wymagają przeglądu znaczenia relacji i nie stanowią granicy bezpieczeństwa niezaufanego agenta.
+- Ograniczenie zmierzone: sessions impact dla REQ-IMP-009/030/038 daje po 497 z 567 węzłów; implementacja przechodzi wszystkie relacje w obie strony. Nie przenosić tego wprost jako propagacji suspect ani obowiązku zmiany wszystkich pozycji.
+- Rekomendacja do przyrostu informacji (nie decyzja o implementacji): jeden typowany rejestr i pochodne widoki, kontrola aktualności dowodów, osobne braki relacji/testów/funkcji/przeglądu, raport właściciela i następnego kroku; kierunkowe reguły wpływu oraz rejestr statusu dokumentów. Szczegółowe śledzenie każdej funkcji odłożyć do oceny kosztu na pilotażu.
+- Następny krok / A: uwzględnić ustalenia w propozycji minimalnego modelu informacji. Model v0.7 i kolejność E3–E5 pozostają bez zmian.
+
+## Przyrost analityczny modelu informacji — 2026-10-28
+
+- [Rola i proponowana dostawa](PRZYROST-MODEL-INFORMACJI.md): minimalne informacje potrzebne operatorowi do oceny postępu, blokad, decyzji i odbioru. Budżety, harmonogramowanie i zarządzanie zasobami poza pierwszym zakresem.
+- Zapisano propozycję wyniku i kryteriów jego oceny; nie wykonano jeszcze macierzy WP, modelu informacji ani niezależnej recenzji. Model v0.7, kod i dotychczasowe dowody bez zmian.
+- **Następny krok / A:** przygotowanie macierzy WP, minimalnych encji i przykładu oraz oceny wpływu na E3–E5. Zmiana przyjętego zakresu lub kolejności wymaga konkretnej propozycji do decyzji U przed wdrożeniem.
+- Decyzje agenta MI-DA01/02 zapisano w §7 dokumentu przyrostu. Nie nadano numeru E3.5, aby nie utożsamiać analizy informacji użytkowych z dowodzeniem istniejącego modelu.
 
 ## Powrót do celu i przyszłe CLI — DEC-PRO-011
 
@@ -165,6 +198,7 @@ Przyjęta przez DEC-PRO-005. Korekta G3/G6 zatwierdzona przez DEC-PRO-006 nie zm
 | DEC-PRO-011 | Odłożyć dalszy rozwój API do wniosków z E4 i wrócić do zamknięcia E2. Akceptowana przyszła forma narzędzia: CLI z jawnym kontraktem i pomocnymi dla agenta komunikatami pomocy/błędów. Zachować kolejność i DoD E2–E5; nie stanowi odbioru E2, akceptacji AX01–AX06 ani polecenia implementacji CLI teraz. | Użytkownik 2026-10-26: „D1: tal. zanotuj tylko ze akceptuje w prszysloszci narzedzie CLI z jawnym kontraktem i pomocnymi dla agenta komunikatami pomocy, bledu.” | `PLAN.md`, `docs/STAN.md`: kierunek narzędzia, odłożenie API, punkt wznowienia. | `PLAN.md`, `docs/STAN.md`, `docs/KARTA-CELU-I-ZAKRESU.md`, `docs/WSPOLPRACA.md`, `PROMPT-STARTOWY.md`, `docs/E2-RAPORT.md`, `docs/reviews/E2-V07-PRZEGLAD-2026-10-26.md`, `model/process.yaml`, `docs/WLASCIWOSCI.md`, `docs/INTERPRETACJE.md`, `informative/README.md`, `informative/architecture-2026-10-26/process-api-contract-evidence-v2.md`, `informative/architecture-2026-10-26/review-evidence-v2.md`; semantyka modelu i wykonawca bez zmian. |
 | DEC-PRO-012 | Odebrać dostawę E2 v0.7 w zakresie sprawdzeń Pythonowych i przejść do przygotowania E3. Przyjęto ograniczenia: testy i mutanty nie są wyczerpującym dowodem S/L, nie wykonano TLC ani odtworzenia rzeczywistego projektu. Odbiór nie obejmuje API/CLI, całego DoD ani instalacji środowiska. | Użytkownik 2026-10-26: „d1 tak” — odpowiedź na D1 o odbiorze E2. Przedmiot: commit `a0cb7be`, dokładne hashe i dowody w sekcji przygotowania E3.1 powyżej. | `PLAN.md`, `docs/STAN.md`, `README.md`, `docs/E2-RAPORT.md`: status odbioru i punkt wznowienia; `docs/E3-PRZYROST-01.md`, `docs/reviews/E3-01-PRZYGOTOWANIE-2026-10-26.md`: przygotowanie następnego przyrostu. | `PLAN.md`, `docs/STAN.md`, `README.md`, `docs/E2-RAPORT.md`, `docs/E3-PRZYROST-01.md`, `docs/reviews/E3-01-PRZYGOTOWANIE-2026-10-26.md`, `docs/reviews/E2-V07-PRZEGLAD-2026-10-26.md`, `docs/KARTA-CELU-I-ZAKRESU.md`, `docs/WSPOLPRACA.md`, `PROMPT-STARTOWY.md`, `model/process.yaml`, `docs/WLASCIWOSCI.md`, `docs/INTERPRETACJE.md`, `scripts/run_e2.py`, `scripts/check_model.py`; model, kod, testy, mutanty i wcześniejszy raport recenzenta bez zmian. |
 | DEC-PRO-013 | Przyjąć rolę i sposób pracy dla E3.1: pobrać przypięty TLC 1.7.4 lokalnie, używać istniejącej Javy i wykonać lokalny przyrost T03 metodą TDD z niezależnym R. Bez zmiany reguł modelu i bez odbioru całego E3. | Użytkownik: „wejdz w role. zgoda, dalej” — zgoda w sesji rozpoczętej 2026-10-26, domknięcie zapisu 2026-10-27. | `src/isomodel/tla_projection.py`, `src/isomodel/tlc.py`, `scripts/run_e3.py`, nowe testy/fixture E3, `tools/`, `tla/`, mapowanie/raport/recenzje E3.1, `PLAN.md`, `README.md`, `docs/STAN.md`; lokalny JAR w artifacts. | Plan przyrostu i mapowanie, YAML T03, kontekst globalny wykonawcy, wyrocznie/testy, narzędzie i dowody TLC, regresja E2, instrukcja odtworzenia, niezależne recenzje; model i S/L/INT bez zmian. |
+| DEC-PRO-014 | Przyjąć plan ograniczonego pakietu N1–N3 przed kontynuacją E3; bezpośrednio po zamknięciu N3 wrócić do E3. Zgoda na plan nie odbiera pakietu ani nie przyjmuje nowych reguł modelu. Diagram logiczny jako środek wykonania N2: MI-DA05. | Użytkownik 2026-10-28: „Tak jak mowisz wracamy do E3 zaraz po N3.”; polecenie zapisu planu i rejestru zmian. | `PLAN.md`: najbliższa kolejność prac; `docs/PRZYROST-MODEL-INFORMACJI.md`: status i dostawa N2; `docs/STAN.md`: decyzja i wznowienie; `docs/registers/n1-n3-changes.yaml`: rejestr. | `PLAN.md`, `docs/PRZYROST-MODEL-INFORMACJI.md`, `docs/STAN.md`, `docs/WSPOLPRACA.md`, `docs/KARTA-CELU-I-ZAKRESU.md`; v0.7, kod, właściwości i DoD bez zmian. |
 
 
 ## Historia weryfikacji v0.5 i przygotowania propozycji WIT3
@@ -249,6 +283,8 @@ Poniższy opis zachowano historycznie; aktualne uzupełnienia i ograniczenia są
 
 ## Repozytorium
 
+- **Punkt startowy N1–N3:** tag `n1-n3-start` na gałęzi `e3-checks` oznacza zapis przygotowanego planu, DEC-PRO-014, rejestru i materiałów wejściowych przed wykonaniem N1. N1–N3 pozostają planned. Polecenie U 2026-10-28: commit(y) potrzebnych materiałów i tag; bez publikacji zdalnej w tym kroku.
+
 - Użytkownik scalił poprzednią gałąź e1-model do main (PR #1, eceaf0e). Model v0.3 opublikowano na e1-model w 7e4856d; akceptację E1 i pierwszy przyrost E2 na e2-checks w c38a4b7.
 - Bieżąca gałąź: `e3-checks`, utworzona z `e2-checks` po przygotowaniu E3.1 (8a1987e); WIT1 zapisano w 2b830e0, WIT2/WIT4 w 9bfebae, kartę celu w 360a90d. WIT5 i v0.5 zapisano i wypchnięto w e5fc842; propozycję WIT3 zapisano w 7424b73, a przyjęty przyrost v0.6 w ffa68d6. Sprawdzenia i propozycję korekty E2 zapisano w de94da9; przyjęta korekta v0.7 została dostarczona na e2-checks. E3.1 zapisano i wypchnięto w 790b822. E3.2 zapisano i wypchnięto w 1585449. E3.3 zapisano i wypchnięto w 3195a84. Przygotowanie E3.4 zapisano w f728940. Wykonanie E3.4 jest dostarczane na tej samej gałęzi e3-checks. Scalenie do main wymaga osobnej zgody użytkownika.
 
@@ -256,6 +292,8 @@ Poniższy opis zachowano historycznie; aktualne uzupełnienia i ograniczenia są
 
 | Sprawa | Właściciel | Następny krok |
 |---|---|---|
+| Orientacja i status dokumentów | agent | uwzględnić w propozycji przyrostu rejestr roli/statusu dokumentów; przegląd 2026-10-28: 564 pliki śledzone (370 w tla), niejednolite listy wiążących plików (PROMPT-STARTOWY), brak pełnego katalogu statusów; w chwili tego przeglądu nowy dokument przyrostu i architektura były nieśledzone; zapisano je w pakiecie startowym N1–N3 |
+| Pakiet naprawczy N1–N3 / CA-MI-01–06 | agent | DEC-PRO-014 przyjęte; wykonać N1, potem N2 z diagramem logicznym, N3 i wrócić do E3; statusy w docs/registers/n1-n3-changes.yaml |
 | Kierunek architektury API/CLI | agent | po E4 wrócić z oceną potrzeby AX01–AX06 według DEC-PRO-011; teraz bez decyzji U i implementacji API |
 | Pozostałe dowody E3 | agent | mapowanie T06–T10/T14 oraz W/P i pełnego cyklu wydań; następnie pełna relacja, S/L/F i OBS; L1 CTL wymaga jawnej metody |
 | Odbiór E3 | użytkownik | po dostawie całego etapu i niezależnej recenzji; E3.1–E3.4 nie wystarczają do tej bramki |
@@ -267,6 +305,8 @@ Poniższy opis zachowano historycznie; aktualne uzupełnienia i ograniczenia są
 | Porządki w vcs-lite | użytkownik | decyzja, czy i kiedy |
 
 ## Decyzje agenta do podważenia
+
+- 2026-10-28: MI-DA01/02 w `docs/PRZYROST-MODEL-INFORMACJI.md` §7 — odrębny przyrost analityczny i przykład widoku operatora jako część proponowanej dostawy.
 
 - 2026-10-27 (wykonanie E3.4): E3-DA19–21 w `docs/E3-04-RAPORT.md`; obserwacja granic, izolowany cache AST oraz osobna czułość mutantów i monitorów.
 

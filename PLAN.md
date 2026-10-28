@@ -38,6 +38,12 @@ Kolejność jest ścisła: bez zgody na E1 nie piszemy kodu, bo kod i dowody wyw
 
 Stan etapów: E1 przyjęty jako podstawa E2 przez DEC-PRO-005 (2026-10-24); E2: dostawa v0.7 odebrana przez użytkownika — DEC-PRO-012 (2026-10-26, „d1 tak”), na podstawie docs/E2-RAPORT.md i docs/reviews/E2-V07-PRZEGLAD-2026-10-26.md. E3: wykonane E3.1–E3.4. Najnowsze E3.4 bada zgodę na zmianę, wpływ na zależne produkty i wydania: 514 testów passed, 413 kontroli spójności, 79 przebiegów TLC odtworzonych niezależnie, 34 mutanty z pełnymi świadkami. [Wynik i granice](docs/E3-04-RAPORT.md), [instrukcja](tla/README.md). Zgoda na narzędzie: DEC-PRO-013. E3 pozostaje w toku: dalej mapowanie pozostałych przejść T06–T10/T14 oraz W/P, pełna relacja, S/L przy F, jawna metoda CTL L1 i OBS. Odbiór całego E3 pozostaje przyszłą bramką; poprawny wycinek nie dowodzi wszystkich G/S/L.
 
+## Ograniczony pakiet N1–N3 przed kontynuacją E3
+
+DEC-PRO-014 (2026-10-28): użytkownik przyjął N1 — orientacja w dokumentach, N2 — minimalny model informacji z diagramem logicznym, N3 — przykład, sprawdzenia i niezależny przegląd. [Plan i kryteria zakończenia](docs/PRZYROST-MODEL-INFORMACJI.md#11-plan-wykonania-i-wpływ-na-roadmapę), [rejestr zmian i postępu](docs/registers/n1-n3-changes.yaml).
+
+**Bezpośrednio po zamknięciu N3 wracamy do E3:** mapowanie T06–T10/T14 i W/P, pełna relacja, S/L/F, metoda CTL L1 i OBS. Nie dodajemy N4. Pakiet nie zmienia modelu v0.7, DoD ani odbioru E2, nie obejmuje implementacji CLI/API. Odbiór pakietu należy do U; nowe ustalenie blokujące przyjętą regułę wymaga osobnej decyzji, a nie milczącej zmiany planu.
+
 ## Kierunek narzędzia i sposób kolejnych przyrostów
 
 DEC-PRO-011 (2026-10-26): dalszy rozwój API jest odłożony do wniosków z E4. Powrót do bramki E2 wykonano; odbiór zapisała DEC-PRO-012. Dalej E3–E5 w dotychczasowej kolejności. Kontrakt API i recenzje zachowujemy jako materiał do późniejszego wykorzystania; nie są przyjętym zakresem wdrożenia.

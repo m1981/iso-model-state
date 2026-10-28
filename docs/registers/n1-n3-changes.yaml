@@ -1,0 +1,83 @@
+version: 1
+package: N1-N3
+plan: docs/PRZYROST-MODEL-INFORMACJI.md
+authorization:
+  decision: DEC-PRO-014
+  source: docs/STAN.md
+return_to: E3
+start_marker:
+  tag: n1-n3-start
+  meaning: Stan po przyjęciu planu i zapisaniu materiałów, przed wykonaniem N1–N3.
+  branch: e3-checks
+description: >-
+  Rejestr zmian i postępu pakietu. Ścieżki względem katalogu repozytorium.
+  Plan opisuje zakres; ten plik przechowuje bieżące statusy i historię wykonania.
+  Nie zastępuje Git, decyzji U ani modelu process.yaml. Brak dowodu zamknięcia
+  oznacza brak podstaw do uznania działania za zakończone.
+status_policy:
+  planned: Zaplanowane; brak deklaracji wykonania.
+  in_progress: Praca rozpoczęta.
+  awaiting_verification: Wykonano zmianę; jej skuteczność wymaga sprawdzenia.
+  closed: Jest dowód skuteczności i wymagane rozstrzygnięcie.
+  deferred: Odłożone; problem pozostaje otwarty.
+  rejected: Działanie odrzucone; nie oznacza usunięcia problemu.
+steps:
+  N1: {status: planned, owner: A, next_step: Uporządkować orientację i katalog dokumentów.}
+  N2: {status: planned, owner: A, next_step: Po N1 przygotować macierz WP i diagram logiczny z profilem relacji.}
+  N3: {status: planned, owner: A, next_step: Po N2 wykonać przykład i próby oraz niezależny przegląd; przedstawić U wynik.}
+actions:
+  - id: CA-MI-01
+    step: N1
+    status: planned
+    owner: A
+    next_step: Przygotować rozstrzygnięcie hierarchii dokumentów do decyzji U.
+    closure_evidence: []
+  - id: CA-MI-02
+    step: N1
+    status: planned
+    owner: A
+    next_step: Oddzielić aktualne wskazania od historycznych opisów etapów.
+    closure_evidence: []
+  - id: CA-MI-03
+    step: N1
+    status: planned
+    owner: A
+    next_step: Zbudować katalog dokumentów i grup dowodów z klasyfikacją plików roboczych.
+    closure_evidence: []
+  - id: CA-MI-04
+    step: N2
+    status: planned
+    owner: A
+    next_step: Rozpatrzyć 13 WP oraz zadania i postęp; przygotować diagram encji.
+    closure_evidence: []
+  - id: CA-MI-05
+    step: N2
+    status: planned
+    owner: A
+    next_step: Zdefiniować profil relacji i oczekiwania prób; zweryfikować je w N3.
+    closure_evidence: []
+  - id: CA-MI-06
+    step: N3
+    status: planned
+    owner: A
+    next_step: Zweryfikować skuteczność pakietu, przedstawić odbiór U i wrócić do E3.
+    closure_evidence: []
+changes:
+  - id: CHG-MI-001
+    date: '2026-10-28'
+    kind: planning
+    authorization: DEC-PRO-014
+    author: A
+    description: >-
+      Zapisano przyjęcie planu N1–N3 i powrót do E3, dodano diagram logiczny
+      do dostawy N2 oraz rejestr zmian i postępu. Nie wykonano jeszcze N1–N3.
+    files:
+      - PLAN.md
+      - docs/PRZYROST-MODEL-INFORMACJI.md
+      - docs/STAN.md
+      - docs/registers/n1-n3-changes.yaml
+    agent_decision: MI-DA05
+    verification:
+      method: Odczyt YAML, kontrola ID i lokalnych odnośników oraz git diff --check.
+      result: passed
+    closes_actions: []
