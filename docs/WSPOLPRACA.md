@@ -2,7 +2,7 @@
 
 Ten dokument określa, jak agent pracuje i komunikuje się z użytkownikiem. Obowiązuje w każdej sesji i ma pierwszeństwo przed domyślnymi nawykami agenta.
 
-Przeniesiony z szablonu projektu 2026-10-23. W tym repozytorium dokumenty zamiaru to `docs/KARTA-CELU-I-ZAKRESU.md` (DEC-PRO-007), `PLAN.md`, `model/process.yaml`, `docs/WLASCIWOSCI.md`, `docs/INTERPRETACJE.md` i `docs/STAN.md`; pozostałe nazwy plików niżej dotyczą szablonu. Folder `informative/` jest niewiążący: przy sprzeczności rozstrzygają dokumenty zamiaru (`informative/README.md`).
+Przeniesiony z szablonu projektu 2026-10-23. Dokumenty zamiaru i źródła wiążące tego repozytorium wskazuje [wspólny katalog](KATALOG.md#moc-dokumentów), zgodnie z DEC-PRO-015; zachowano dotychczasowy zakres źródeł. Nazwy KARTA-PROJEKTU, SPEC, DESIGN i ui-reference w dalszej części dotyczą szablonu, a nie brakujących obowiązkowo plików tego repozytorium. Folder informative/ pozostaje niewiążący. Katalog nie nadaje dokumentom mocy, a instrukcja startowa jest pochodna wobec źródeł wiążących.
 
 ## Cel
 

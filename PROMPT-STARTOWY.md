@@ -1,6 +1,8 @@
 Kontynuujemy projekt iso-model-state: model stanów produktów pracy według ISO/IEC 29110-5-1-2 (profil Basic) dla pracy użytkownika z agentem LLM, z dowodami poprawności (pytest, Hypothesis, TLA+). Repozytorium: https://github.com/m1981/iso-model-state. Bieżąca gałąź robocza jest wskazana w docs/STAN.md.
 
-Ten plik mówi tylko, co przeczytać i jakie zasady obowiązują. Nie zawiera stanu prac: stan jest wyłącznie w docs/STAN.md.
+Status według DEC-PRO-015: instrukcja operacyjna pochodna wobec [źródeł wiążących](docs/KATALOG.md#moc-dokumentów). Nie ustanawia ani nie zmienia samodzielnie reguł modelu, zakresu, odbiorów i kontraktu współpracy.
+
+Ten plik mówi, co przeczytać i przypomina zasady zapisane w źródłach wiążących. Nie zawiera stanu prac: bieżący punkt wznowienia i decyzje są w docs/STAN.md, a szczegółowe statusy działań N1–N3 w docs/registers/n1-n3-changes.yaml, wskazanym ze STAN.
 
 Zanim cokolwiek zrobisz, przeczytaj w tej kolejności:
 1. docs/WSPOLPRACA.md: kontrakt współpracy (BLUF, jedna decyzja na wiadomość, decyzja zawsze na samym dole, lista eskalacji). Ma pierwszeństwo nad pozostałymi zasadami.

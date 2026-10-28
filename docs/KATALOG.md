@@ -1,0 +1,96 @@
+# Katalog dokumentów i artefaktów projektu
+
+Katalog pomaga ustalić, gdzie jest potrzebna informacja, jaki ma status i czego dotyczy. Jest indeksem opisowym; nie zatwierdza treści ani nie zastępuje decyzji U. Pełna lista plików i przypisań: [artifacts.yaml](registers/artifacts.yaml). Zmiana katalogu nie zmienia modelu procesu.
+
+## Zacznij tutaj
+
+| Potrzeba | Źródło |
+|---|---|
+| Zrozumieć cel i granice | [Karta celu i zakresu](KARTA-CELU-I-ZAKRESU.md) |
+| Wznowić pracę, znaleźć decyzję lub sprawę otwartą | [STAN — bieżący punkt wznowienia](STAN.md) |
+| Sprawdzić etapy, DoD i powrót do E3 | [PLAN](../PLAN.md) |
+| Wykonać N1–N3 i sprawdzić postęp | [Plan pakietu](PRZYROST-MODEL-INFORMACJI.md), [rejestr](registers/n1-n3-changes.yaml) |
+| Rozstrzygnąć regułę współpracy lub eskalacji | [WSPOLPRACA](WSPOLPRACA.md) |
+| Sprawdzić reguły symulacji | [process.yaml](../model/process.yaml), [właściwości](WLASCIWOSCI.md), [interpretacje](INTERPRETACJE.md) |
+| Odtworzyć badania | [README — instrukcje](../README.md), [TLA — instrukcje](../tla/README.md) |
+| Sprawdzić wykonanie i zakres dowodu | Raport danego E2/E3 i wskazany w nim manifest; patrz grupy poniżej. |
+
+## Moc dokumentów
+
+Źródła wiążące według DEC-PRO-015 obejmują: `docs/WSPOLPRACA.md`, `docs/KARTA-CELU-I-ZAKRESU.md`, `PLAN.md`, `model/process.yaml`, `docs/WLASCIWOSCI.md`, `docs/INTERPRETACJE.md`, `docs/STAN.md` wraz z decyzjami DEC-PRO. Kontrakt współpracy ma pierwszeństwo zgodnie z instrukcją startową. Sprzeczność modelu, właściwości i zaakceptowanej decyzji wymaga wyjaśnienia — nie wybieramy automatycznie najnowszego pliku.
+
+**DEC-PRO-015 rozstrzyga CA-MI-01:** [PROMPT-STARTOWY](../PROMPT-STARTOWY.md) jest instrukcją operacyjną pochodną wobec źródeł wiążących. Nadal prowadzi rozpoczęcie sesji, ale nie może sam zmieniać reguł, zakresu ani odbiorów. [Przyjęte rozstrzygnięcie](preparations/n1/authority-proposal.md). Katalog opisuje istniejącą moc dokumentów; nie nadaje jej przez sam wpis.
+
+Plan N1–N3 jest przyjęty w zakresie DEC-PRO-014. Propozycje przyszłych encji i reguł w tym samym dokumencie nie są automatycznie zatwierdzone. Historyczne sekcje STAN również nie stanowią aktualnych poleceń. Informacyjny materiał może być użyteczny i aktualny; „informacyjny” nie znaczy „niepotrzebny”.
+
+## Jak odczytywać katalog
+
+- `authority` określa rolę: `binding` — źródło wiążące; `scoped` — zakres przyjęty konkretną decyzją; `record` — zapis wykonania/statusu; `operational` — instrukcja pochodna; `disputed` — otwarta sprzeczność; pozostałe role to informacja, źródło zewnętrzne, kod, konfiguracja, weryfikacja lub dowód.
+- `status` określa cykl życia: `maintained` — utrzymywany dokument/kod, `snapshot` — zapis konkretnego przedmiotu, `historical` — dawna podstawa, `superseded` — wskazany następca, `deferred` — odłożona propozycja, `working` — praca w toku, `mixed` — treść o różnych statusach z opisanym rozdziałem. Żaden z nich nie znaczy „aktualne testy przeszły”.
+- `basis` wyjaśnia wersję/przedmiot lub źródło decyzji. `successor` wskazuje następcę, nie każe usuwać historii. `owner: A` wskazuje opiekuna katalogowania, nie autora wszystkich plików ani uprawnienie do odbioru.
+- Stan Git jest oddzielny: plik śledzony może być propozycją, a nieśledzony — wartościową pracą roboczą. Przy dodaniu pliku trzeba jawnie przypisać go do grupy; brak szerokich wzorców automatycznie akceptujących nową zawartość.
+
+## Grupy plików
+
+Tabela jest widokiem `docs/registers/artifacts.yaml`. Pełne członkostwo grup jest zapisane tam przez dokładne ścieżki. W archiwach `.tar.gz`/`.gz` katalogujemy plik archiwum; jego zawartość opisują manifesty, nie osobne wpisy tego katalogu.
+
+| Grupa | Plików | Przeznaczenie | Moc / status | Podstawa |
+|---|---:|---|---|---|
+| [collaboration](../docs/WSPOLPRACA.md) | 1 | Kontrakt współpracy i eskalacji. | binding / maintained | Dokument kontraktu; pierwszeństwo określa PROMPT-STARTOWY. |
+| [intent](../docs/KARTA-CELU-I-ZAKRESU.md) | 1 | Cel użytkowy, granice i kryteria sukcesu. | binding / maintained | DEC-PRO-007 |
+| [plan](../PLAN.md) | 1 | Etapy, DoD i uzgodniona kolejność prac. | binding / maintained | DEC-PRO-001/011/014 |
+| [model](../model/process.yaml) | 1 | Obowiązujące reguły automatu, aktorzy i instancja badania. | binding / maintained | v0.7 / DEC-PRO-010 |
+| [properties](../docs/WLASCIWOSCI.md) | 1 | Właściwości, założenia i świadkowie do sprawdzenia. | binding / maintained | DEC-PRO-005–010 |
+| [interpretations](../docs/INTERPRETACJE.md) | 1 | Rozstrzygnięcia interpretacyjne dla modelu. | binding / maintained | INT i przypisane decyzje DEC-PRO |
+| [state](../docs/STAN.md) | 1 | Bieżący punkt wznowienia, decyzje i oznaczona historia. | binding / maintained | Status sekcji jest istotny: historia nie stanowi aktualnego polecenia. |
+| [entry](../PROMPT-STARTOWY.md) | 1 | Kolejność wejścia do sesji i operacyjne wskazówki. | operational / maintained | DEC-PRO-015: instrukcja pochodna wobec źródeł wiążących; nie ustanawia nowych zasad. |
+| [readme](../README.md) | 1 | Główne wejście i instrukcje użycia. | informative / maintained | Wejście i opis projektu; katalog opisuje moc dokumentów zgodnie z DEC-PRO-015. |
+| [increment](../docs/PRZYROST-MODEL-INFORMACJI.md) | 1 | Przyjęty plan N1–N3, analiza źródeł i propozycje przyszłego modelu. | scoped / mixed | DEC-PRO-014 przyjmuje zakres/kolejność; nie przyjmuje nieopracowanej semantyki modelu informacji. |
+| [change-register](../docs/registers/n1-n3-changes.yaml) | 1 | Statusy działań i historia zmian N1–N3. | record / maintained | Decyzje U są w STAN; rejestr nie nadaje zgody. |
+| [source054](../SWE-054.txt) | 1 | Dostarczona kopia źródła analizy SWE-054, z brakami redakcyjnymi. | external_source / snapshot | SHA-256 i granice kopii w dokumencie przyrostu §8.1; nie obowiązek NASA dla projektu. |
+| [e2-report](../docs/E2-RAPORT.md) | 1 | Raport odebranej dostawy E2; historyczny wynik sprzed podpisu i adnotacja odbioru. | evidence / snapshot | v0.7 / DEC-PRO-012; nie wynik nowych uruchomień. |
+| [e3-preparation](../docs/E3-PRZYROST-01.md) | 1 | Historyczne przygotowanie pierwszego badania TLA+. | informative / historical | E3.1 wykonane; instrukcje pobrania nie są nowym zleceniem. |
+| [e3-01-docs](../docs/E3-01-MAPOWANIE.md) | 2 | Mapowanie, oczekiwania i raport wycinka E3.1; czytać nazwy MAPOWANIE/WYROCZNIA/RAPORT jako role, nie kolejne zamienniki. | evidence / snapshot | Przedmiot i hashe: docs/E3-01-RAPORT.md; nie dowód całego E3. |
+| [e3-02-docs](../docs/E3-02-MAPOWANIE.md) | 3 | Mapowanie, oczekiwania i raport wycinka E3.2; czytać nazwy MAPOWANIE/WYROCZNIA/RAPORT jako role, nie kolejne zamienniki. | evidence / snapshot | Przedmiot i hashe: docs/E3-02-RAPORT.md; nie dowód całego E3. |
+| [e3-03-docs](../docs/E3-03-MAPOWANIE.md) | 3 | Mapowanie, oczekiwania i raport wycinka E3.3; czytać nazwy MAPOWANIE/WYROCZNIA/RAPORT jako role, nie kolejne zamienniki. | evidence / snapshot | Przedmiot i hashe: docs/E3-03-RAPORT.md; nie dowód całego E3. |
+| [e3-04-docs](../docs/E3-04-CZULOSC.md) | 4 | Mapowanie, oczekiwania i raport wycinka E3.4; czytać nazwy MAPOWANIE/WYROCZNIA/RAPORT jako role, nie kolejne zamienniki. | evidence / snapshot | Przedmiot i hashe: docs/E3-04-RAPORT.md; nie dowód całego E3. |
+| [e2-early-review](../docs/reviews/E2-AUDYT-2026-10-26.md) | 2 | Historyczne ustalenia przeglądów przed końcową dostawą v0.7. | evidence / historical | Nie aktualna lista otwartych ustaleń. |
+| [e2-final-review](../docs/reviews/E2-V07-PRZEGLAD-2026-10-26.md) | 1 | Niezależna recenzja dostawy E2 v0.7. | evidence / snapshot | Przedmiot recenzji identyfikują jej hashe i DEC-PRO-012. |
+| [e3-reviews](../docs/reviews/E3-01-MAPOWANIE-2026-10-26.md) | 9 | Recenzje mapowania, przygotowania i wykonania poszczególnych wycinków E3. | evidence / snapshot | Zakres i etap podane w nazwie i treści; recenzja nie jest podpisem U. |
+| [e3-preparation-evidence](../docs/preparations/e3-04/README.md) | 11 | Historyczne dane, skrypt i dowody przygotowania E3.4. | evidence / snapshot | docs/preparations/e3-04/manifest.json; nie modyfikować dla bieżących wyników. |
+| [examples](../examples/questions/README.md) | 9 | Instrukcje i zapisane raporty WIT1–WIT5. | evidence / mixed | README to instrukcje; report to konkretny przebieg symulacji, nie rzeczywisty odbiór projektu. |
+| [informative-index](../informative/README.md) | 1 | Indeks materiałów informacyjnych i istniejąca reguła pierwszeństwa. | informative / maintained | Indeks utrzymywany; datowane materiały pozostają migawkami. DEC-PRO-015. |
+| [old-charter](../informative/KARTA-CELU-I-ZAKRESU-2026-10-24.md) | 1 | Historyczna propozycja karty celu. | informative / superseded | DEC-PRO-007 |
+| [old-roadmap](../informative/ROADMAPA-2026-10-24.md) | 1 | Historyczna propozycja kolejności dostaw. | informative / historical | Nie bieżący plan. |
+| [api-v1](../informative/architecture-2026-10-26/process-api-contract.md) | 2 | Pierwsza propozycja API i jej recenzja; zachowane jako historia. | informative / superseded | API odłożone przez DEC-PRO-011. |
+| [api-proposal](../informative/architecture-2026-10-26/example-scenario.json) | 4 | Propozycja API rewizji 2, recenzja i przykład/projekcja; nie implementacja API. | informative / deferred | DEC-PRO-011; verification.json dotyczy opisanej projekcji, nie przyszłego API. |
+| [architecture](../informative/architektura-2026-10-27/README.md) | 14 | Objaśnienia architektury i wyjścia py-diagram dla kodu bd98862. | informative / snapshot | Widoki klas nie są pełnym modelem procesu; token to inwentarz kodu. Wersja generatora nieprzypięta. |
+| [interviews](../informative/retrospektywa-vcs-lite-2026-10-26/PLAN.md) | 17 | Zapis i dowody wywiadów z agentami vcs-lite. | informative / snapshot | Drugi wywiad ma trzy rundy; czwarta zachowana jako pytanie, nie odpowiedź. |
+| [template](../informative/szablon-projektu/PROMPT-STARTOWY.md) | 12 | Historyczny szablon dla przyszłego E5; jego instrukcje dotyczą projektu wzorcowego. | informative / snapshot | Nie obowiązujące reguły tego repozytorium. |
+| [visuals04](../informative/WIZUALIZACJA-2026-10-24.md) | 7 | Diagramy i przewodnik modelu v0.4. | informative / snapshot | Nie aktualne odwzorowanie v0.7. |
+| [informative-history](../informative/NORMA.md) | 3 | Materiały założycielskie, wskazanie normy i historyczny przegląd vcs-lite. | informative / snapshot | Daty i zakres w nagłówkach; nie aktualny plan. |
+| [model-proposals](../model/proposals/change-authorization.md) | 10 | Przyjęte historyczne propozycje i diagnostyki poprzednich modeli. | informative / historical | Źródło aktualnych reguł: model/process.yaml. Diagnostyki odtwarzają także dawne luki. |
+| [runtime](../src/isomodel/__init__.py) | 18 | Bieżący wykonawca, parser, kontrola właściwości i translatory badań. | implementation / maintained | Kod nie ustanawia nowych reguł; zgodność badają testy i manifesty. |
+| [tests](../tests/conftest.py) | 41 | Bieżące testy, fixture i wyrocznie. | verification / maintained | Istnienie testu nie jest dowodem aktualnego wykonania. |
+| [mutants](../mutants/e2_hardening.json) | 9 | Celowo naruszające reguły dane do oceny czułości sprawdzeń. | verification / maintained | Nie modele dopuszczone do prowadzenia projektu; część nazw zachowuje historyczne przypadki. |
+| [scripts](../scripts/check_model.py) | 9 | Lokalne skrypty badań i generowania raportów/widoków. | implementation / maintained | Kod wyjścia nie oznacza odbioru U; ograniczenia w instrukcjach. |
+| [tla-instructions](../tla/README.md) | 1 | Instrukcje narzędzi i odtworzenia badań. | informative / maintained | Raporty i manifesty identyfikują konkretne wyniki. |
+| [tla-e3-01](../tla/e3-01/evidence.json) | 65 | Archiwum dowodów E3.1: logi, modele, dane i wyniki autora/recenzenta. | evidence / snapshot | tla/e3-01/manifest.json; zachować historyczne bajty, nowe próby do artifacts/. |
+| [tla-e3-02](../tla/e3-02/author/acceptance_witness/Loop.cfg) | 264 | Archiwum dowodów E3.2: logi, modele, dane i wyniki autora/recenzenta. | evidence / snapshot | tla/e3-02/manifest.json; zachować historyczne bajty, nowe próby do artifacts/. |
+| [tla-e3-03](../tla/e3-03/author-summary.md) | 18 | Archiwum dowodów E3.3: logi, modele, dane i wyniki autora/recenzenta. | evidence / snapshot | tla/e3-03/manifest.json; zachować historyczne bajty, nowe próby do artifacts/. |
+| [tla-e3-04](../tla/e3-04/author-final-isolated.log) | 19 | Archiwum dowodów E3.4: logi, modele, dane i wyniki autora/recenzenta. | evidence / snapshot | tla/e3-04/manifest.json; zachować historyczne bajty, nowe próby do artifacts/. |
+| [tla-smoke](../tla/smoke/Good.cfg) | 3 | Przykłady kontroli uruchomienia TLC, poprawny i celowo błędny. | verification / snapshot | Sprawdzenie narzędzia, nie dowód właściwości procesu. |
+| [toolchain](../tools/tla-toolchain.json) | 1 | Przypięte dane narzędzi formalnych. | configuration / maintained | DEC-PRO-013; binaria lokalne w ignorowanym artifacts/. |
+| [environment](../.gitignore) | 3 | Konfiguracja pakietu, zależności i lokalnych wyłączeń Git. | configuration / maintained | Wyłączenie z Git nie jest usunięciem danych; zakres kontroli poniżej. |
+| [n1-catalog](../docs/KATALOG.md) | 2 | Opisowy katalog i przewodnik po plikach; nie nadają mocy dokumentom. | informative / maintained | DEC-PRO-014/015; katalog jest opisowy, nie nadaje mocy dokumentom. |
+| [n1-evidence](../docs/preparations/n1/REPORT.md) | 5 | Kontrola inwentarza N1, jej wynik, propozycja rozstrzygnięcia i raport prac. | evidence / working | Raport rozróżnia otwartą decyzję, wykonanie kontroli i odbiór. |
+
+## Aktualność i kontrola kompletności
+
+Z katalogu głównego: `.venv/bin/python docs/preparations/n1/check_catalog.py`. Kontrola jest tylko do odczytu. Kod 0 oznacza poprawny inwentarz i metadane, 1 — luki/przypisania, 2 — błąd odczytu lub konfiguracji. Otwarte decyzje o mocy są osobnym polem wyniku; kod 0 nie zamyka CA-MI-01 ani nie odbiera N1.
+
+Zakres obejmuje śledzone oraz nieignorowane nieśledzone pliki Git, także brakujące pliki śledzone. Ignorowane `artifacts/`, `.venv/`, cache i egg-info są lokalnymi wynikami/środowiskiem poza katalogiem. Nie deklarujemy ich kompletności ani autorytatywności. Kontrola nie skanuje zewnętrznych repozytoriów. Nie usuwa żadnych danych.
+
+Aktualność dowodu ustala się przez porównanie jego przedmiotu i hashy z ocenianą wersją, nie przez datę pliku lub zielony wynik katalogu. Zapisane raporty pozostają dowodami dawnych uruchomień. Przy zmianie kodu powstaje nowe badanie — nie aktualizujemy starego manifestu, aby wyglądał na bieżący.
+
+Po zmianie członkostwa lub klasyfikacji zaktualizuj rejestr i ten widok, uruchom kontrolę, zapisz przyczynę w rejestrze zmian pakietu. Rozstrzygnięcia dotyczące przyjętych zasad pozostają w DEC-PRO.

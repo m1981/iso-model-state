@@ -4,11 +4,11 @@ Ten folder jest **informacyjny** w sensie norm ISO: wyjaśnia, uzasadnia i przec
 
 ## Reguła pierwszeństwa
 
-1. Wiążące (normatywne) są wyłącznie: `docs/KARTA-CELU-I-ZAKRESU.md` (DEC-PRO-007), `PLAN.md`, `model/process.yaml`, `docs/WLASCIWOSCI.md`, `docs/INTERPRETACJE.md`, `docs/WSPOLPRACA.md`, `docs/STAN.md` i decyzje DEC-PRO-nnn zapisane w `docs/STAN.md`.
+1. Źródła wiążące i ich podstawy wskazuje [wspólny katalog](../docs/KATALOG.md#moc-dokumentów), zgodnie z DEC-PRO-015. Katalog opisuje ich moc, nie nadaje jej. Instrukcja startowa jest pochodną instrukcją operacyjną.
 2. Gdy cokolwiek w `informative/` przeczy dokumentom wiążącym, **rozstrzygają dokumenty wiążące**. Sprzeczność agent zgłasza jako sprawę do poprawienia (w `informative/`), a nie jako powód do zmiany modelu.
 3. Treść z `informative/` staje się wiążąca tylko przez decyzję DEC-PRO-nnn, która przenosi ją do dokumentu wiążącego.
 4. Programy sprawdzające (E2–E5) nie czytają `informative/`: identyfikatory w tym folderze nie są definicjami ani odwołaniami.
-5. Pliki są migawką z daty w nagłówku; nie aktualizujemy ich wstecz, tylko dopisujemy nowe.
+5. Datowane materiały są migawką z daty w nagłówku; nie aktualizujemy ich wstecz, tylko dopisujemy nowe. Ten README jest utrzymywanym indeksem, nie datowaną migawką.
 
 ## Zawartość
 
@@ -24,3 +24,5 @@ Ten folder jest **informacyjny** w sensie norm ISO: wyjaśnia, uzasadnia i przec
 | `KARTA-CELU-I-ZAKRESU-2026-10-24.md` | Historyczna propozycja; przyjęta treść jest w [docs/KARTA-CELU-I-ZAKRESU.md](../docs/KARTA-CELU-I-ZAKRESU.md), DEC-PRO-007 | 2026-10-24 |
 | `retrospektywa-vcs-lite-2026-10-26/wywiad-e5a1/WNIOSKI.md` | [Zweryfikowane wnioski z wywiadu z agentem vcs_lite](retrospektywa-vcs-lite-2026-10-26/wywiad-e5a1/WNIOSKI.md), cztery wymiany, dowody i trzy projekty eksperymentów; bez zmiany modelu | 2026-10-26 |
 | `retrospektywa-vcs-lite-2026-10-26/wywiad-8f641/STATUS.md` | [Drugi wywiad — stan i kontynuacja](retrospektywa-vcs-lite-2026-10-26/wywiad-8f641/STATUS.md): trzy rundy i zweryfikowane ustalenia wstępne; czwarta niewysłana, limit 5h = 100%; oryginał nienaruszony | 2026-10-26 |
+
+Pełny inwentarz, w tym widoki architektury z 2026-10-27, jest w [katalogu](../docs/KATALOG.md). Powyższa tabela stanowi wybór materiałów do czytania, nie kompletną listę plików.

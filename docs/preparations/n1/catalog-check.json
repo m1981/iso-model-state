@@ -1,0 +1,19 @@
+{
+  "tracked": 581,
+  "untracked": [
+    "docs/KATALOG.md",
+    "docs/preparations/n1/REPORT.md",
+    "docs/preparations/n1/authority-proposal.md",
+    "docs/preparations/n1/catalog-check.json",
+    "docs/preparations/n1/check_catalog.py",
+    "docs/registers/artifacts.yaml",
+    "docs/reviews/N1-PRZEGLAD-2026-10-28.md"
+  ],
+  "total": 588,
+  "classified": 588,
+  "groups": 48,
+  "errors": [],
+  "self_checks": 8,
+  "authority_decisions_pending": [],
+  "limitation": "Checks inventory and metadata, not truth, evidence freshness or user acceptance."
+}

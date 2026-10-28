@@ -2,20 +2,13 @@
 
 Projekt rozwija i sprawdza sposób współpracy operatora z agentem: zachowanie kontekstu, kontrolę zatwierdzeń i skutków zmian. [Przyjęta karta celu i zakresu](docs/KARTA-CELU-I-ZAKRESU.md) określa korzyści i pierwsze zastosowanie na jednym rzeczywistym projekcie. Podstawą techniczną jest model stanów produktów pracy według ISO/IEC 29110-5-1-2 (profil Basic), wraz z dowodami poprawności.
 
-Nową sesję z agentem zaczynaj treścią `PROMPT-STARTOWY.md`.
+**Wejście do projektu:** [katalog dokumentów i artefaktów](docs/KATALOG.md) wskazuje przeznaczenie, moc i status plików. Bieżące zadanie i decyzje są w [STAN.md](docs/STAN.md); zakres i kolejność w [PLAN.md](PLAN.md).
 
-## Wiążące (normatywne)
+Nową sesję z agentem zaczynaj treścią [PROMPT-STARTOWY.md](PROMPT-STARTOWY.md). Jest to instrukcja operacyjna pochodna wobec źródeł wiążących (DEC-PRO-015).
 
-| Plik | Zawartość |
-|---|---|
-| `PROMPT-STARTOWY.md` | Wejście do sesji: co czytać, zasady stałe (bez stanu prac) |
-| `docs/KARTA-CELU-I-ZAKRESU.md` | Przyjęty cel użytkowy, zakres pierwszego zastosowania i kryteria sukcesu (DEC-PRO-007) |
-| `PLAN.md` | Cel, Definition of Done, etapy E0–E5, narzędzia, ryzyka |
-| `model/process.yaml` | **Model**: aktorzy, typy produktów, stany, przejścia, warunki, skutki, instancja testowa |
-| `docs/WLASCIWOSCI.md` | Właściwości do udowodnienia: struktura, bezpieczeństwo, żywotność, sprawiedliwość, ścieżki świadkowie |
-| `docs/INTERPRETACJE.md` | Rejestr interpretacji normy (INT): jak rozstrzygamy jej luki i sprzeczności |
-| `docs/STAN.md` | Punkt wznowienia i decyzje DEC-PRO-nnn |
-| `docs/WSPOLPRACA.md` | Kontrakt współpracy użytkownika i agenta |
+## Źródła wiążące
+
+Jedna lista z opisem mocy i podstaw: [katalog — moc dokumentów](docs/KATALOG.md#moc-dokumentów). Katalog jest indeksem opisowym; sam wpis nie zatwierdza treści. Reguły procesu pochodzą z modelu i przyjętych decyzji, a nie z kodu, raportu czy diagramu.
 
 ## Informacyjne (niewiążące)
 
@@ -27,7 +20,7 @@ Identyfikatory tego repozytorium mają prefiks `PRO`.
 
 `uv run --locked pytest -q` instaluje zależności z `uv.lock` w lokalnym `.venv` i uruchamia testy. Wymagany Python 3.12+. Kolejne uruchomienia z dostępną pamięcią pakietów mogą użyć `--offline`. Pełny zestaw obejmuje teraz rzeczywiste TLC: wymaga lokalnego JAR i Javy według [instrukcji E3.1](tla/README.md); brak narzędzia nie pomija testów.
 
-Po korekcie DEC-PRO-006 usunięto wykazane wcześniej luki G3/G6: mutant G3 usuwa wszystkie wyjścia z `deferred`, a każde przejście ma adnotacje ISO, łącznie obejmujące 14 efektów PM/SI. Przyjęte uzasadnienie korekty zachowano w `model/proposals/e2-structure.yaml`; testy czytają model wiążący. Przyrost WIT1 dodaje wykonanie ścieżki, testy bramek i wybrane mutanty. Zielony wynik obecnego zestawu nie oznacza zakończenia E2; aktualny wynik jest w `docs/STAN.md`.
+Po korekcie DEC-PRO-006 usunięto wykazane wcześniej luki G3/G6: mutant G3 usuwa wszystkie wyjścia z `deferred`, a każde przejście ma adnotacje ISO, łącznie obejmujące 14 efektów PM/SI. Przyjęte uzasadnienie korekty zachowano w `model/proposals/e2-structure.yaml`; testy czytają model wiążący. Przyrost WIT1 dodaje wykonanie ścieżki, testy bramek i wybrane mutanty. Sam wynik testów nie jest odbiorem. E2 v0.7 odebrano przez DEC-PRO-012; aktualny stan etapów jest w `docs/STAN.md`.
 
 `src/isomodel/` wczytuje model i wykonuje przyjęte przejścia, w tym uwagi W03/W05. Korpus ma świadków 28/28 przejść; niezależne wyrocznie S1–S15 badają WIT i generowane sekwencje Hypothesis. Projekcja grafu G1/G3 nie dowodzi całej osiągalności ani braku zakleszczeń. Pełne dowody czasowe pozostają w E3.
 
@@ -79,7 +72,7 @@ Starszy skrypt spójności E1: `uv run --locked python scripts/check_model.py`. 
 
 [Instrukcja i diagram przed/po](examples/wit3/README.md) · [Raport wykonania](examples/wit3/report.md) · [Przyjęte uzasadnienie DEC-PRO-009](model/proposals/wit3-replacement.md).
 
-Katalog ma osiem ID, ale początkowy zakres nadal siedem. Rezerwowe r3 pozostaje nieutworzone i poza zakresem w WIT1/WIT2/WIT4/WIT5. Zidentyfikowany kontrprzykład S4 jest zablokowany przez wzmocniony T11; nie jest to dowód całego S4 ani zakończenie E2.
+Katalog ma osiem ID, ale początkowy zakres nadal siedem. Rezerwowe r3 pozostaje nieutworzone i poza zakresem w WIT1/WIT2/WIT4/WIT5. Zidentyfikowany kontrprzykład S4 jest zablokowany przez wzmocniony T11; nie jest to dowód całego S4. Odbiór dostawy E2 zapisuje DEC-PRO-012.
 
 ## Wizualizacja procesu i pakiety wdrożeniowe
 

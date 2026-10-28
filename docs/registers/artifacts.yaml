@@ -1,0 +1,940 @@
+version: 1
+baseline: n1-n3-start
+scope: git ls-files --cached oraz --others --exclude-standard; bez plików ignorowanych i wnętrza archiwów
+ignored_policy: 'artifacts/, .venv/, cache i egg-info: lokalne środowisko/wyniki, nie źródła obowiązujących decyzji;
+  katalog nie dowodzi kompletności danych poza Git.'
+groups:
+- id: collaboration
+  purpose: Kontrakt współpracy i eskalacji.
+  authority: binding
+  status: maintained
+  basis: Dokument kontraktu; pierwszeństwo określa PROMPT-STARTOWY.
+  owner: A
+  files:
+  - docs/WSPOLPRACA.md
+- id: intent
+  purpose: Cel użytkowy, granice i kryteria sukcesu.
+  authority: binding
+  status: maintained
+  basis: DEC-PRO-007
+  owner: A
+  files:
+  - docs/KARTA-CELU-I-ZAKRESU.md
+- id: plan
+  purpose: Etapy, DoD i uzgodniona kolejność prac.
+  authority: binding
+  status: maintained
+  basis: DEC-PRO-001/011/014
+  owner: A
+  files:
+  - PLAN.md
+- id: model
+  purpose: Obowiązujące reguły automatu, aktorzy i instancja badania.
+  authority: binding
+  status: maintained
+  basis: v0.7 / DEC-PRO-010
+  owner: A
+  files:
+  - model/process.yaml
+- id: properties
+  purpose: Właściwości, założenia i świadkowie do sprawdzenia.
+  authority: binding
+  status: maintained
+  basis: DEC-PRO-005–010
+  owner: A
+  files:
+  - docs/WLASCIWOSCI.md
+- id: interpretations
+  purpose: Rozstrzygnięcia interpretacyjne dla modelu.
+  authority: binding
+  status: maintained
+  basis: INT i przypisane decyzje DEC-PRO
+  owner: A
+  files:
+  - docs/INTERPRETACJE.md
+- id: state
+  purpose: Bieżący punkt wznowienia, decyzje i oznaczona historia.
+  authority: binding
+  status: maintained
+  basis: 'Status sekcji jest istotny: historia nie stanowi aktualnego polecenia.'
+  owner: A
+  files:
+  - docs/STAN.md
+- id: entry
+  purpose: Kolejność wejścia do sesji i operacyjne wskazówki.
+  authority: operational
+  status: maintained
+  basis: 'DEC-PRO-015: instrukcja pochodna wobec źródeł wiążących; nie ustanawia nowych zasad.'
+  owner: A
+  files:
+  - PROMPT-STARTOWY.md
+- id: readme
+  purpose: Główne wejście i instrukcje użycia.
+  authority: informative
+  status: maintained
+  basis: Wejście i opis projektu; katalog opisuje moc dokumentów zgodnie z DEC-PRO-015.
+  owner: A
+  files:
+  - README.md
+- id: increment
+  purpose: Przyjęty plan N1–N3, analiza źródeł i propozycje przyszłego modelu.
+  authority: scoped
+  status: mixed
+  basis: DEC-PRO-014 przyjmuje zakres/kolejność; nie przyjmuje nieopracowanej semantyki modelu informacji.
+  owner: A
+  files:
+  - docs/PRZYROST-MODEL-INFORMACJI.md
+- id: change-register
+  purpose: Statusy działań i historia zmian N1–N3.
+  authority: record
+  status: maintained
+  basis: Decyzje U są w STAN; rejestr nie nadaje zgody.
+  owner: A
+  files:
+  - docs/registers/n1-n3-changes.yaml
+- id: source054
+  purpose: Dostarczona kopia źródła analizy SWE-054, z brakami redakcyjnymi.
+  authority: external_source
+  status: snapshot
+  basis: SHA-256 i granice kopii w dokumencie przyrostu §8.1; nie obowiązek NASA dla projektu.
+  owner: A
+  files:
+  - SWE-054.txt
+- id: e2-report
+  purpose: Raport odebranej dostawy E2; historyczny wynik sprzed podpisu i adnotacja odbioru.
+  authority: evidence
+  status: snapshot
+  basis: v0.7 / DEC-PRO-012; nie wynik nowych uruchomień.
+  owner: A
+  files:
+  - docs/E2-RAPORT.md
+- id: e3-preparation
+  purpose: Historyczne przygotowanie pierwszego badania TLA+.
+  authority: informative
+  status: historical
+  basis: E3.1 wykonane; instrukcje pobrania nie są nowym zleceniem.
+  owner: A
+  files:
+  - docs/E3-PRZYROST-01.md
+  successor: docs/E3-01-RAPORT.md
+- id: e3-01-docs
+  purpose: Mapowanie, oczekiwania i raport wycinka E3.1; czytać nazwy MAPOWANIE/WYROCZNIA/RAPORT jako role, nie kolejne
+    zamienniki.
+  authority: evidence
+  status: snapshot
+  basis: 'Przedmiot i hashe: docs/E3-01-RAPORT.md; nie dowód całego E3.'
+  owner: A
+  files:
+  - docs/E3-01-MAPOWANIE.md
+  - docs/E3-01-RAPORT.md
+- id: e3-02-docs
+  purpose: Mapowanie, oczekiwania i raport wycinka E3.2; czytać nazwy MAPOWANIE/WYROCZNIA/RAPORT jako role, nie kolejne
+    zamienniki.
+  authority: evidence
+  status: snapshot
+  basis: 'Przedmiot i hashe: docs/E3-02-RAPORT.md; nie dowód całego E3.'
+  owner: A
+  files:
+  - docs/E3-02-MAPOWANIE.md
+  - docs/E3-02-RAPORT.md
+  - docs/E3-02-WYROCZNIA.md
+- id: e3-03-docs
+  purpose: Mapowanie, oczekiwania i raport wycinka E3.3; czytać nazwy MAPOWANIE/WYROCZNIA/RAPORT jako role, nie kolejne
+    zamienniki.
+  authority: evidence
+  status: snapshot
+  basis: 'Przedmiot i hashe: docs/E3-03-RAPORT.md; nie dowód całego E3.'
+  owner: A
+  files:
+  - docs/E3-03-MAPOWANIE.md
+  - docs/E3-03-RAPORT.md
+  - docs/E3-03-WYROCZNIA.md
+- id: e3-04-docs
+  purpose: Mapowanie, oczekiwania i raport wycinka E3.4; czytać nazwy MAPOWANIE/WYROCZNIA/RAPORT jako role, nie kolejne
+    zamienniki.
+  authority: evidence
+  status: snapshot
+  basis: 'Przedmiot i hashe: docs/E3-04-RAPORT.md; nie dowód całego E3.'
+  owner: A
+  files:
+  - docs/E3-04-CZULOSC.md
+  - docs/E3-04-MAPOWANIE.md
+  - docs/E3-04-RAPORT.md
+  - docs/E3-04-WYROCZNIA.md
+- id: e2-early-review
+  purpose: Historyczne ustalenia przeglądów przed końcową dostawą v0.7.
+  authority: evidence
+  status: historical
+  basis: Nie aktualna lista otwartych ustaleń.
+  owner: A
+  files:
+  - docs/reviews/E2-AUDYT-2026-10-26.md
+  - docs/reviews/E2-PRZEGLAD-2026-10-26.md
+  successor: docs/reviews/E2-V07-PRZEGLAD-2026-10-26.md
+- id: e2-final-review
+  purpose: Niezależna recenzja dostawy E2 v0.7.
+  authority: evidence
+  status: snapshot
+  basis: Przedmiot recenzji identyfikują jej hashe i DEC-PRO-012.
+  owner: A
+  files:
+  - docs/reviews/E2-V07-PRZEGLAD-2026-10-26.md
+- id: e3-reviews
+  purpose: Recenzje mapowania, przygotowania i wykonania poszczególnych wycinków E3.
+  authority: evidence
+  status: snapshot
+  basis: Zakres i etap podane w nazwie i treści; recenzja nie jest podpisem U.
+  owner: A
+  files:
+  - docs/reviews/E3-01-MAPOWANIE-2026-10-26.md
+  - docs/reviews/E3-01-PRZYGOTOWANIE-2026-10-26.md
+  - docs/reviews/E3-01-WYKONANIE-2026-10-27.md
+  - docs/reviews/E3-02-MAPOWANIE-2026-10-27.md
+  - docs/reviews/E3-02-WYKONANIE-2026-10-27.md
+  - docs/reviews/E3-03-MAPOWANIE-2026-10-27.md
+  - docs/reviews/E3-03-WYKONANIE-2026-10-27.md
+  - docs/reviews/E3-04-PRZYGOTOWANIE-2026-10-27.md
+  - docs/reviews/E3-04-WYKONANIE-2026-10-27.md
+- id: e3-preparation-evidence
+  purpose: Historyczne dane, skrypt i dowody przygotowania E3.4.
+  authority: evidence
+  status: snapshot
+  basis: docs/preparations/e3-04/manifest.json; nie modyfikować dla bieżących wyników.
+  owner: A
+  files:
+  - docs/preparations/e3-04/README.md
+  - docs/preparations/e3-04/author-evidence.json.gz
+  - docs/preparations/e3-04/author-summary.json
+  - docs/preparations/e3-04/check_preparation.py
+  - docs/preparations/e3-04/consistency.log
+  - docs/preparations/e3-04/expected-checkpoints.json
+  - docs/preparations/e3-04/manifest.json
+  - docs/preparations/e3-04/refusals.json
+  - docs/preparations/e3-04/reviewer-evidence.json.gz
+  - docs/preparations/e3-04/reviewer-summary.json
+  - docs/preparations/e3-04/scenario.json
+- id: examples
+  purpose: Instrukcje i zapisane raporty WIT1–WIT5.
+  authority: evidence
+  status: mixed
+  basis: README to instrukcje; report to konkretny przebieg symulacji, nie rzeczywisty odbiór projektu.
+  owner: A
+  files:
+  - examples/questions/README.md
+  - examples/questions/wit2-report.md
+  - examples/questions/wit4-report.md
+  - examples/wit1/README.md
+  - examples/wit1/report.md
+  - examples/wit3/README.md
+  - examples/wit3/report.md
+  - examples/wit5/README.md
+  - examples/wit5/report.md
+- id: informative-index
+  purpose: Indeks materiałów informacyjnych i istniejąca reguła pierwszeństwa.
+  authority: informative
+  status: maintained
+  basis: Indeks utrzymywany; datowane materiały pozostają migawkami. DEC-PRO-015.
+  owner: A
+  files:
+  - informative/README.md
+- id: old-charter
+  purpose: Historyczna propozycja karty celu.
+  authority: informative
+  status: superseded
+  basis: DEC-PRO-007
+  owner: A
+  files:
+  - informative/KARTA-CELU-I-ZAKRESU-2026-10-24.md
+  successor: docs/KARTA-CELU-I-ZAKRESU.md
+- id: old-roadmap
+  purpose: Historyczna propozycja kolejności dostaw.
+  authority: informative
+  status: historical
+  basis: Nie bieżący plan.
+  owner: A
+  files:
+  - informative/ROADMAPA-2026-10-24.md
+  successor: PLAN.md
+- id: api-v1
+  purpose: Pierwsza propozycja API i jej recenzja; zachowane jako historia.
+  authority: informative
+  status: superseded
+  basis: API odłożone przez DEC-PRO-011.
+  owner: A
+  files:
+  - informative/architecture-2026-10-26/process-api-contract.md
+  - informative/architecture-2026-10-26/review.md
+  successor: informative/architecture-2026-10-26/process-api-contract-evidence-v2.md
+- id: api-proposal
+  purpose: Propozycja API rewizji 2, recenzja i przykład/projekcja; nie implementacja API.
+  authority: informative
+  status: deferred
+  basis: DEC-PRO-011; verification.json dotyczy opisanej projekcji, nie przyszłego API.
+  owner: A
+  files:
+  - informative/architecture-2026-10-26/example-scenario.json
+  - informative/architecture-2026-10-26/process-api-contract-evidence-v2.md
+  - informative/architecture-2026-10-26/review-evidence-v2.md
+  - informative/architecture-2026-10-26/verification.json
+- id: architecture
+  purpose: Objaśnienia architektury i wyjścia py-diagram dla kodu bd98862.
+  authority: informative
+  status: snapshot
+  basis: Widoki klas nie są pełnym modelem procesu; token to inwentarz kodu. Wersja generatora nieprzypięta.
+  owner: A
+  files:
+  - informative/architektura-2026-10-27/README.md
+  - informative/architektura-2026-10-27/diagnostyka.md
+  - informative/architektura-2026-10-27/diagnostyka.mmd
+  - informative/architektura-2026-10-27/przygotowanie.md
+  - informative/architektura-2026-10-27/przygotowanie.mmd
+  - informative/architektura-2026-10-27/scripts.md
+  - informative/architektura-2026-10-27/scripts.mmd
+  - informative/architektura-2026-10-27/scripts.token
+  - informative/architektura-2026-10-27/src.md
+  - informative/architektura-2026-10-27/src.mmd
+  - informative/architektura-2026-10-27/src.token
+  - informative/architektura-2026-10-27/tests.md
+  - informative/architektura-2026-10-27/tests.mmd
+  - informative/architektura-2026-10-27/tests.token
+- id: interviews
+  purpose: Zapis i dowody wywiadów z agentami vcs-lite.
+  authority: informative
+  status: snapshot
+  basis: Drugi wywiad ma trzy rundy; czwarta zachowana jako pytanie, nie odpowiedź.
+  owner: A
+  files:
+  - informative/retrospektywa-vcs-lite-2026-10-26/PLAN.md
+  - informative/retrospektywa-vcs-lite-2026-10-26/wywiad-8f641/DOWODY.json
+  - informative/retrospektywa-vcs-lite-2026-10-26/wywiad-8f641/PROWENIENCJA.json
+  - informative/retrospektywa-vcs-lite-2026-10-26/wywiad-8f641/PYTANIE-1.md
+  - informative/retrospektywa-vcs-lite-2026-10-26/wywiad-8f641/RUNDA-1.md
+  - informative/retrospektywa-vcs-lite-2026-10-26/wywiad-8f641/RUNDA-2.md
+  - informative/retrospektywa-vcs-lite-2026-10-26/wywiad-8f641/RUNDA-3.md
+  - informative/retrospektywa-vcs-lite-2026-10-26/wywiad-8f641/RUNDA-4-PYTANIE.md
+  - informative/retrospektywa-vcs-lite-2026-10-26/wywiad-8f641/STATUS.md
+  - informative/retrospektywa-vcs-lite-2026-10-26/wywiad-8f641/WNIOSKI-WSTEPNE.md
+  - informative/retrospektywa-vcs-lite-2026-10-26/wywiad-e5a1/DOWODY.json
+  - informative/retrospektywa-vcs-lite-2026-10-26/wywiad-e5a1/PROWENIENCJA.json
+  - informative/retrospektywa-vcs-lite-2026-10-26/wywiad-e5a1/RUNDA-1.md
+  - informative/retrospektywa-vcs-lite-2026-10-26/wywiad-e5a1/RUNDA-2.md
+  - informative/retrospektywa-vcs-lite-2026-10-26/wywiad-e5a1/RUNDA-3.md
+  - informative/retrospektywa-vcs-lite-2026-10-26/wywiad-e5a1/RUNDA-4.md
+  - informative/retrospektywa-vcs-lite-2026-10-26/wywiad-e5a1/WNIOSKI.md
+- id: template
+  purpose: Historyczny szablon dla przyszłego E5; jego instrukcje dotyczą projektu wzorcowego.
+  authority: informative
+  status: snapshot
+  basis: Nie obowiązujące reguły tego repozytorium.
+  owner: A
+  files:
+  - informative/szablon-projektu/PROMPT-STARTOWY.md
+  - informative/szablon-projektu/README.md
+  - informative/szablon-projektu/docs/ACCEPTANCE.feature
+  - informative/szablon-projektu/docs/DESIGN.md
+  - informative/szablon-projektu/docs/KARTA-PROJEKTU.md
+  - informative/szablon-projektu/docs/MANUAL.md
+  - informative/szablon-projektu/docs/ODBIOR.md
+  - informative/szablon-projektu/docs/RETROSPEKTYWA.md
+  - informative/szablon-projektu/docs/SPEC.md
+  - informative/szablon-projektu/docs/STAN.md
+  - informative/szablon-projektu/docs/WSPOLPRACA.md
+  - informative/szablon-projektu/docs/ui-reference/README.md
+- id: visuals04
+  purpose: Diagramy i przewodnik modelu v0.4.
+  authority: informative
+  status: snapshot
+  basis: Nie aktualne odwzorowanie v0.7.
+  owner: A
+  files:
+  - informative/WIZUALIZACJA-2026-10-24.md
+  - informative/visuals-v0.4/dependencies.png
+  - informative/visuals-v0.4/dependencies.svg
+  - informative/visuals-v0.4/item-lifecycle.png
+  - informative/visuals-v0.4/item-lifecycle.svg
+  - informative/visuals-v0.4/releases.png
+  - informative/visuals-v0.4/releases.svg
+- id: informative-history
+  purpose: Materiały założycielskie, wskazanie normy i historyczny przegląd vcs-lite.
+  authority: informative
+  status: snapshot
+  basis: Daty i zakres w nagłówkach; nie aktualny plan.
+  owner: A
+  files:
+  - informative/NORMA.md
+  - informative/PRZEGLAD-VCS-LITE.md
+  - informative/SESJA-2026-10-23.md
+- id: model-proposals
+  purpose: Przyjęte historyczne propozycje i diagnostyki poprzednich modeli.
+  authority: informative
+  status: historical
+  basis: 'Źródło aktualnych reguł: model/process.yaml. Diagnostyki odtwarzają także dawne luki.'
+  owner: A
+  files:
+  - model/proposals/change-authorization.md
+  - model/proposals/e2-hardening-diagnostics.json
+  - model/proposals/e2-hardening.md
+  - model/proposals/e2-hardening.yaml
+  - model/proposals/e2-structure.yaml
+  - model/proposals/e2_hardening_diagnostics.py
+  - model/proposals/wit3-diagnostics.json
+  - model/proposals/wit3-outline.json
+  - model/proposals/wit3-replacement.md
+  - model/proposals/wit3_diagnostics.py
+  successor: model/process.yaml
+- id: runtime
+  purpose: Bieżący wykonawca, parser, kontrola właściwości i translatory badań.
+  authority: implementation
+  status: maintained
+  basis: Kod nie ustanawia nowych reguł; zgodność badają testy i manifesty.
+  owner: A
+  files:
+  - src/isomodel/__init__.py
+  - src/isomodel/dependencies.py
+  - src/isomodel/evidence.py
+  - src/isomodel/execution.py
+  - src/isomodel/exploration.py
+  - src/isomodel/expressions.py
+  - src/isomodel/graph.py
+  - src/isomodel/hardening.py
+  - src/isomodel/loader.py
+  - src/isomodel/probes.py
+  - src/isomodel/reporting.py
+  - src/isomodel/safety.py
+  - src/isomodel/tla_catalog.py
+  - src/isomodel/tla_impact.py
+  - src/isomodel/tla_impact_graph.py
+  - src/isomodel/tla_loop.py
+  - src/isomodel/tla_projection.py
+  - src/isomodel/tlc.py
+- id: tests
+  purpose: Bieżące testy, fixture i wyrocznie.
+  authority: verification
+  status: maintained
+  basis: Istnienie testu nie jest dowodem aktualnego wykonania.
+  owner: A
+  files:
+  - tests/conftest.py
+  - tests/fixtures/e2/reachability-exits.json
+  - tests/fixtures/e2/reachability-review.json
+  - tests/fixtures/e3/catalog_oracle.py
+  - tests/fixtures/e3/impact_cases.py
+  - tests/fixtures/e3/impact_oracle.py
+  - tests/fixtures/e3/loop_oracle.py
+  - tests/fixtures/e3/t03_cases.json
+  - tests/fixtures/wit1/scenario.json
+  - tests/fixtures/wit2/scenario.json
+  - tests/fixtures/wit3/scenario.json
+  - tests/fixtures/wit4/scenario.json
+  - tests/fixtures/wit5/scenario.json
+  - tests/test_change_authorization.py
+  - tests/test_e2_diagnostics.py
+  - tests/test_e3_runner.py
+  - tests/test_evidence.py
+  - tests/test_execution.py
+  - tests/test_execution_mutants.py
+  - tests/test_graph.py
+  - tests/test_hardening_oracles.py
+  - tests/test_impact_translation.py
+  - tests/test_loader.py
+  - tests/test_model_contract.py
+  - tests/test_question_probes.py
+  - tests/test_questions.py
+  - tests/test_reachability.py
+  - tests/test_readiness_matrix.py
+  - tests/test_release_findings.py
+  - tests/test_replacement.py
+  - tests/test_safety.py
+  - tests/test_scenario_command.py
+  - tests/test_stateful.py
+  - tests/test_structure_proposal.py
+  - tests/test_tla_catalog.py
+  - tests/test_tla_impact.py
+  - tests/test_tla_loop.py
+  - tests/test_tla_projection.py
+  - tests/test_tlc.py
+  - tests/test_v07_scope.py
+  - tests/test_wit1_command.py
+- id: mutants
+  purpose: Celowo naruszające reguły dane do oceny czułości sprawdzeń.
+  authority: verification
+  status: maintained
+  basis: Nie modele dopuszczone do prowadzenia projektu; część nazw zachowuje historyczne przypadki.
+  owner: A
+  files:
+  - mutants/e2_hardening.json
+  - mutants/g1_missing_approval.yaml
+  - mutants/g3_missing_deferred_exits.yaml
+  - mutants/g3_missing_resume.yaml
+  - mutants/wit1_gates.json
+  - mutants/wit2_gates.json
+  - mutants/wit3_gates.json
+  - mutants/wit4_gates.json
+  - mutants/wit5_gates.json
+- id: scripts
+  purpose: Lokalne skrypty badań i generowania raportów/widoków.
+  authority: implementation
+  status: maintained
+  basis: Kod wyjścia nie oznacza odbioru U; ograniczenia w instrukcjach.
+  owner: A
+  files:
+  - scripts/check_model.py
+  - scripts/render_process.py
+  - scripts/run_e2.py
+  - scripts/run_e3.py
+  - scripts/run_e3_catalog.py
+  - scripts/run_e3_impact.py
+  - scripts/run_e3_loop.py
+  - scripts/run_scenario.py
+  - scripts/run_wit1.py
+- id: tla-instructions
+  purpose: Instrukcje narzędzi i odtworzenia badań.
+  authority: informative
+  status: maintained
+  basis: Raporty i manifesty identyfikują konkretne wyniki.
+  owner: A
+  files:
+  - tla/README.md
+- id: tla-e3-01
+  purpose: 'Archiwum dowodów E3.1: logi, modele, dane i wyniki autora/recenzenta.'
+  authority: evidence
+  status: snapshot
+  basis: tla/e3-01/manifest.json; zachować historyczne bajty, nowe próby do artifacts/.
+  owner: A
+  files:
+  - tla/e3-01/evidence.json
+  - tla/e3-01/manifest.json
+  - tla/e3-01/raw/actor/Projection.cfg
+  - tla/e3-01/raw/actor/Projection.tla
+  - tla/e3-01/raw/actor/runs/run-ux20eggm/tlc.log
+  - tla/e3-01/raw/actor/runs/run-ux20eggm/visited.dump
+  - tla/e3-01/raw/actor/witness/Projection.cfg
+  - tla/e3-01/raw/actor/witness/Projection.tla
+  - tla/e3-01/raw/actor/witness/runs/run-ym0ef4pd/tlc.log
+  - tla/e3-01/raw/actor/witness/runs/run-ym0ef4pd/visited.dump
+  - tla/e3-01/raw/baseline/Projection.cfg
+  - tla/e3-01/raw/baseline/Projection.tla
+  - tla/e3-01/raw/baseline/runs/run-ah632pq2/tlc.log
+  - tla/e3-01/raw/baseline/runs/run-ah632pq2/visited.dump
+  - tla/e3-01/raw/effect/Projection.cfg
+  - tla/e3-01/raw/effect/Projection.tla
+  - tla/e3-01/raw/effect/runs/run-jxztvbp0/tlc.log
+  - tla/e3-01/raw/effect/runs/run-jxztvbp0/visited.dump
+  - tla/e3-01/raw/effect/witness/Projection.cfg
+  - tla/e3-01/raw/effect/witness/Projection.tla
+  - tla/e3-01/raw/effect/witness/runs/run-mvachiyc/tlc.log
+  - tla/e3-01/raw/effect/witness/runs/run-mvachiyc/visited.dump
+  - tla/e3-01/raw/from/Projection.cfg
+  - tla/e3-01/raw/from/Projection.tla
+  - tla/e3-01/raw/from/runs/run-5qdknbeq/tlc.log
+  - tla/e3-01/raw/from/runs/run-5qdknbeq/visited.dump
+  - tla/e3-01/raw/guard/Projection.cfg
+  - tla/e3-01/raw/guard/Projection.tla
+  - tla/e3-01/raw/guard/runs/run-sm7pstu2/tlc.log
+  - tla/e3-01/raw/guard/runs/run-sm7pstu2/visited.dump
+  - tla/e3-01/raw/guard/witness/Projection.cfg
+  - tla/e3-01/raw/guard/witness/Projection.tla
+  - tla/e3-01/raw/guard/witness/runs/run-thtbzyvc/tlc.log
+  - tla/e3-01/raw/guard/witness/runs/run-thtbzyvc/visited.dump
+  - tla/e3-01/raw/limit/Projection.cfg
+  - tla/e3-01/raw/limit/Projection.tla
+  - tla/e3-01/raw/limit/runs/run-5lohhufa/tlc.log
+  - tla/e3-01/raw/limit/runs/run-5lohhufa/visited.dump
+  - tla/e3-01/raw/renamed/Projection.cfg
+  - tla/e3-01/raw/renamed/Projection.tla
+  - tla/e3-01/raw/renamed/runs/run-qrv50mpi/tlc.log
+  - tla/e3-01/raw/renamed/runs/run-qrv50mpi/visited.dump
+  - tla/e3-01/raw/same_state/Projection.cfg
+  - tla/e3-01/raw/same_state/Projection.tla
+  - tla/e3-01/raw/same_state/runs/run-lqv2jumb/tlc.log
+  - tla/e3-01/raw/same_state/runs/run-lqv2jumb/visited.dump
+  - tla/e3-01/raw/smoke/good/run-a7l4c0mq/tlc.log
+  - tla/e3-01/raw/smoke/good/run-a7l4c0mq/visited.dump
+  - tla/e3-01/raw/smoke/violation/run-dul37gg6/tlc.log
+  - tla/e3-01/raw/smoke/violation/run-dul37gg6/visited.dump
+  - tla/e3-01/raw/to/Projection.cfg
+  - tla/e3-01/raw/to/Projection.tla
+  - tla/e3-01/raw/to/runs/run-l0b_vclz/tlc.log
+  - tla/e3-01/raw/to/runs/run-l0b_vclz/visited.dump
+  - tla/e3-01/tdd/consistency.log
+  - tla/e3-01/tdd/first-behavior.log
+  - tla/e3-01/tdd/green-focused.log
+  - tla/e3-01/tdd/green-input.log
+  - tla/e3-01/tdd/green-runner.log
+  - tla/e3-01/tdd/red-collection.log
+  - tla/e3-01/tdd/red-input.log
+  - tla/e3-01/tdd/red-provenance.json
+  - tla/e3-01/tdd/red-runner.log
+  - tla/e3-01/tdd/regression-final.log
+  - tla/e3-01/tdd/regression.log
+- id: tla-e3-02
+  purpose: 'Archiwum dowodów E3.2: logi, modele, dane i wyniki autora/recenzenta.'
+  authority: evidence
+  status: snapshot
+  basis: tla/e3-02/manifest.json; zachować historyczne bajty, nowe próby do artifacts/.
+  owner: A
+  files:
+  - tla/e3-02/author/acceptance_witness/Loop.cfg
+  - tla/e3-02/author/acceptance_witness/Loop.tla
+  - tla/e3-02/author/acceptance_witness/runs/run-p94zulcx/tlc.log
+  - tla/e3-02/author/acceptance_witness/runs/run-p94zulcx/visited.dump
+  - tla/e3-02/author/code_good/Loop.cfg
+  - tla/e3-02/author/code_good/Loop.tla
+  - tla/e3-02/author/code_good/runs/run-qwclc661/tlc.log
+  - tla/e3-02/author/code_good/runs/run-qwclc661/visited.dump
+  - tla/e3-02/author/code_mixed/Loop.cfg
+  - tla/e3-02/author/code_mixed/Loop.tla
+  - tla/e3-02/author/code_mixed/runs/run-duqluf3p/tlc.log
+  - tla/e3-02/author/code_mixed/runs/run-duqluf3p/visited.dump
+  - tla/e3-02/author/controls/approval_metadata/Loop.cfg
+  - tla/e3-02/author/controls/approval_metadata/Loop.tla
+  - tla/e3-02/author/controls/approval_metadata/runs/run-nol98km4/tlc.log
+  - tla/e3-02/author/controls/approval_metadata/runs/run-nol98km4/visited.dump
+  - tla/e3-02/author/controls/limit/Loop.cfg
+  - tla/e3-02/author/controls/limit/Loop.tla
+  - tla/e3-02/author/controls/limit/runs/run-guoboppb/tlc.log
+  - tla/e3-02/author/controls/limit/runs/run-guoboppb/visited.dump
+  - tla/e3-02/author/controls/renamed/Loop.cfg
+  - tla/e3-02/author/controls/renamed/Loop.tla
+  - tla/e3-02/author/controls/renamed/runs/run-g1toj091/tlc.log
+  - tla/e3-02/author/controls/renamed/runs/run-g1toj091/visited.dump
+  - tla/e3-02/author/des_no_approval/Loop.cfg
+  - tla/e3-02/author/des_no_approval/Loop.tla
+  - tla/e3-02/author/des_no_approval/runs/run-h7xp92n1/tlc.log
+  - tla/e3-02/author/des_no_approval/runs/run-h7xp92n1/visited.dump
+  - tla/e3-02/author/evidence.json
+  - tla/e3-02/author/history/CounterHistory/Loop.cfg
+  - tla/e3-02/author/history/CounterHistory/Loop.tla
+  - tla/e3-02/author/history/CounterHistory/runs/run-xhwu45xk/tlc.log
+  - tla/e3-02/author/history/CounterHistory/runs/run-xhwu45xk/visited.dump
+  - tla/e3-02/author/history/HistoryBudget/Loop.cfg
+  - tla/e3-02/author/history/HistoryBudget/Loop.tla
+  - tla/e3-02/author/history/HistoryBudget/runs/run-1yldetd4/tlc.log
+  - tla/e3-02/author/history/HistoryBudget/runs/run-1yldetd4/visited.dump
+  - tla/e3-02/author/history/VerifiedHistory/Loop.cfg
+  - tla/e3-02/author/history/VerifiedHistory/Loop.tla
+  - tla/e3-02/author/history/VerifiedHistory/runs/run-hr4rnuad/tlc.log
+  - tla/e3-02/author/history/VerifiedHistory/runs/run-hr4rnuad/visited.dump
+  - tla/e3-02/author/mutants/actor/Loop.cfg
+  - tla/e3-02/author/mutants/actor/Loop.tla
+  - tla/e3-02/author/mutants/actor/runs/run-e8yb7olp/tlc.log
+  - tla/e3-02/author/mutants/actor/runs/run-e8yb7olp/visited.dump
+  - tla/e3-02/author/mutants/actor/witness/Loop.cfg
+  - tla/e3-02/author/mutants/actor/witness/Loop.tla
+  - tla/e3-02/author/mutants/actor/witness/runs/run-1zs0npea/tlc.log
+  - tla/e3-02/author/mutants/actor/witness/runs/run-1zs0npea/visited.dump
+  - tla/e3-02/author/mutants/budget/Loop.cfg
+  - tla/e3-02/author/mutants/budget/Loop.tla
+  - tla/e3-02/author/mutants/budget/runs/run-hbk3lpsf/tlc.log
+  - tla/e3-02/author/mutants/budget/runs/run-hbk3lpsf/visited.dump
+  - tla/e3-02/author/mutants/budget/witness/Loop.cfg
+  - tla/e3-02/author/mutants/budget/witness/Loop.tla
+  - tla/e3-02/author/mutants/budget/witness/runs/run-hbpqpdad/tlc.log
+  - tla/e3-02/author/mutants/budget/witness/runs/run-hbpqpdad/visited.dump
+  - tla/e3-02/author/mutants/checks/Loop.cfg
+  - tla/e3-02/author/mutants/checks/Loop.tla
+  - tla/e3-02/author/mutants/checks/runs/run-p11rlv_p/tlc.log
+  - tla/e3-02/author/mutants/checks/runs/run-p11rlv_p/visited.dump
+  - tla/e3-02/author/mutants/checks/witness/Loop.cfg
+  - tla/e3-02/author/mutants/checks/witness/Loop.tla
+  - tla/e3-02/author/mutants/checks/witness/runs/run-u7wbq2a8/tlc.log
+  - tla/e3-02/author/mutants/checks/witness/runs/run-u7wbq2a8/visited.dump
+  - tla/e3-02/author/mutants/dependency/Loop.cfg
+  - tla/e3-02/author/mutants/dependency/Loop.tla
+  - tla/e3-02/author/mutants/dependency/runs/run-vw41ab7m/tlc.log
+  - tla/e3-02/author/mutants/dependency/runs/run-vw41ab7m/visited.dump
+  - tla/e3-02/author/mutants/dependency/witness/Loop.cfg
+  - tla/e3-02/author/mutants/dependency/witness/Loop.tla
+  - tla/e3-02/author/mutants/dependency/witness/runs/run-61yzbyg1/tlc.log
+  - tla/e3-02/author/mutants/dependency/witness/runs/run-61yzbyg1/visited.dump
+  - tla/e3-02/author/mutants/evidence/Loop.cfg
+  - tla/e3-02/author/mutants/evidence/Loop.tla
+  - tla/e3-02/author/mutants/evidence/runs/run-xm2q_2dw/tlc.log
+  - tla/e3-02/author/mutants/evidence/runs/run-xm2q_2dw/visited.dump
+  - tla/e3-02/author/mutants/evidence/witness/Loop.cfg
+  - tla/e3-02/author/mutants/evidence/witness/Loop.tla
+  - tla/e3-02/author/mutants/evidence/witness/runs/run-k2sk_v7e/tlc.log
+  - tla/e3-02/author/mutants/evidence/witness/runs/run-k2sk_v7e/visited.dump
+  - tla/e3-02/author/mutants/reset/Loop.cfg
+  - tla/e3-02/author/mutants/reset/Loop.tla
+  - tla/e3-02/author/mutants/reset/runs/run-9_p73uox/tlc.log
+  - tla/e3-02/author/mutants/reset/runs/run-9_p73uox/visited.dump
+  - tla/e3-02/author/mutants/reset/witness/Loop.cfg
+  - tla/e3-02/author/mutants/reset/witness/Loop.tla
+  - tla/e3-02/author/mutants/reset/witness/runs/run-99zkb4jg/tlc.log
+  - tla/e3-02/author/mutants/reset/witness/runs/run-99zkb4jg/visited.dump
+  - tla/e3-02/author/mutants/suspect/Loop.cfg
+  - tla/e3-02/author/mutants/suspect/Loop.tla
+  - tla/e3-02/author/mutants/suspect/runs/run-9yd0iq04/tlc.log
+  - tla/e3-02/author/mutants/suspect/runs/run-9yd0iq04/visited.dump
+  - tla/e3-02/author/mutants/suspect/witness/Loop.cfg
+  - tla/e3-02/author/mutants/suspect/witness/Loop.tla
+  - tla/e3-02/author/mutants/suspect/witness/runs/run-f04do755/tlc.log
+  - tla/e3-02/author/mutants/suspect/witness/runs/run-f04do755/visited.dump
+  - tla/e3-02/author/mutants/verification/Loop.cfg
+  - tla/e3-02/author/mutants/verification/Loop.tla
+  - tla/e3-02/author/mutants/verification/runs/run-pzym1w9u/tlc.log
+  - tla/e3-02/author/mutants/verification/runs/run-pzym1w9u/visited.dump
+  - tla/e3-02/author/mutants/verification/witness/Loop.cfg
+  - tla/e3-02/author/mutants/verification/witness/Loop.tla
+  - tla/e3-02/author/mutants/verification/witness/runs/run-rptcaasf/tlc.log
+  - tla/e3-02/author/mutants/verification/witness/runs/run-rptcaasf/visited.dump
+  - tla/e3-02/author/plan_empty/Loop.cfg
+  - tla/e3-02/author/plan_empty/Loop.tla
+  - tla/e3-02/author/plan_empty/runs/run-8ks2y_58/tlc.log
+  - tla/e3-02/author/plan_empty/runs/run-8ks2y_58/visited.dump
+  - tla/e3-02/author/report.md
+  - tla/e3-02/author/req_approved/Loop.cfg
+  - tla/e3-02/author/req_approved/Loop.tla
+  - tla/e3-02/author/req_approved/runs/run-xhtadvry/tlc.log
+  - tla/e3-02/author/req_approved/runs/run-xhtadvry/visited.dump
+  - tla/e3-02/author/req_baselined/Loop.cfg
+  - tla/e3-02/author/req_baselined/Loop.tla
+  - tla/e3-02/author/req_baselined/runs/run-7fsep3tf/tlc.log
+  - tla/e3-02/author/req_baselined/runs/run-7fsep3tf/visited.dump
+  - tla/e3-02/author/req_draft/Loop.cfg
+  - tla/e3-02/author/req_draft/Loop.tla
+  - tla/e3-02/author/req_draft/runs/run-tjuasma4/tlc.log
+  - tla/e3-02/author/req_draft/runs/run-tjuasma4/visited.dump
+  - tla/e3-02/author/req_suspect/Loop.cfg
+  - tla/e3-02/author/req_suspect/Loop.tla
+  - tla/e3-02/author/req_suspect/runs/run-4in85etg/tlc.log
+  - tla/e3-02/author/req_suspect/runs/run-4in85etg/visited.dump
+  - tla/e3-02/manifest.json
+  - tla/e3-02/reviewer/acceptance_witness/Loop.cfg
+  - tla/e3-02/reviewer/acceptance_witness/Loop.tla
+  - tla/e3-02/reviewer/acceptance_witness/runs/run-deeli8tb/tlc.log
+  - tla/e3-02/reviewer/acceptance_witness/runs/run-deeli8tb/visited.dump
+  - tla/e3-02/reviewer/code_good/Loop.cfg
+  - tla/e3-02/reviewer/code_good/Loop.tla
+  - tla/e3-02/reviewer/code_good/runs/run-dt5erhno/tlc.log
+  - tla/e3-02/reviewer/code_good/runs/run-dt5erhno/visited.dump
+  - tla/e3-02/reviewer/code_mixed/Loop.cfg
+  - tla/e3-02/reviewer/code_mixed/Loop.tla
+  - tla/e3-02/reviewer/code_mixed/runs/run-kjp60s3j/tlc.log
+  - tla/e3-02/reviewer/code_mixed/runs/run-kjp60s3j/visited.dump
+  - tla/e3-02/reviewer/controls/approval_metadata/Loop.cfg
+  - tla/e3-02/reviewer/controls/approval_metadata/Loop.tla
+  - tla/e3-02/reviewer/controls/approval_metadata/runs/run-_1hy88i7/tlc.log
+  - tla/e3-02/reviewer/controls/approval_metadata/runs/run-_1hy88i7/visited.dump
+  - tla/e3-02/reviewer/controls/limit/Loop.cfg
+  - tla/e3-02/reviewer/controls/limit/Loop.tla
+  - tla/e3-02/reviewer/controls/limit/runs/run-688bys81/tlc.log
+  - tla/e3-02/reviewer/controls/limit/runs/run-688bys81/visited.dump
+  - tla/e3-02/reviewer/controls/renamed/Loop.cfg
+  - tla/e3-02/reviewer/controls/renamed/Loop.tla
+  - tla/e3-02/reviewer/controls/renamed/runs/run-6gp796un/tlc.log
+  - tla/e3-02/reviewer/controls/renamed/runs/run-6gp796un/visited.dump
+  - tla/e3-02/reviewer/des_no_approval/Loop.cfg
+  - tla/e3-02/reviewer/des_no_approval/Loop.tla
+  - tla/e3-02/reviewer/des_no_approval/runs/run-_yat0g36/tlc.log
+  - tla/e3-02/reviewer/des_no_approval/runs/run-_yat0g36/visited.dump
+  - tla/e3-02/reviewer/evidence.json
+  - tla/e3-02/reviewer/history/CounterHistory/Loop.cfg
+  - tla/e3-02/reviewer/history/CounterHistory/Loop.tla
+  - tla/e3-02/reviewer/history/CounterHistory/runs/run-lfpi94t7/tlc.log
+  - tla/e3-02/reviewer/history/CounterHistory/runs/run-lfpi94t7/visited.dump
+  - tla/e3-02/reviewer/history/HistoryBudget/Loop.cfg
+  - tla/e3-02/reviewer/history/HistoryBudget/Loop.tla
+  - tla/e3-02/reviewer/history/HistoryBudget/runs/run-vatxcsmd/tlc.log
+  - tla/e3-02/reviewer/history/HistoryBudget/runs/run-vatxcsmd/visited.dump
+  - tla/e3-02/reviewer/history/VerifiedHistory/Loop.cfg
+  - tla/e3-02/reviewer/history/VerifiedHistory/Loop.tla
+  - tla/e3-02/reviewer/history/VerifiedHistory/runs/run-ebn17r8z/tlc.log
+  - tla/e3-02/reviewer/history/VerifiedHistory/runs/run-ebn17r8z/visited.dump
+  - tla/e3-02/reviewer/mutants/actor/Loop.cfg
+  - tla/e3-02/reviewer/mutants/actor/Loop.tla
+  - tla/e3-02/reviewer/mutants/actor/runs/run-fz_4lxrb/tlc.log
+  - tla/e3-02/reviewer/mutants/actor/runs/run-fz_4lxrb/visited.dump
+  - tla/e3-02/reviewer/mutants/actor/witness/Loop.cfg
+  - tla/e3-02/reviewer/mutants/actor/witness/Loop.tla
+  - tla/e3-02/reviewer/mutants/actor/witness/runs/run-a27qc0z1/tlc.log
+  - tla/e3-02/reviewer/mutants/actor/witness/runs/run-a27qc0z1/visited.dump
+  - tla/e3-02/reviewer/mutants/budget/Loop.cfg
+  - tla/e3-02/reviewer/mutants/budget/Loop.tla
+  - tla/e3-02/reviewer/mutants/budget/runs/run-4bqqor6h/tlc.log
+  - tla/e3-02/reviewer/mutants/budget/runs/run-4bqqor6h/visited.dump
+  - tla/e3-02/reviewer/mutants/budget/witness/Loop.cfg
+  - tla/e3-02/reviewer/mutants/budget/witness/Loop.tla
+  - tla/e3-02/reviewer/mutants/budget/witness/runs/run-eepwq19b/tlc.log
+  - tla/e3-02/reviewer/mutants/budget/witness/runs/run-eepwq19b/visited.dump
+  - tla/e3-02/reviewer/mutants/checks/Loop.cfg
+  - tla/e3-02/reviewer/mutants/checks/Loop.tla
+  - tla/e3-02/reviewer/mutants/checks/runs/run-mwrc9eh2/tlc.log
+  - tla/e3-02/reviewer/mutants/checks/runs/run-mwrc9eh2/visited.dump
+  - tla/e3-02/reviewer/mutants/checks/witness/Loop.cfg
+  - tla/e3-02/reviewer/mutants/checks/witness/Loop.tla
+  - tla/e3-02/reviewer/mutants/checks/witness/runs/run-gm65pxoc/tlc.log
+  - tla/e3-02/reviewer/mutants/checks/witness/runs/run-gm65pxoc/visited.dump
+  - tla/e3-02/reviewer/mutants/dependency/Loop.cfg
+  - tla/e3-02/reviewer/mutants/dependency/Loop.tla
+  - tla/e3-02/reviewer/mutants/dependency/runs/run-ebwqcxqs/tlc.log
+  - tla/e3-02/reviewer/mutants/dependency/runs/run-ebwqcxqs/visited.dump
+  - tla/e3-02/reviewer/mutants/dependency/witness/Loop.cfg
+  - tla/e3-02/reviewer/mutants/dependency/witness/Loop.tla
+  - tla/e3-02/reviewer/mutants/dependency/witness/runs/run-avf420ks/tlc.log
+  - tla/e3-02/reviewer/mutants/dependency/witness/runs/run-avf420ks/visited.dump
+  - tla/e3-02/reviewer/mutants/evidence/Loop.cfg
+  - tla/e3-02/reviewer/mutants/evidence/Loop.tla
+  - tla/e3-02/reviewer/mutants/evidence/runs/run-c91n406_/tlc.log
+  - tla/e3-02/reviewer/mutants/evidence/runs/run-c91n406_/visited.dump
+  - tla/e3-02/reviewer/mutants/evidence/witness/Loop.cfg
+  - tla/e3-02/reviewer/mutants/evidence/witness/Loop.tla
+  - tla/e3-02/reviewer/mutants/evidence/witness/runs/run-s5l4uzf0/tlc.log
+  - tla/e3-02/reviewer/mutants/evidence/witness/runs/run-s5l4uzf0/visited.dump
+  - tla/e3-02/reviewer/mutants/reset/Loop.cfg
+  - tla/e3-02/reviewer/mutants/reset/Loop.tla
+  - tla/e3-02/reviewer/mutants/reset/runs/run-86jbrakt/tlc.log
+  - tla/e3-02/reviewer/mutants/reset/runs/run-86jbrakt/visited.dump
+  - tla/e3-02/reviewer/mutants/reset/witness/Loop.cfg
+  - tla/e3-02/reviewer/mutants/reset/witness/Loop.tla
+  - tla/e3-02/reviewer/mutants/reset/witness/runs/run-7yriv6us/tlc.log
+  - tla/e3-02/reviewer/mutants/reset/witness/runs/run-7yriv6us/visited.dump
+  - tla/e3-02/reviewer/mutants/suspect/Loop.cfg
+  - tla/e3-02/reviewer/mutants/suspect/Loop.tla
+  - tla/e3-02/reviewer/mutants/suspect/runs/run-xlsevunq/tlc.log
+  - tla/e3-02/reviewer/mutants/suspect/runs/run-xlsevunq/visited.dump
+  - tla/e3-02/reviewer/mutants/suspect/witness/Loop.cfg
+  - tla/e3-02/reviewer/mutants/suspect/witness/Loop.tla
+  - tla/e3-02/reviewer/mutants/suspect/witness/runs/run-6_g_rugr/tlc.log
+  - tla/e3-02/reviewer/mutants/suspect/witness/runs/run-6_g_rugr/visited.dump
+  - tla/e3-02/reviewer/mutants/verification/Loop.cfg
+  - tla/e3-02/reviewer/mutants/verification/Loop.tla
+  - tla/e3-02/reviewer/mutants/verification/runs/run-q4ydckre/tlc.log
+  - tla/e3-02/reviewer/mutants/verification/runs/run-q4ydckre/visited.dump
+  - tla/e3-02/reviewer/mutants/verification/witness/Loop.cfg
+  - tla/e3-02/reviewer/mutants/verification/witness/Loop.tla
+  - tla/e3-02/reviewer/mutants/verification/witness/runs/run-vdu_s0su/tlc.log
+  - tla/e3-02/reviewer/mutants/verification/witness/runs/run-vdu_s0su/visited.dump
+  - tla/e3-02/reviewer/plan_empty/Loop.cfg
+  - tla/e3-02/reviewer/plan_empty/Loop.tla
+  - tla/e3-02/reviewer/plan_empty/runs/run-w4anqnyu/tlc.log
+  - tla/e3-02/reviewer/plan_empty/runs/run-w4anqnyu/visited.dump
+  - tla/e3-02/reviewer/report.md
+  - tla/e3-02/reviewer/req_approved/Loop.cfg
+  - tla/e3-02/reviewer/req_approved/Loop.tla
+  - tla/e3-02/reviewer/req_approved/runs/run-sxgjttg9/tlc.log
+  - tla/e3-02/reviewer/req_approved/runs/run-sxgjttg9/visited.dump
+  - tla/e3-02/reviewer/req_baselined/Loop.cfg
+  - tla/e3-02/reviewer/req_baselined/Loop.tla
+  - tla/e3-02/reviewer/req_baselined/runs/run-t0sos982/tlc.log
+  - tla/e3-02/reviewer/req_baselined/runs/run-t0sos982/visited.dump
+  - tla/e3-02/reviewer/req_draft/Loop.cfg
+  - tla/e3-02/reviewer/req_draft/Loop.tla
+  - tla/e3-02/reviewer/req_draft/runs/run-bfvyq8ok/tlc.log
+  - tla/e3-02/reviewer/req_draft/runs/run-bfvyq8ok/visited.dump
+  - tla/e3-02/reviewer/req_suspect/Loop.cfg
+  - tla/e3-02/reviewer/req_suspect/Loop.tla
+  - tla/e3-02/reviewer/req_suspect/runs/run-voehludc/tlc.log
+  - tla/e3-02/reviewer/req_suspect/runs/run-voehludc/visited.dump
+  - tla/e3-02/tdd/consistency.log
+  - tla/e3-02/tdd/first-integration.log
+  - tla/e3-02/tdd/first-unit.log
+  - tla/e3-02/tdd/green-focused.log
+  - tla/e3-02/tdd/green-monitors.log
+  - tla/e3-02/tdd/green-review-unit-final.log
+  - tla/e3-02/tdd/green-review-unit.log
+  - tla/e3-02/tdd/red-collection.log
+  - tla/e3-02/tdd/red-monitors.log
+  - tla/e3-02/tdd/red-review.log
+  - tla/e3-02/tdd/regression-final.log
+- id: tla-e3-03
+  purpose: 'Archiwum dowodów E3.3: logi, modele, dane i wyniki autora/recenzenta.'
+  authority: evidence
+  status: snapshot
+  basis: tla/e3-03/manifest.json; zachować historyczne bajty, nowe próby do artifacts/.
+  owner: A
+  files:
+  - tla/e3-03/author-summary.md
+  - tla/e3-03/author.tar.gz
+  - tla/e3-03/manifest.json
+  - tla/e3-03/reviewer-summary.md
+  - tla/e3-03/reviewer.tar.gz
+  - tla/e3-03/tdd/author-final-command.log
+  - tla/e3-03/tdd/author-final-v2-command.log
+  - tla/e3-03/tdd/catalog-green-v2.log
+  - tla/e3-03/tdd/consistency.log
+  - tla/e3-03/tdd/first-unit.log
+  - tla/e3-03/tdd/full-regression-v2.log
+  - tla/e3-03/tdd/full-regression.log
+  - tla/e3-03/tdd/green-unit.log
+  - tla/e3-03/tdd/initial-refusal-tlc.log
+  - tla/e3-03/tdd/initial-run-report.md
+  - tla/e3-03/tdd/red-collection.log
+  - tla/e3-03/tdd/red-history-semantic.log
+  - tla/e3-03/tdd/red-history.log
+- id: tla-e3-04
+  purpose: 'Archiwum dowodów E3.4: logi, modele, dane i wyniki autora/recenzenta.'
+  authority: evidence
+  status: snapshot
+  basis: tla/e3-04/manifest.json; zachować historyczne bajty, nowe próby do artifacts/.
+  owner: A
+  files:
+  - tla/e3-04/author-final-isolated.log
+  - tla/e3-04/author-final.log
+  - tla/e3-04/author-report.md
+  - tla/e3-04/author.tar.gz
+  - tla/e3-04/consistency-final.log
+  - tla/e3-04/impact-units-first.log
+  - tla/e3-04/impact-units-second.log
+  - tla/e3-04/integration-full.log
+  - tla/e3-04/isolations-final.log
+  - tla/e3-04/manifest.json
+  - tla/e3-04/red-collection.log
+  - tla/e3-04/regression-final.log
+  - tla/e3-04/reviewer-report.md
+  - tla/e3-04/reviewer.tar.gz
+  - tla/e3-04/tool-errors.tar.gz
+  - tla/e3-04/translator-metadata-green.log
+  - tla/e3-04/translator-metadata-red.log
+  - tla/e3-04/translator-question-fields-green.log
+  - tla/e3-04/translator-question-fields-red.log
+- id: tla-smoke
+  purpose: Przykłady kontroli uruchomienia TLC, poprawny i celowo błędny.
+  authority: verification
+  status: snapshot
+  basis: Sprawdzenie narzędzia, nie dowód właściwości procesu.
+  owner: A
+  files:
+  - tla/smoke/Good.cfg
+  - tla/smoke/Smoke.tla
+  - tla/smoke/Violation.cfg
+- id: toolchain
+  purpose: Przypięte dane narzędzi formalnych.
+  authority: configuration
+  status: maintained
+  basis: DEC-PRO-013; binaria lokalne w ignorowanym artifacts/.
+  owner: A
+  files:
+  - tools/tla-toolchain.json
+- id: environment
+  purpose: Konfiguracja pakietu, zależności i lokalnych wyłączeń Git.
+  authority: configuration
+  status: maintained
+  basis: Wyłączenie z Git nie jest usunięciem danych; zakres kontroli poniżej.
+  owner: A
+  files:
+  - .gitignore
+  - pyproject.toml
+  - uv.lock
+- id: n1-catalog
+  purpose: Opisowy katalog i przewodnik po plikach; nie nadają mocy dokumentom.
+  authority: informative
+  status: maintained
+  basis: DEC-PRO-014/015; katalog jest opisowy, nie nadaje mocy dokumentom.
+  owner: A
+  files:
+  - docs/KATALOG.md
+  - docs/registers/artifacts.yaml
+- id: n1-evidence
+  purpose: Kontrola inwentarza N1, jej wynik, propozycja rozstrzygnięcia i raport prac.
+  authority: evidence
+  status: working
+  basis: Raport rozróżnia otwartą decyzję, wykonanie kontroli i odbiór.
+  owner: A
+  files:
+  - docs/preparations/n1/REPORT.md
+  - docs/preparations/n1/authority-proposal.md
+  - docs/preparations/n1/catalog-check.json
+  - docs/preparations/n1/check_catalog.py
+  - docs/reviews/N1-PRZEGLAD-2026-10-28.md
