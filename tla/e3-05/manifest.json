@@ -1,0 +1,57 @@
+{
+  "scope": "E3.5: 28 transition types, finite contexts and traces; not full E3 acceptance",
+  "retention": "One compact author archive: logs including counterexamples, results and pytest. Reproducible generated modules/configs/dumps omitted. Reviewer summary, source hashes and pytest retained separately, without duplicate raw archive.",
+  "author": {
+    "report": "author-report.json",
+    "evidence": "author-evidence.json.gz",
+    "pytest": {
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "tlc_runs": 72,
+    "status_counts": {
+      "invariant_violation": 28,
+      "passed": 44
+    }
+  },
+  "reviewer": {
+    "evidence": "review-and-regression.json.gz",
+    "pytest_tests": 80,
+    "new_tlc_runs": 72,
+    "regression_tlc_runs": 82,
+    "unchanged_sources": true
+  },
+  "regression": {
+    "passed": 529,
+    "elapsed_seconds": 651.52
+  },
+  "red": {
+    "log": "red.log",
+    "initial_oracle_hash": "oracle-before-code.sha256",
+    "limitation": "Independent oracle was subsequently corrected after review, as documented."
+  },
+  "files": {
+    "author-evidence.json.gz": {
+      "bytes": 29925,
+      "sha256": "49a115b2a2fc7e9c678d92a5a57e2df25686368a63bbc68247133a8402b6e8d7"
+    },
+    "author-report.json": {
+      "bytes": 28081,
+      "sha256": "9539cf2586015b4cb2b774a124a8a1bf13123fe1cf59ca0143e30aedcc6764b3"
+    },
+    "oracle-before-code.sha256": {
+      "bytes": 102,
+      "sha256": "b5b8fa635eb261385b7d4c086ba693714ab351055d29a16ad8494ef09f3a7287"
+    },
+    "red.log": {
+      "bytes": 2203,
+      "sha256": "9caa00b283e364f1dc9a2da81236bb12fac34eaaec2897eaba20eb1d0d44d138"
+    },
+    "review-and-regression.json.gz": {
+      "bytes": 26714,
+      "sha256": "465c81de757f55998da57c3009a58355d23789d7c1839e373869bd594975aa3a"
+    }
+  }
+}

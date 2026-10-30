@@ -42,6 +42,10 @@ Starszy skrypt spójności E1: `uv run --locked python scripts/check_model.py`. 
 
 `.venv/bin/python scripts/run_e3_catalog.py --output artifacts/e3-03/reproduction` bada T00–T04 na planie i wymaganiu, od rzeczywistego Init. Zależności czyta z bieżącego katalogu: wymaganie można przygotować wcześniej, lecz zweryfikować dopiero po zatwierdzeniu planu, a ustalić jego linię bazową po linii bazowej planu. [Raport](docs/E3-03-RAPORT.md) · [Niezależna recenzja](docs/reviews/E3-03-WYKONANIE-2026-10-27.md) · [Manifest dowodów](tla/e3-03/manifest.json). Dwa aktywne produkty, stała topologia i 16 kroków ograniczają wynik; to nadal część E3.
 
+## Pełna relacja krokowa — E3.5
+
+`.venv/bin/python scripts/run_e3_process.py --output artifacts/e3-05/reproduction` sprawdza wspólną translację wszystkich 28 przejść, dynamiczne zależności i kolejne wydania. Niezależna wyrocznia, 9 ścieżek od Init, odmowy, granice, 23 mutanty krokowe i pięć osobnych prób monitorów historii; 72 uruchomienia TLC. [Raport i ograniczenia](docs/E3-05-RAPORT.md) · [Recenzja](docs/reviews/E3-05-WYKONANIE-2026-10-30.md) · [Dowody](tla/e3-05/manifest.json). To pełna relacja krokowa w sprawdzonych kontekstach, nie eksploracja całego grafu ani dowód L/F. DEC-PRO-017 przyjmuje warunkowe gwarancje postępu; nie wymusza odbioru przez użytkownika.
+
 ## Zgoda i wpływ zmiany — E3.4
 
 `.venv/bin/python scripts/run_e3_impact.py --output artifacts/e3-04/reproduction` bada zgodę na konkretną zmianę, propagację suspect, ponowne przeglądy i skutki dla wydań. Baza: 19 797 stanów / 38 340 krawędzi; 60 prób macierzy, 34 wykryte mutanty, trzy odizolowane monitory, świadek 42 kroków razem z prefiksem. 79 przebiegów TLC odtworzonych niezależnie. [Raport i granice](docs/E3-04-RAPORT.md) · [Recenzja](docs/reviews/E3-04-WYKONANIE-2026-10-27.md) · [Archiwum](tla/e3-04/manifest.json). TLC startuje po jawnym prefiksie; to część E3, bez dowodu pełnych S/L/F. [Historyczne przygotowanie](docs/preparations/e3-04/README.md) pozostaje zachowane.

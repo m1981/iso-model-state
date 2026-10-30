@@ -229,10 +229,13 @@ class Compiler:
                     auth=self.model['question_semantics']['authorized_change']
                     if 'authorized_change' in auth: raise ProjectionError('Rekurencyjna definicja zgody')
                     return self.expression(auth,world,kind,transition,bound=bindings|{'q':args[0],'e':args[1]},expected='bool'),'bool'
-                if name == 'checks_ok' and args[0][1]=='item': return 'c.checks','bool'
+                if name == 'checks_ok' and args[0][1]=='item':
+                    if vals[0] != e:
+                        raise ProjectionError('Rzut checks_ok obsługuje wyłącznie element e; inne argumenty wymagają osobnego mapowania wejść')
+                    return 'c.checks','bool'
                 if name == 'type' and args[0][1]=='item': return f'Types[({vals[0]}).type]','type'
                 if name in ('deps','dependents') and args[0][1]=='item':
-                    ids=f'({vals[0]}).depends_on' if name=='deps' else f'Closure[({vals[0]}).id]'
+                    ids=f'({vals[0]}).depends_on' if name=='deps' else self.dependent_ids(world, f'({vals[0]}).id')
                     return f'{{{world}.items[z] : z \\in {ids}}}','items'
                 if name == 'in_scope' and args[0][1]=='item': return f'(({vals[0]}).id \\in {release}.scope)','bool'
                 if name == 'count' and args[0][1]=='str': return f'Cardinality({{z \\in DOMAIN {world}.questions: {world}.questions[z].state = {vals[0]}}})','int'
@@ -241,7 +244,9 @@ class Compiler:
                 if name == 'copy': return args[0]
                 if name == 'item' and args[0][1]=='str': return f'Lookup({world}, {vals[0]})','item'
                 if name == 'predecessor' and args[0][1]=='item': return f'Lookup({world}, ({vals[0]}).predecessor)','item'
-                raise ProjectionError('Nieobsługiwane wywołanie w wyrażeniu: '+name)
+                return self.extra_call(name, args, world)
+            if op == 'record':
+                return self.record_expression(node, visit, bindings)
             if op == 'not':
                 a,t=visit(node[1],bindings)
                 if t!='bool': raise ProjectionError('not wymaga bool')
@@ -259,6 +264,15 @@ class Compiler:
         code, typ = visit(tree,bound or {})
         if expected is not None and typ not in (expected,'any'): raise ProjectionError('Niezgodny typ wyniku wyrażenia')
         return code
+
+    def dependent_ids(self, world, ident):
+        return f'Closure[{ident}]'
+
+    def extra_call(self, name, args, world):
+        raise ProjectionError('Nieobsługiwane wywołanie w wyrażeniu: '+name)
+
+    def record_expression(self, node, visit, bindings):
+        raise ProjectionError('Rekord nie należy do rzutu E3.4')
 
     def effect(self, text, world, records, kind, tid, new='{}'):
         expr=lambda source, expected=None: self.expression(source,world,kind,tid,new=new,expected=expected)

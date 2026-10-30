@@ -100,3 +100,18 @@ tar -xOf tla/e3-04/author.tar.gz baseline/Impact.tla
 ```
 
 Przy równoległych niezależnych badaniach warto przydzielić każdemu procesowi własny istniejący katalog tymczasowy Javy przez `JAVA_TOOL_OPTIONS=-Djava.io.tmpdir=/bezwzgledna/sciezka`. W E3.4 pojedynczy przebieg zgłosił brak standardowego modułu Sequences we wspólnym katalogu; pełne ponowienie z izolacją przeszło. Przyczyna kolizji pozostaje hipotezą. Nieudane próby RMI i SANY zachowano w `e3-04/tool-errors.tar.gz`; nie są zaliczone jako kontrprzykłady modelu. Końcowy autor użył katalogu `artifacts/e3-04/author-isolated-tmp` z pełną ścieżką repozytorium; ustawienie jest widoczne w zapisanej wersji Javy i logach. Nie zmieniono globalnej konfiguracji Javy.
+
+
+## Pełna relacja krokowa — E3.5
+
+[Raport](../docs/E3-05-RAPORT.md), [wyrocznia](../docs/E3-05-WYROCZNIA.md), [recenzja](../docs/reviews/E3-05-WYKONANIE-2026-10-30.md). Wspólny `RawReason/RawEnabled/RawResult` obejmuje 28 przejść z YAML, dynamiczny graf i scope, pytania oraz niezmienne historyczne wydania. Uprząż śladów zaczyna się od generowanego Init. Granica badania jest osobną funkcją po obliczeniu legalnego pełnego następstwa.
+
+```sh
+.venv/bin/python scripts/run_e3_process.py --output artifacts/e3-05/reproduction
+```
+
+Wymagany nowy katalog, istniejąca `.venv` i toolchain wskazany przez tests/test_tla_process.py / tools/tla-toolchain.json. Pojedynczy TLC: do 60 s; cały runner: do 900 s. Nie edytować źródeł w czasie przebiegu. Kod 0 oznacza wyłącznie spełnienie oczekiwań tego pakietu; nie jest odbiorem E3. Niepowodzenie pytest jest niepowodzeniem pakietu; szczegółowe statusy passed/invariant_violation/tool_error/timeout pozostają w każdym result.json. Własny limit runnera daje kod 3.
+
+Domyślny wynik zachowuje logi, wyniki i hashe w kompaktowym archiwum; odtwarzalne moduły/config i dumpy usuwa po udanym badaniu. Opcja `--keep-raw` zachowuje dane robocze; przy błędzie pozostają zawsze. Archiwa JSON `.gz` w `e3-05/` są skompresowanymi słownikami względna ścieżka → tekst pliku. Nie przechowujemy drugiej kopii generowanych modeli recenzenta; jego podsumowanie, log testów i hashe źródeł są osobnym małym archiwum. [Manifest](e3-05/manifest.json) opisuje dowody dostawy. 23 mutanty krokowe mają oddzielne wykrycie oraz odtworzenie błędnego wyniku; pięć monitorów historii badanych jest bez ogólnych Availability/Successor. Wyniki wcześniejszych przyrostów pozostają historyczne.
+
+Nadal do wykonania: pełny graf i jego granice, S na całym grafie, CTL L1, warunkowe L2/L3/L5 przy F, mutanty temporalne i OBS. Zakończenie zadanej ścieżki albo odcięcie na bounds nie spełnia tych zobowiązań.

@@ -1,0 +1,30 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____________ test_full_relation_matches_independent_golden_steps ______________
+
+model = {'model': 'iso29110-basic-process', 'version': 0.7, 'status': 'approved', 'notation': {'e': 'element, którego dotyczy ...umeru bieżącego wydania sprzed W06; nie jest zmienną trwałą', 'type(e)': 'typ elementu z sekcji item_types', ...}, ...}
+tmp_path = PosixPath('/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/pytest-of-michal/pytest-638/test_full_relation_matches_ind0')
+
+    def test_full_relation_matches_independent_golden_steps(model, tmp_path):
+        cases = oracle().golden_steps()
+>       result = run_cases(model, cases, tmp_path/'golden')
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tla_process.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_tla_process.py:21: in run_cases
+    module, config = render_probes(model, cases)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+model = {'model': 'iso29110-basic-process', 'version': 0.7, 'status': 'approved', 'notation': {'e': 'element, którego dotyczy ...umeru bieżącego wydania sprzed W06; nie jest zmienną trwałą', 'type(e)': 'typ elementu z sekcji item_types', ...}, ...}
+cases = [{'id': 'T00', 'before': {'items': {'p1': {'id': 'p1', 'type': 'PLAN', 'state': 'baselined', 'depends_on': [], ...}, '...s_ok': {'p1': True, 'r1': True, 'r2': True, 'd1': True, ...}, 'tests_ok': True, 'unambiguous_answer': True}, ...}, ...]
+
+    def render_probes(model, cases):
+>       raise ProjectionError('Pełna relacja 28 przejść nie została jeszcze zaimplementowana')
+E       isomodel.tla_projection.ProjectionError: Pełna relacja 28 przejść nie została jeszcze zaimplementowana
+
+src/isomodel/tla_process.py:6: ProjectionError
+=========================== short test summary info ============================
+FAILED tests/test_tla_process.py::test_full_relation_matches_independent_golden_steps
+1 failed in 0.44s

@@ -1014,3 +1014,44 @@ groups:
   owner: R
   files:
   - docs/reviews/E3-D1-2026-10-30.md
+- id: e3-05-execution-docs
+  purpose: Raport i niezależne oczekiwania pełnej relacji krokowej E3.5; nie odbiór ani pełny dowód E3.
+  authority: evidence
+  status: snapshot
+  basis: DEC-PRO-017; wykonanie E3.5 według mapowania i E3-AC01–09.
+  owner: A/R
+  files:
+  - docs/E3-05-RAPORT.md
+  - docs/E3-05-WYROCZNIA.md
+  - docs/reviews/E3-05-WYKONANIE-2026-10-30.md
+- id: e3-05-code
+  purpose: Translacja pełnego kroku YAML do TLA+ i odtwarzalny runner badania.
+  authority: implementation
+  status: maintained
+  basis: E3.5, mapowanie i niezależna wyrocznia; bez semantycznej zmiany modelu v0.7.
+  owner: A
+  files:
+  - src/isomodel/tla_process.py
+  - scripts/run_e3_process.py
+- id: e3-05-tests
+  purpose: Ręczne oczekiwania niezależne, testy zgodności E2/TLC, odmów, granic, mutantów i monitorów historii.
+  authority: verification
+  status: maintained
+  basis: E3.5 RED/GREEN i poprawki R-01–06; źródła oczekiwań opisane w E3-05-WYROCZNIA.
+  owner: A/R
+  files:
+  - tests/test_tla_process.py
+  - tests/fixtures/e3/process_oracle.py
+- id: e3-05-evidence
+  purpose: Kompaktowe wyniki autora i niezależnego R, logi RED i regresji, hashe źródeł; bez kopii odtwarzalnych modułów i dumpów.
+  authority: evidence
+  status: snapshot
+  basis: E3.5, E3-DA24/25; ograniczenie zapisu na prośbę U 2026-10-30.
+  owner: A/R
+  files:
+  - tla/e3-05/author-evidence.json.gz
+  - tla/e3-05/author-report.json
+  - tla/e3-05/review-and-regression.json.gz
+  - tla/e3-05/red.log
+  - tla/e3-05/oracle-before-code.sha256
+  - tla/e3-05/manifest.json
