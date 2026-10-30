@@ -276,3 +276,88 @@ Zgodnie z E3-DA25 aktualizujemy istniejące mapowanie, raport i STAN. Zachowujem
 **Decyzja agenta E3-DA26, 2026-10-30:** dobrać metodę do każdej gwarancji i uzasadniać redukcje przed zwiększaniem eksploracji, ponieważ rozmiar grafu nie zastępuje poprawnego związku między twierdzeniem a dowodem. Zmienia: sposób przygotowania dalszego badania w ramach E3; nie zmienia modelu, S/L/F, test_instance ani DoD. Analiza i tabela są opracowane; wykonanie zobowiązań pozostaje otwarte u A/R według §9.4.
 
 **Przegląd niezależny R, 2026-10-30:** osobny przebieg `e3_liveness_review` ocenił §9 i adnotację statusu wobec E3-AC01–09 i WLASCIWOSCI; brak blokerów dla strategii. Potwierdzono pokrycie 16 S i L1–L5, zachowanie wymagań TLC/CTL, rozróżnienie nadprzybliżenia od dowodu L1 oraz F, niewakuistyczności i bounds. Ocena nie jest przeglądem gotowej redukcji ani odbiorem E3: konkretne Inv/domeny/wyjścia poza bounds oraz zachowania nieskończone dla L pozostają do opracowania według §9.4. Bez nowych plików, testów wykonawczych i TLC.
+
+## 10. S10 — konkretne zobowiązanie i argument zachowania odebranych rekordów
+
+2026-10-30, U: „Dalej”. Realizacja pierwszego kroku §9.4. Przedmiot: kanoniczny `process.yaml` v0.7 i semantyka pełnego atomowego kroku (operacja, helper, zagnieżdżenia, obserwatory). Poniżej jest ręczny argument oparty na ramie zapisów oraz specyfikacja przyszłej kontroli maszynowej. Nie jest to nowy wynik TLC ani odbiór AC03. Nie zmieniamy modelu, wykonawców ani test_instance.
+
+### 10.1. Formuła i wystarczające warunki pomocnicze
+
+Dla stanu w i legalnej, poprawnie uformowanej komendy c niech `Step(w,c,w2)` oznacza `RawEnabled(w,c)` i `w2 = RawResult(w,c).world`, przed odcięciem eksploracji przez bounds. Oceniana własność kroku jest dokładnie S10:
+
+```text
+PreserveAccepted(w,w2) ==
+  forall n in DOMAIN w.releases:
+    w.releases[n].state = accepted =>
+      n in DOMAIN w2.releases and w2.releases[n] = w.releases[n]
+```
+
+Równość dotyczy całego rekordu: number, state, scope, snapshot (wraz z polami produktów i zależnościami) oraz acceptance z cytatem. Nie zastępujemy jej porównaniem numerów wersji. Chroniony jest każdy rekord accepted w pre, również niebieżący. W04 tworzy nowy odbiór, więc nowy accepted jest objęty ochroną w następnych krokach; poprawność jego początkowej treści należy do S7b/S8/S14.
+
+Dla argumentu przyjmujemy zgodność typów, pól i odwołań z deklaracjami YAML (`WellFormed`) i wartościową semantykę rekordów. To nie założenie S10, poprawności historii ani spełnienia innych S. Konkretny wystarczający niezmiennik numeracji do zgodności W06 i zachowania dziedziny:
+
+```text
+ReleaseIndex(w) ==
+  w.current_release is a positive integer
+  and w.current_release in DOMAIN w.releases
+  and DOMAIN w.releases subseteq 1..w.current_release
+  and forall n in DOMAIN w.releases: w.releases[n].number = n
+```
+
+Stąd `current_release + 1` nie występuje w domenie. Nie trzeba zakładać ciągłości numeracji ani że wszystkie starsze rekordy są accepted. Nie wystarczy natomiast sama świeżość następnego numeru: dla domeny {1,3} i current=1 numer 2 jest wolny, ale po jego dodaniu numer 3 już nie. Silniejszy ReleaseIndex jest zachowywany: Init ma domenę {1}, current=1 i number=1; wyłącznie W06 zmienia domenę/current, dodaje c+1 z number=c+1 i przesuwa current; pozostałe operacje, helper i obserwatory tych pól nie zapisują.
+
+S10 nie wymaga F, pozytywnej odpowiedzi U, kompletności zakresu, dojrzałości zależności, historii przeglądów ani założenia pending⇒accepted. Ich brak nie uprawnia do mutacji starego odbioru. Warunki guard ograniczają legalne kroki, lecz nie są dodatkowo wzmacniane na potrzeby dowodu.
+
+### 10.2. Rama wszystkich 28 operacji
+
+Tabela obejmuje główne skutki i zmianę `to`. Po każdym wierszu stosujemy osobno lematy helpera/obserwatorów poniżej. r oznacza bieżący rekord, c — current_release w pre; żaden wiersz nie zakłada, że S10 już zachodzi dla następstwa.
+
+| Operacje (liczba) | Zapis do wydania / sterowania | Dlaczego accepted z pre pozostaje identyczne |
+|---|---|---|
+| T00–T04 (5) | Brak bezpośredniego zapisu wydania | Zmiany dotyczą produktów roboczych, nie wartości w snapshot |
+| T05–T10 (6) | Wywołanie invalidate_release; produkty, zależni i ewentualnie zużycie zgody | Helper zapisuje r.state tylko przy ready/reviewed; przy accepted zmienia jedynie zewnętrzny pending |
+| T11–T13 (3) | Brak bezpośredniego zapisu wydania | Flaga produktu lub utworzenie pytania nie zapisuje snapshot/acceptance/scope |
+| T14 (1) | Graf produktów i helper | To samo rozumowanie helpera; wymagane in_preparation dodatkowo wyklucza accepted dla current |
+| P00–P05 (6) | Brak bezpośredniego zapisu wydania | Zmieniają pytania i zapisy DEC; stary odbiór jest odrębnym rekordem |
+| W01/W02 (2) | r.state | From odpowiednio in_preparation/ready, więc r nie było accepted; inne klucze zachowane |
+| W03/W05 (2) | r.state, zagnieżdżone tworzenie pytań P00 | From ready/reviewed wyklucza accepted; skończone złożenie P00 zachowuje stare wydania |
+| W04 (1) | r.state, r.snapshot, r.acceptance | From reviewed wyklucza accepted w pre dla r; pozostałe rekordy bez zmian |
+| W06 (1) | Nowy releases[c+1], current, pending | ReleaseIndex zapewnia wolny klucz; target=new_release pomija zapis `to` do starego r; wszystkie stare klucze zachowane |
+| W07 (1) | r.scope | From in_preparation wyklucza accepted; rozszerzenie zakresu nie modyfikuje starszego rekordu |
+
+**Helper:** dla dowolnego chronionego klucza n: jeżeli n≠current, helper go nie zapisuje; jeżeli n=current i jest accepted, zapisuje tylko pending poza rekordem. Dla innych stanów może zapisać r.state, lecz taki r nie należy do chronionych rekordów z pre.
+
+**Obserwatory:** detect_post_acceptance_change zapisuje tylko pending. detect_new_suspect_before_acceptance zapisuje stan wyłącznie ready/reviewed. Ponieważ główny skutek i helper zachowały chronione rekordy, ich stan nadal wynosi accepted, więc drugi obserwator nie może ich zmienić. To rozumowanie stosujemy w rzeczywistej kolejności skutków; guard obserwatora czyta stan po skutkach, a nie domyślnie pre.
+
+**Zagnieżdżenia i atomowość:** P00 oraz jego obserwatory zachowują stare rekordy, zatem skończona lista findings również je zachowuje przez indukcję po długości listy. Błąd zgłoszenia nie publikuje częściowego kroku. Odmowa albo błąd komendy nie jest legalnym Step; wejście wykonawcy pozostaje niezmienione. Krok bez zmiany stanu również spełnia S10.
+
+Wniosek ręcznego argumentu: z wartościowej semantyki przypisań, powyższej pełnej ramy i zachowania ReleaseIndex wynika `WellFormed(w) /\ ReleaseIndex(w) /\ Step(w,c,w2) => PreserveAccepted(w,w2)`. Do ponawiania tej implikacji potrzeba także `Init => WellFormed` oraz `WellFormed(w) /\ ReleaseIndex(w) /\ Step(w,c,w2) => WellFormed(w2)`. Nie wolno sprawdzać jedynie numeracji i milcząco zakładać dobrze określonych typów/odwołań w następnych krokach. Te zobowiązania inicjalizacji i zamkniętości dziedziny są częścią P1. Przy ich spełnieniu powtarzanie własności kroku daje niezmienność raz odebranego rekordu we wszystkich późniejszych stanach przebiegu. Nie trzeba wyliczać historii dochodzenia do odbioru. Argument nie zależy od liczby kroków, pytań lub wydań; jego przeniesienie na implementację wymaga jeszcze kontroli reprezentacji i realizacji skutków, a wymagany wynik TLC pozostaje otwarty.
+
+### 10.3. Granica między modelem a implementacjami
+
+- **TLA+:** rekordy i zbiory są wartościami. `ProcessCompiler.action` pomija zmianę to dla target=new_release; helper `Invalidate` i oba obserwatory mają rozdzielone zapisy. `Snapshot` buduje wartość z pól produktów. To podstawa argumentu ramy, nie dowód poprawności całego translatora.
+- **Python:** `execute_step` pracuje na kopii wejścia; `_context.snapshot` kopiuje również wartości zagnieżdżone, a `_apply_effects` kopiuje wartości przy przypisaniu, także scope i nowy rekord W06. Potrzebne jest zachowanie rozdzielenia pamięci roboczych produktów, migawki i zakresów wydań od Init przez wszystkie przypisania. Samo `deepcopy` całego wejścia nie usuwa już istniejących aliasów wewnątrz wejścia. Wstrzyknięty obiekt, w którym snapshot współdzieli słownik z items, nie spełnia tej reprezentacji.
+- **Znaleziona różnica poza ReleaseIndex:** w stanie z domeną {1,2}, current=1, accepted[1] i pending=true Python odrzuca W06, ponieważ klucz 2 istnieje (`execution._apply_effects`). Translator łączy mapy przez `releases @@ (index :> record)`; operator @@ z przypiętego modułu TLC zachowuje lewą wartość przy kolizji, a dalszy skutek przesuwa current na 2. Nie tworzy wtedy nowego rekordu. Takiego stanu nie osiąga kanoniczny Init/Next z ReleaseIndex. **S10 może mimo tej różnicy przejść: nie dowodzi więc poprawności całego W06.** Nie klasyfikujemy tego jako osiągalnego naruszenia S10 ani nie poprawiamy po cichu kontraktu wykonawców. A ma przy konkretyzacji generatora jawnie sprawdzić ReleaseIndex w kontekstach użytych do porównania semantyki; dowolny typowany wstrzyknięty stan nie wystarcza.
+
+Badanie musi oceniać pełny legalny następnik przed bounds. W szczególności W06 z wydania 2 do 3 jest granicą obecnej test_instance, lecz argument zachowania starego rekordu nadal dotyczy tego następstwa. S10 nie uzasadnia ucinania grafu dla L1/L5 ani traktowania braku kontynuacji na granicy jako zakończenia.
+
+### 10.4. Kontrakt kontroli maszynowej i czułości
+
+Zobowiązania do realizacji na istniejącym generatorze, bez nowego frameworka:
+
+| ID | Kontrola | Oczekiwany dowód / ograniczenie |
+|---|---|---|
+| S10-P1 | Init oraz zachowanie WellFormed i ReleaseIndex przez Next | `Init => WellFormed /\ ReleaseIndex` i `WellFormed /\ ReleaseIndex /\ Step => WellFormed(post) /\ ReleaseIndex(post)`. Jawne predykaty, nie filtr odrzucający błędne post. Wyłącznie pre może być ograniczony sprawdzanym Inv; post ma przejść kontrolę |
+| S10-P2 | PreserveAccepted po pełnym kroku | Każda z 28 operacji, wszystkie legalne argumenty w zadeklarowanej dziedzinie, helper/obserwatory i zagnieżdżenia; obecność accepted w pre musi być osiągnięta w próbach, nie sam pusty warunek |
+| S10-P3 | Poprawność reprezentacji Pythona | Zmiana produktu i zagnieżdżonej listy depends_on nie zmienia snapshot; zakres nowego wydania nie współdzieli listy ze starym. To odrębne od wartościowej równości TLA |
+| S10-P4 | W06 mutuje stary rekord | Mutant dopisujący `release.state := in_preparation` przed utworzeniem nowego wydania ma naruszyć dokładnie PreserveAccepted/AcceptedImmutable, przy wyłączonej kontroli pełnego oczekiwanego następnika |
+| S10-P5 | Mutacja migawki przez alias | Kontrolowane uszkodzenie implementacji kopii, a nie samo W04 z błędną treścią początkową. Trzeba wykazać późniejszą zmianę już odebranego snapshot; błąd początkowej kompletności sam w sobie dotyczy S7b |
+| S10-P6 | Niepustość i granica | Stare accepted przy current in_preparation/ready/reviewed/accepted, W06 przy current accepted i pending, zmiana w/poza scope, pełny kandydat po przekroczeniu limitu wydań. Odmowa może mieć sens jako kontrola, ale nie zastępuje legalnego przypadku |
+
+Istniejące punkty zaczepienia: `tests/test_tla_process.py::test_history_monitors_detect_mutants_without_successor_oracle` ma niezależny monitor AcceptedImmutable i mutanta W06; `test_all_witnesses_match_oracle_e2_and_tlc` oraz `test_two_release_withdrawal_and_resume_traces` odtwarzają konkretne legalne ślady; `test_full_relation_bounds_preserve_complete_candidate` obejmuje W06 poza bounds. `tests/test_execution.py::test_replay_is_deterministic_and_does_not_mutate_inputs` sprawdza izolację wyników i zagnieżdżonych wartości migawki. To istniejące, skończone próby z raportu E3.5, nie wykonanie P1–P6 dla całej dziedziny.
+
+Do kontroli kroku wystarcza pamięć pre/post i wartość logiczna wyniku S10; nie trzeba przechowywać pełnej sekwencji wszystkich wcześniejszych światów w stanie model checkera. Nie usuwamy przy tym historii wydań z samego świata. Pominięcie pozostałych pól świata lub ograniczenie domeny to osobna redukcja, wymagająca uzasadnienia według §9.3. Powyższa tabela nie deklaruje zamkniętego grafu, gotowej dziedziny wszystkich komend ani zakończonego AC03.
+
+**Decyzja agenta E3-DA27, 2026-10-30:** oprzeć konkretyzację S10 na ramie zapisów i indukcyjnym ReleaseIndex oraz oddzielić wartościowy model od reprezentacji Pythona, ponieważ sam PASS niezmienności może ukryć brak utworzenia nowego wydania. Zakres wykonany: analiza źródeł, pełna tabela 28 operacji, argument i kontrakt P1–P6. Otwarty właściciel A: domeny i budżet konkretnego sprawdzenia P1–P6; R: niezależna ocena tego sprawdzenia przed kodem. Model, AC i istniejące wyniki bez zmian.
+
+**Przegląd niezależny R, 2026-10-30:** `e3_liveness_review` niezależnie przeanalizował YAML, helper, obserwatory, zapis Python/TLA i operator @@ w przypiętym JAR, następnie §10. Zgłoszona uwaga o konieczności inicjalizacji i zachowania WellFormed została uzupełniona w §10.2/P1 i zamknięta po ponownym odczycie. Brak otwartych blokerów dla konkretyzacji zobowiązania (§9.4.1); nie jest to potwierdzenie wykonania kontroli maszynowych P1–P6.
