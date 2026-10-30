@@ -93,9 +93,9 @@ Tabela jest widokiem `docs/registers/artifacts.yaml`. Pełne członkostwo grup j
 | [e3-05-proposal](../docs/preparations/e3-05/PROPOSAL.md) | 1 | Historyczny tekst propozycji przyjętej DEC-PRO-017; aktualne gwarancje zapisuje WLASCIWOSCI. | informative / snapshot | DEC-PRO-017, U 2026-10-30: D1 tak; tekst zachowany bajtowo jako przedmiot zgody. |
 | [e3-d1-review](../docs/reviews/E3-D1-2026-10-30.md) | 1 | Niezależny przegląd wdrożenia przyjętej DEC-PRO-017; brak blokerów po korekcie katalogu i opisu F2. | evidence / snapshot | DEC-PRO-017; porównanie z przyjętą propozycją, bez odbioru E3. |
 | [e3-05-execution-docs](../docs/E3-05-RAPORT.md) | 3 | Raport i niezależne oczekiwania pełnej relacji krokowej E3.5; nie odbiór ani pełny dowód E3. | evidence / snapshot | DEC-PRO-017; wykonanie E3.5 według mapowania i E3-AC01–09. |
-| [e3-05-code](../src/isomodel/tla_process.py) | 2 | Translacja pełnego kroku YAML do TLA+ i odtwarzalny runner badania. | implementation / maintained | E3.5, mapowanie i niezależna wyrocznia; bez semantycznej zmiany modelu v0.7. |
-| [e3-05-tests](../tests/test_tla_process.py) | 2 | Ręczne oczekiwania niezależne, testy zgodności E2/TLC, odmów, granic, mutantów i monitorów historii. | verification / maintained | E3.5 RED/GREEN i poprawki R-01–06; źródła oczekiwań opisane w E3-05-WYROCZNIA. |
-| [e3-05-evidence](../tla/e3-05/author-evidence.json.gz) | 7 | Kompaktowe wyniki autora i niezależnego R, logi RED i regresji, hashe źródeł; bez kopii odtwarzalnych modułów i dumpów. | evidence / snapshot | E3.5, E3-DA24/25; ograniczenie zapisu na prośbę U 2026-10-30. |
+| [e3-05-code](../src/isomodel/tla_process.py) | 3 | Translacja pełnego kroku YAML do TLA+ i odtwarzalny runner badania. | implementation / maintained | E3.5, mapowanie i niezależna wyrocznia; bez semantycznej zmiany modelu v0.7. |
+| [e3-05-tests](../tests/test_tla_process.py) | 4 | Ręczne oczekiwania niezależne, testy zgodności E2/TLC, odmów, granic, mutantów i monitorów historii. | verification / maintained | E3.5 RED/GREEN i poprawki R-01–06; źródła oczekiwań opisane w E3-05-WYROCZNIA. |
+| [e3-05-evidence](../tla/e3-05/author-evidence.json.gz) | 8 | Kompaktowe wyniki autora i niezależnego R, logi RED i regresji, hashe źródeł; bez kopii odtwarzalnych modułów i dumpów. | evidence / snapshot | E3.5, E3-DA24/25; ograniczenie zapisu na prośbę U 2026-10-30. |
 
 ## Aktualność i kontrola kompletności
 

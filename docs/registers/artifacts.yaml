@@ -1032,6 +1032,7 @@ groups:
   owner: A
   files:
   - src/isomodel/tla_process.py
+  - src/isomodel/tla_choices.py
   - scripts/run_e3_process.py
 - id: e3-05-tests
   purpose: Ręczne oczekiwania niezależne, testy zgodności E2/TLC, odmów, granic, mutantów i monitorów historii.
@@ -1041,7 +1042,9 @@ groups:
   owner: A/R
   files:
   - tests/test_tla_process.py
+  - tests/test_tla_choices.py
   - tests/fixtures/e3/process_oracle.py
+  - tests/fixtures/e3/choices_oracle.py
 - id: e3-05-evidence
   purpose: Kompaktowe wyniki autora i niezależnego R, logi RED i regresji, hashe źródeł; bez kopii odtwarzalnych modułów i dumpów.
   authority: evidence
@@ -1056,3 +1059,4 @@ groups:
   - tla/e3-05/oracle-before-code.sha256
   - tla/e3-05/manifest.json
   - tla/e3-05/s10-evidence.json.gz
+  - tla/e3-05/choices-evidence.json.gz

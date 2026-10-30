@@ -101,20 +101,20 @@ def render_path(model,seed,commands,expected,expected_records,*,transition_ids=I
     return '\n'.join(lines),'INIT Init\nNEXT Next\nINVARIANT Availability\nINVARIANT Successor\nCHECK_DEADLOCK FALSE\n'
 
 
-def parse_dump(text):
+def parse_dump(text, *, model_values=None):
     states=[]
     for chunk in re.split(r'^State \d+:\s*$',text,flags=re.M)[1:]:
         record={}
         for entry in re.split(r'^/\\ ',chunk,flags=re.M)[1:]:
             name,sep,value=entry.partition(' = ')
             if not sep or name in record:raise ValueError('Błędny dump E3.4')
-            record[name]=parse_value(value.strip())
+            record[name]=parse_value(value.strip(), model_values=model_values)
         states.append(record)
     if not states:raise ValueError('Pusty dump E3.4')
     return states
 
 
-def parse_value(text):
+def parse_value(text, *, model_values=None):
     pattern = re.compile(r'\s*(<<|>>|\|->|:>|@@|[\[\]{}(),]|"(?:[^"\\]|\\.)*"|-?[0-9]+|[A-Za-z_][A-Za-z_0-9]*)')
     tokens=[];pos=0
     while pos<len(text):
@@ -148,18 +148,19 @@ def parse_value(text):
                 if delimiter!=',':raise ValueError('Błędna kolekcja')
         if t=='(':
             first=value()
-            if peek()==':>':take(':>');result={first:value()}
+            if peek()==':>':take(':>');result={tuple(first) if isinstance(first,list) else first:value()}
             else:
                 if not isinstance(first,dict):raise ValueError('Błędna funkcja')
                 result=first
             while peek()=='@@':
                 take('@@');part=value()
                 if isinstance(part,dict):result.update(part)
-                else:take(':>');result[part]=value()
+                else:take(':>');result[tuple(part) if isinstance(part,list) else part]=value()
             take(')');return result
         if t.startswith('"'):return json.loads(t)
         if t in ('TRUE','FALSE'):return t=='TRUE'
         if t.lstrip('-').isdecimal():return int(t)
+        if model_values is not None and t in model_values:return model_values[t]
         raise ValueError('Nieznana wartość dump '+t)
     result=value()
     if at!=len(tokens):raise ValueError('Nadmiarowy dump')

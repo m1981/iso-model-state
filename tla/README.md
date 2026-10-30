@@ -124,3 +124,12 @@ Kontrola S10 (2026-10-30), osobny ograniczony pakiet na wspólnej relacji:
 ```
 
 992 wstrzyknięte konteksty, 28 rodzajów operacji, osobne mutanty i kontrola reprezentacji Pythona. Budżet 300 s / 50 MiB; przekroczenie lub zmiana źródeł nie daje PASS. Nie jest to pełny graf ani dowód wszystkich stanów. Domeny: [mapowanie §10.5](../docs/E3-05-MAPOWANIE.md#105-pierwsza-wykonywalna-kontrola-s10--dziedzina-i-budżet); wynik i ograniczenia: [raport S10](../docs/E3-05-RAPORT.md#kontrola-s10-po-analizie-ramy--2026-10-30). Domyślny `--package process` uruchamia także dodane testy S10, więc historyczne 15 testów / 72 TLC dotyczą wcześniejszej dostawy.
+
+
+Generator wyborów i jedna próba pełnej instancji (§11):
+
+```sh
+.venv/bin/python scripts/run_e3_process.py --package choices --output artifacts/e3-choices/reproduction
+```
+
+Nowy katalog jest wymagany. Pakiet wykonuje 15 testów (cztery małe TLC; wykonana próba miała 14 testów, kontrolę retencji dodano i sprawdzono osobno po niej), potem jeden graf od Init: do 300 s/512 MiB sterty, łączny budżet pakietu 900 s/100 MiB danych roboczych. Próbkowane przekroczenie daje kod 3 / `incomplete_resources`; dane diagnostyczne pozostają. Nie powtarza badania ani nie zwiększa limitu. Graf przechowuje etykietowane krawędzie przez techniczne fazy Choose/Commit; CTL jest wykonywane tylko po potwierdzonym zakończeniu i kompletnym eksporcie. Aktualny wynik pozostaje nieukończony; nie jest dowodem całego S/L ani odbiorem E3. [Wynik i zakres recenzji](../docs/E3-05-RAPORT.md#generator-wyborów-i-próba-grafu--2026-10-30). Kompaktowe dowody: `e3-05/choices-evidence.json.gz`, słownik ścieżka → tekst, z wewnętrznym manifestem.
