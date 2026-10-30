@@ -1,6 +1,6 @@
 # Właściwości modelu i Definition of Done
 
-Właściwości, które model `model/process.yaml` musi spełniać. Każda ma: zapis formalny, narzędzie, które ją sprawdza, i **mutanta**: celowo zepsuty model, na którym musi paść (DoD 6). Status `approved`: przyjęte jako podstawa E2 przez DEC-PRO-005 (2026-10-24). Korekta G3/G6 przyjęta przez DEC-PRO-006. DEC-PRO-008 (2026-10-25) przyjmuje regułę zgody i S11. DEC-PRO-009 (2026-10-25) przyjmuje v0.6, korektę T11 i S12/S13. DEC-PRO-010 (2026-10-26) przyjmuje v0.7, S14/S15 i doprecyzowanie L4. Spełnienie właściwości wymaga testów i dowodów.
+Właściwości, które model `model/process.yaml` musi spełniać. Każda ma: zapis formalny, narzędzie, które ją sprawdza, i **mutanta**: celowo zepsuty model, na którym musi paść (DoD 6). Status `approved`: przyjęte jako podstawa E2 przez DEC-PRO-005 (2026-10-24). Korekta G3/G6 przyjęta przez DEC-PRO-006. DEC-PRO-008 (2026-10-25) przyjmuje regułę zgody i S11. DEC-PRO-009 (2026-10-25) przyjmuje v0.6, korektę T11 i S12/S13. DEC-PRO-010 (2026-10-26) przyjmuje v0.7, S14/S15 i doprecyzowanie L4. DEC-PRO-017 (2026-10-30) przyjmuje warunkowe L2/L3/L5 oraz precyzję F1–F3. Relacja krokowa v0.7 pozostaje bez zmiany. Spełnienie właściwości wymaga testów i dowodów.
 
 Notacja: `G` zawsze, `F` kiedyś, `X` w następnym kroku, `O` kiedyś w przeszłości (LTL z przeszłością); `AG`, `EF`, `EX` z CTL. `e` to dowolny element, `q` dowolne pytanie, `rel` rekord wydania o ustalonym numerze `n`. `current ≡ releases[current_release]`; `pre` i `post` oznaczają stan przed i po kroku. Identyfikatory jak w modelu (DEC-PRO-002).
 
@@ -20,7 +20,7 @@ Semantyka wielu wydań (DEC-PRO-003, INT-017): W04 utrwala własną kopię zakre
 | 1 | Zamknięty słownik: każdy typ, stan, zmienna, przejście, aktor i warunek jest w `process.yaml`; każdy stan wskazuje stan Tabeli 12 normy albo INT | test G0 przechodzi |
 | 2 | Struktura: G1–G6 | testy pytest przechodzą |
 | 3 | Bezpieczeństwo: S1–S15, z S7a i S7b zamiast S7 | Hypothesis (E2) i TLC (E3) bez naruszeń |
-| 4 | Żywotność: L1–L5 przy założeniach F1–F3 | TLC z warunkami sprawiedliwości bez naruszeń |
+| 4 | L1: możliwość zakończenia; L2/L3/L5: postęp pod jawnymi przesłankami i F1–F3; L4: budżet wersji (DEC-PRO-017) | L1: jawna metoda CTL na pełnym grafie instancji; pozostałe: TLC, czułość i niepustość przesłanek; bez utożsamiania granicy eksploracji z zakończeniem |
 | 5 | Dowód w granicach `test_instance` z uzasadnieniem granic | OBS: wersja TLC, liczba stanów, czas |
 | 6 | Każda właściwość ma mutanta, na którym pada | raport mutacji: 100% zabitych |
 | 7 | Ścieżki świadkowie WIT1–WIT5 wygenerowane i przejrzane przez użytkownika | DEC z cytatem |
@@ -69,23 +69,35 @@ S7 v0.2 jest zastąpione przez S7a i S7b (DEC-PRO-003). S7b ocenia produkty w ch
 
 ## Żywotność (L) — TLC z warunkami sprawiedliwości, E3
 
-Żywotność zależy od tego, że ludzie i agent w końcu działają. Bez tych założeń żadna żywotność nie jest prawdziwa: użytkownik może nigdy nie odpowiedzieć. Zapisujemy je jawnie.
+DEC-PRO-017: poniższe gwarancje dotyczą abstrakcyjnego mechanizmu procesu. Zarządzanie rzeczywistym postępem projektu obejmuje monitorowanie i reagowanie na odchylenia; formalna żywotność nie gwarantuje sukcesu projektu ani pozytywnej decyzji klienta. L1 opisuje istnienie drogi, a L2/L3/L5 zobowiązania przy określonych warunkach. Bezpieczeństwo S nie zależy od założeń postępu.
 
 | ID | Założenie sprawiedliwości |
 |---|---|
-| F1 | Słaba sprawiedliwość dla A i R: przejście agenta stale możliwe w końcu zachodzi. |
-| F2 | Silna sprawiedliwość dla P02: pytanie zadawane nieskończenie często w końcu dostaje odpowiedź jednoznaczną (użytkownik nie odpowiada niejednoznacznie bez końca). |
-| F3 | Użytkownik w końcu wybiera jedną z dostępnych mu akcji wobec elementu `verified` i wydania `reviewed` (nie zostawia ich na zawsze). |
+| F1 | Słaba sprawiedliwość WF osobno dla istniejącego przedmiotu, przejścia i roli A/R: stale dostępna operacja w końcu zachodzi. P00 obejmuje obie role. Świeży ID pytania i legalne dane są egzystencjalnym wyborem argumentów, nie osobnym obowiązkiem dla każdego przyszłego ID/wariantu. |
+| F2 | Silna sprawiedliwość SF(P02(q)) osobno dla każdego istniejącego pytania. Odpowiedź jednoznaczna oznacza approved/rejected dla change oraz answered dla general; nie wymaga się osobno obu odpowiedzi ani odpowiedzi pozytywnej. Powtarzane P03 nie mogą wiecznie zastępować dostępnego P02. |
+| F3 | Użytkownik w końcu wybiera dowolną legalną akcję opuszczającą verified danego produktu albo reviewed danego wydania. Nie narzucamy pozytywnego wyboru ani SF(W04). |
+
+Dostępność (`enabled`) obejmuje from, guard, priorytet W06 i istnienie legalnych wejść w modelowanej dziedzinie. Poprawny rekord evidence jest wybieralnym reprezentantem danych; ta abstrakcja sprawdza formę zapisu, nie prawdziwość lub merytoryczną trafność materiału dowodowego.
+
+Notacja: G — zawsze; F — kiedyś; FG — od pewnego momentu stale; GF — nieskończenie często. Właściwości konkretnego q/e obowiązują od jego powstania. `pending ≡ next_release_required`; `settled(e) ≡ not e.suspect or inactive(e)`; `reviewable_deps(e) ≡ forall d in deps(e): d.state in {approved, baselined} and not d.suspect`; `no_blockers ≡ not exists q: q.blocking and q.state in {open, asked}`.
+
+`admit_ahead(q)` oznacza utworzenie albo wznowienie przez P05 pytania różnego od q, które wyprzedza q w porządku P01: blocking przed nonblocking, następnie mniejszy age. Utworzenie obejmuje P00/T12/W03/W05. P03 zachowuje age i nie jest nowym przyjęciem do kolejki. W każdym skończonym stanie rejestr pytań jest skończony; bounds nie są polityką ograniczającą napływ pytań.
 
 | ID | Właściwość | Formalnie | Mutant |
 |---|---|---|---|
 | L1 | **Możliwość zakończenia bieżącej pracy** (brak zakleszczeń i uwięzienia, również po wcześniejszym odbiorze) | `AG EF done`, z definicją `done` uwzględniającą najnowsze wydanie i oczekujące W06 | usunięte W06: po zmianie odebranego elementu `next_release_required` pozostaje ustawione i nie ma ścieżki do `done` |
-| L2 | **Brak zagłodzenia pytań** | `G(q.state = open => F(q.state in {resolved, deferred}))` przy F1, F2 | P01 wybiera najnowsze pytanie zamiast najstarszego (LIFO) |
-| L3 | **Podejrzenia znikają** | `G(e.suspect => F(not e.suspect or inactive(e)))` przy F1, F3 | T12 bez utworzenia pytania (zgłoszenie znika w próżni) |
+| L2 | **Warunkowy brak zagłodzenia pytań** | `(FG not admit_ahead(q) and FG not pending) => G(q.state = open => F(q.state in {resolved, deferred}))` przy F1/F2 | P01 wybiera najnowsze zamiast najstarszego: strumień późniejszych pytań tej samej klasy nie spełnia admit_ahead(q), lecz przy LIFO wyprzedza q |
+| L3 | **Warunkowe usuwanie podejrzeń** | `(FG reviewable_deps(e) and FG not pending) => G(e.suspect => F(settled(e)))` przy F1 | T11 pozbawione skutku usunięcia suspect; dla baselined z dojrzałymi zależnościami przegląd zachodzi, lecz flaga pozostaje |
 | L4 | **Ograniczona liczba poprawek** | `G(e.rejections <= MAX_REJECTIONS)` oraz historyczny budżet S15 dla każdej wersji; brak nieskończonej pętli T01↔T03 w jednej wersji, także przez T09/T10 | warunek `rejections < MAX_REJECTIONS` usunięty z T03; T10 zeruje licznik tej samej wersji |
-| L5 | **Postęp kolejnych wydań**, a po ustaniu zmian trwały odbiór najnowszego | dla każdego numeru `n`: `G(releases[n].state = ready => F(releases[n].state in {accepted, in_preparation}))` i `G(next_release_required and current_release = n => F(current_release = n + 1))`; ponadto `(FG not scope_change) => FG(current.state = accepted and not next_release_required)` przy F1–F3 | usunięte W06 (brak postępu po odbiorze); usunięte W02 i W03 (brak zakończenia przeglądu) |
+| L5 | **Obsługa wydań i warunkowa gotowość do decyzji** | dla każdego n: `G(releases[n].state = ready => F(releases[n].state in {accepted, in_preparation}))` przy F1/F3; `G(pending and current_release = n => F(current_release = n + 1))` przy F1; ponadto `(FG not scope_change and FG complete(current.scope) and FG tests_ok and FG no_blockers) => GF(current.state in {ready, reviewed, accepted} and not pending)` przy F1 | usunięte W06; usunięte W02/W03; usunięte W01 przy kompletnym zakresie, przechodzących testach i braku blockerów — osobne mutanty trzech członów |
 
-W L5 numer `n` jest ustalony w chwili sprawdzania zobowiązania; przegląd lub odbiór innego numeru go nie spełnia. Ostatnia formuła wyklucza pozorne spełnienie przez historyczny odbiór wydania 1, gdy wydanie 2 nadal czeka. Są to wymagania do sprawdzenia w E3, nie deklaracja dowodu pod F1–F3.
+L2: po ustaniu wyprzedzającej konkurencji i przerw W06 skończona kolejka poprzedzających pytań zostaje obsłużona albo odłożona. Przesłanka obejmuje także wznowienia starszych pytań; nie nakazuje U zaprzestania zgłaszania spraw ani nie ustanawia terminu odpowiedzi.
+
+L3: gdy suspect utrzymuje się w aktywnym produkcie, stabilne dojrzałe zależności i brak pending zapewniają stałą dostępność T11. T11 obejmuje draft/verified/approved/baselined; T13 może usunąć flagę wcześniej. Dla rezerwowego none poprzedza to T00. Odmowa zmiany z T12 nie jest naprawą produktu. Przy wycofanej zależności lub ciągłych przerwach pending nie obiecujemy usunięcia flagi. Nie zastępujemy przesłanek skrótem FG ENABLED T11: poprawne wykonanie samo wyłącza T11. Pomocniczo można kontrolować konsekwencję F1 osobno dla A=T11(e), T13(e): `G((e.suspect and (ENABLED A W settled(e))) => F settled(e))`, gdzie W oznacza weak-until.
+
+L5: n jest ustalone w chwili zobowiązania; inny numer wydania go nie spełnia. Końcowy człon świadomie wymaga GF gotowości, nie odbioru: R może odsyłać przez W03, U przez W05. Po ustaniu scope_change nie powstaje nowe pending, a pozostałe obsłuży W06. Przy trwałej kompletności, testach i braku blockerów W01 ponawia przedstawienie pracy. Po rzeczywistym W04 niezmienność odebranego rekordu zapewnia S10; bez dalszej scope_change najnowsze wydanie pozostaje accepted. Nie wymuszamy SF(W02/W04) ani pozytywnej decyzji.
+
+Dla każdej warunkowej gwarancji E3 musi wykazać przypadki spełniające przesłanki, przypadki ich niespełnienia i czułość odpowiedniego mutanta. Osiągnięcie max_questions/max_versions/max_releases nie dowodzi ustania zmian lub napływu. Są to wymagania do sprawdzenia, nie deklaracja wykonanego dowodu. Historyczne ustalenia i zakres przyjętej korekty: [propozycja](preparations/e3-05/PROPOSAL.md), DEC-PRO-017 w STAN.
 
 ## Ścieżki świadkowie (DoD 7)
 

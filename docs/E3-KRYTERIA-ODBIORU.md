@@ -1,6 +1,6 @@
 # E3 — kryteria odbioru i granica wykonania
 
-2026-10-29. Podstawa: przyjęte DoD w PLAN.md i docs/WLASCIWOSCI.md, model v0.7, DEC-PRO-001/010/012/016. U: „zapisz kryteira odbioru E3 a potem przejdz do realizacji”. Dokument konkretyzuje dowody wymagane do odbioru; nie zmienia właściwości, założeń ani znaczenia zgód. Odbiór pozostaje decyzją U. Bieżący stan wykonania: docs/STAN.md; ten dokument nie jest drugim rejestrem statusów.
+2026-10-29. Podstawa: przyjęte DoD w PLAN.md i docs/WLASCIWOSCI.md, model v0.7, DEC-PRO-001/010/012/016. U: „zapisz kryteira odbioru E3 a potem przejdz do realizacji”. Dokument konkretyzuje dowody wymagane do odbioru; nie zmienia właściwości, założeń ani znaczenia zgód. Odbiór pozostaje decyzją U. Aktualizacja 2026-10-30: DEC-PRO-017 przyjęła warunkowe L2/L3/L5 i precyzję F; AC05 odnosi się do ich aktualnego brzmienia w WLASCIWOSCI, bez wymuszania pozytywnego odbioru. Bieżący stan wykonania: docs/STAN.md; ten dokument nie jest drugim rejestrem statusów.
 
 ## Wynik dla użytkownika
 

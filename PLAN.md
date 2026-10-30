@@ -6,7 +6,7 @@ Cel użytkowy przyjęty przez DEC-PRO-007 (2026-10-24, „d1 tak”): **opracowa
 
 Cel techniczny wspierający ten zamiar:
 
-Jeden, sprawdzalny model stanów produktów pracy dla zespołu „użytkownik i agent LLM”. Model ma być wolny od zakleszczeń, uwięzienia w pętlach, zagłodzenia i obejść bramek. Jest jednym źródłem dla dowodów (TLA+), testów (pytest) i programu sprawdzającego repozytoria projektów.
+Jeden, sprawdzalny model stanów produktów pracy dla zespołu „użytkownik i agent LLM”. Model ma zapewniać istnienie legalnej drogi zakończenia i brak obejść bramek; postęp i brak zagłodzenia bada się przy jawnych przesłankach L/F (DEC-PRO-017), bez obietnicy pozytywnego odbioru każdego projektu. Jest jednym źródłem dla dowodów (TLA+), testów (pytest) i programu sprawdzającego repozytoria projektów.
 
 Zgoda: DEC-PRO-001, 2026-10-23, użytkownik: „d1 tak” na DoD 1–10 i stos narzędzi.
 
@@ -35,7 +35,7 @@ Ta mapa porządkuje istniejące zobowiązania, nie dodaje etapu ani nie nadaje s
 1. Zamknięty słownik w `model/process.yaml`; każdy stan z Tabeli 12 normy albo z INT.
 2. Struktura: osiągalność, wykonalność przejść, brak ślepych stanów, determinizm, kompletność.
 3. Bezpieczeństwo: S1–S15 (S7 zastąpione przez S7a i S7b), w tym brak obejść bramek użytkownika i niezmienność odebranych wydań (DEC-PRO-003), zgoda na konkretną zmianę (DEC-PRO-008) i kontrola powiązań/zakresu (DEC-PRO-009), brak blokad przy odbiorze i budżet odrzuceń wersji (DEC-PRO-010).
-4. Żywotność: L1–L5 przy jawnych założeniach sprawiedliwości F1–F3.
+4. Żywotność: możliwość zakończenia L1 (CTL), budżet wersji L4 oraz warunkowe L2/L3/L5 przy jawnych przesłankach i F1–F3 (DEC-PRO-017). Osobno czułość i niepustość przesłanek; brak gwarancji pozytywnej decyzji U.
 5. Dowód TLC w podanych granicach; wynik jako OBS.
 6. Test mutacyjny: każda właściwość pada na co najmniej jednym celowo zepsutym modelu.
 7. Ścieżki świadkowie WIT1–WIT5 przejrzane przez użytkownika.
@@ -66,14 +66,14 @@ Stan etapów: E1 przyjęty jako podstawa E2 przez DEC-PRO-005 (2026-10-24); E2: 
 |---|---|---|
 | 1. Domknąć mapowanie | Pozostałe T06–T10/T14 oraz W/P: podważenie, zastąpienie, wycofanie, odłożenie/wznowienie, przepięcie zależności, pytania i pełny cykl wydań. Lista operacji, właściwości i oczekiwanych skutków przed kodem; niezależny R ocenia zgodność z YAML i granice. | Wiadomo, co wolno po zmianie, co wymaga ponownego sprawdzenia i czego nie wolno zaliczyć dawnym dowodem. Macierz ujawnia brak pokrycia. |
 | 2. Uzupełnić wykonanie w TDD | Niezależne przykłady poprawne i odmowy → rzeczywiście czerwone testy → rozszerzenie istniejącego generatora → porównanie pełnych stanów z Pythonem i osobną wyrocznią. Zgoda dwóch implementacji nie zastępuje wyroczni. | Narzędzie nie pozwala obejść bramki ani odrzucać legalnej drogi tylko dlatego, że mapowanie jest niepełne. |
-| 3. Sprawdzić cały przebieg | Złożyć przejścia od stanu początkowego; bezpieczeństwo S i postęp L przy jawnych F, w deklarowanych granicach danych. L1 sprawdzić osobno jako osiągalność zakończenia z każdego osiągalnego stanu; algorytm/metodę CTL ustalić przed wykonaniem. Celowe naruszenia muszą dać właściwe kontrprzykłady. | Po odmowie, odłożeniu lub zmianie po odbiorze istnieje legalna kontynuacja; pytania nie giną, wcześniejszy odbiór pozostaje niezmienny. Postęp zależy od działania aktorów zgodnie z F — nie obiecujemy zakończenia przy wiecznej bezczynności U. |
+| 3. Sprawdzić cały przebieg | Złożyć przejścia od stanu początkowego; bezpieczeństwo S i postęp L przy jawnych F, w deklarowanych granicach danych. L1 sprawdzić osobno jako osiągalność zakończenia z każdego osiągalnego stanu; algorytm/metodę CTL ustalić przed wykonaniem. Celowe naruszenia muszą dać właściwe kontrprzykłady. | Po odmowie, odłożeniu lub zmianie po odbiorze istnieje legalna kontynuacja; pytania nie giną, wcześniejszy odbiór pozostaje niezmienny. Postęp zależy od F i przesłanek L2/L3/L5; prawo do odmowy pozostaje zachowane (DEC-PRO-017). |
 | 4. Zamknąć E3 | Raport OBS: co sprawdzono, zakres, wyniki, kontrprzykłady/ograniczenia i identyfikacja materiału. Niezależne odtworzenie dobrane do ryzyka, potem jedna bramka odbioru U. | Czytelna podstawa decyzji, czy reguły nadają się do sprawdzenia na historii projektu w E4. |
 
-**Operacyjne kryteria odbioru:** [E3-AC01–09](docs/E3-KRYTERIA-ODBIORU.md), zapisane przed kontynuacją na polecenie U. Realizacja rozpoczęta: mapowanie 28 przejść i odtwarzalne próby L/F. [Wynik kontroli wstępnej](docs/preparations/e3-05/README.md) ujawnił zbyt mocne obietnice postępu; [konkretna korekta L2/L3/L5](docs/preparations/e3-05/PROPOSAL.md) oczekuje jednej decyzji U. Obowiązujące gwarancje nie zostały samodzielnie zmienione.
+**Operacyjne kryteria odbioru:** [E3-AC01–09](docs/E3-KRYTERIA-ODBIORU.md), zapisane przed kontynuacją na polecenie U. Realizacja rozpoczęta: mapowanie 28 przejść i odtwarzalne próby L/F. [Wynik kontroli wstępnej](docs/preparations/e3-05/README.md) ujawnił zbyt mocne obietnice postępu; [konkretna korekta L2/L3/L5](docs/preparations/e3-05/PROPOSAL.md) została przyjęta przez U 2026-10-30 jako DEC-PRO-017 i wdrożona w WLASCIWOSCI. Relacja krokowa v0.7 jest bez zmiany; korekta gwarancji nie jest odbiorem E3.
 
 **Granica zakończenia:** pokryta przyjęta relacja przejść i właściwości należące do E3, zgodność implementacji z modelem, brak naruszeń w zadeklarowanej instancji, wykryte wymagane mutanty i odtworzone świadki, jawne F/bounds, brak otwartych blokerów R, raport i odbiór U. Odcięcie głębokości lub timeout nie jest dowodem braku zakleszczeń/postępu; jeśli ogranicza wniosek, raport ma to wskazać. Luka w zaakceptowanej regule wymaga konkretnego kontrprzykładu i decyzji U, bez samodzielnej zmiany zamiaru.
 
-**Najbliższy rezultat:** lista brakującego pokrycia i mapowanie pełnego cyklu wydania, z przykładem „odbiór v1 → zmiana/wycofanie zależności → ponowna ocena → odbiór v2”. Z tej listy wynika zakres kodu. Bez nowego pilotażu produktu, frameworka/API/CLI i ponownego otwierania P0–P4. Zadowolenie i koszt obsługi przyszłego narzędzia sprawdzimy oddzielnie w zastosowaniu użytkowym; E3 dostarcza podstawę jego wiarygodności.
+**Najbliższy rezultat:** niezależne oczekiwania i implementacja pełnej relacji w TDD według gotowego mapowania, z przykładem „odbiór v1 → zmiana/wycofanie zależności → ponowna ocena → odbiór v2”. Z tej listy wynika zakres kodu. Bez nowego pilotażu produktu, frameworka/API/CLI i ponownego otwierania P0–P4. Zadowolenie i koszt obsługi przyszłego narzędzia sprawdzimy oddzielnie w zastosowaniu użytkowym; E3 dostarcza podstawę jego wiarygodności.
 
 ## Ograniczony pakiet N1–N3 przed kontynuacją E3
 
