@@ -34,11 +34,11 @@ Ta mapa porządkuje istniejące zobowiązania, nie dodaje etapu ani nie nadaje s
 ## Definition of Done (skrót; pełna treść w `docs/WLASCIWOSCI.md`)
 
 1. Zamknięty słownik w `model/process.yaml`; każdy stan z Tabeli 12 normy albo z INT.
-2. Struktura: osiągalność, wykonalność przejść, brak ślepych stanów, determinizm, kompletność.
+2. Struktura oraz raport G5 — według [pełnego DoD 2](docs/WLASCIWOSCI.md#definition-of-done-pełna-treść), doprecyzowanego przez DEC-PRO-018.
 3. Bezpieczeństwo: S1–S15 (S7 zastąpione przez S7a i S7b), w tym brak obejść bramek użytkownika i niezmienność odebranych wydań (DEC-PRO-003), zgoda na konkretną zmianę (DEC-PRO-008) i kontrola powiązań/zakresu (DEC-PRO-009), brak blokad przy odbiorze i budżet odrzuceń wersji (DEC-PRO-010).
 4. Żywotność: możliwość zakończenia L1 (CTL), budżet wersji L4 oraz warunkowe L2/L3/L5 przy jawnych przesłankach i F1–F3 (DEC-PRO-017). Osobno czułość i niepustość przesłanek; brak gwarancji pozytywnej decyzji U.
 5. Dowód TLC w podanych granicach; wynik jako OBS.
-6. Test mutacyjny: każda właściwość pada na co najmniej jednym celowo zepsutym modelu.
+6. Czułość sprawdzeń w zbiorze określonym przez [pełny DoD 6](docs/WLASCIWOSCI.md#definition-of-done-pełna-treść); G5 rozliczane osobno według DoD 2 (DEC-PRO-018).
 7. Ścieżki świadkowie WIT1–WIT5 przejrzane przez użytkownika.
 8. Powiązania: każdy stan i przejście → zadanie lub efekt ISO albo INT; każdy efekt PM.O1–O7, SI.O1–O7 pokryty.
 9. Zgodność: sprawdzenia czytają ten sam plik modelu; odtworzenie historii vcs-lite wykrywa znane naruszenia.

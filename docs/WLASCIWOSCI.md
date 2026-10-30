@@ -1,6 +1,6 @@
 # Właściwości modelu i Definition of Done
 
-Właściwości, które model `model/process.yaml` musi spełniać. Każda ma: zapis formalny, narzędzie, które ją sprawdza, i **mutanta**: celowo zepsuty model, na którym musi paść (DoD 6). Status `approved`: przyjęte jako podstawa E2 przez DEC-PRO-005 (2026-10-24). Korekta G3/G6 przyjęta przez DEC-PRO-006. DEC-PRO-008 (2026-10-25) przyjmuje regułę zgody i S11. DEC-PRO-009 (2026-10-25) przyjmuje v0.6, korektę T11 i S12/S13. DEC-PRO-010 (2026-10-26) przyjmuje v0.7, S14/S15 i doprecyzowanie L4. DEC-PRO-017 (2026-10-30) przyjmuje warunkowe L2/L3/L5 oraz precyzję F1–F3. Relacja krokowa v0.7 pozostaje bez zmiany. Spełnienie właściwości wymaga testów i dowodów.
+Właściwości, które model `model/process.yaml` musi spełniać. Właściwości G0–G4, G6, S1–S15 (S7a i S7b zamiast S7) oraz L1–L5 wymagają wykazania czułości według DoD 6. G5 wymaga kontroli i przeglądu raportu według DoD 2, nie mutanta właściwości procesu. Status `approved`: przyjęte jako podstawa E2 przez DEC-PRO-005 (2026-10-24). Korekta G3/G6 przyjęta przez DEC-PRO-006. DEC-PRO-008 (2026-10-25) przyjmuje regułę zgody i S11. DEC-PRO-009 (2026-10-25) przyjmuje v0.6, korektę T11 i S12/S13. DEC-PRO-010 (2026-10-26) przyjmuje v0.7, S14/S15 i doprecyzowanie L4. DEC-PRO-017 (2026-10-30) przyjmuje warunkowe L2/L3/L5 oraz precyzję F1–F3. DEC-PRO-018 (2026-10-30) rozdziela rozliczenie raportu G5 i obowiązek mutantów w DoD 2/6. Relacja krokowa v0.7 pozostaje bez zmiany. Spełnienie właściwości wymaga testów i dowodów.
 
 Notacja: `G` zawsze, `F` kiedyś, `X` w następnym kroku, `O` kiedyś w przeszłości (LTL z przeszłością); `AG`, `EF`, `EX` z CTL. `e` to dowolny element, `q` dowolne pytanie, `rel` rekord wydania o ustalonym numerze `n`. `current ≡ releases[current_release]`; `pre` i `post` oznaczają stan przed i po kroku. Identyfikatory jak w modelu (DEC-PRO-002).
 
@@ -18,11 +18,11 @@ Semantyka wielu wydań (DEC-PRO-003, INT-017): W04 utrwala własną kopię zakre
 | DoD | Kryterium | Dowód zakończenia |
 |---|---|---|
 | 1 | Zamknięty słownik: każdy typ, stan, zmienna, przejście, aktor i warunek jest w `process.yaml`; każdy stan wskazuje stan Tabeli 12 normy albo INT | test G0 przechodzi |
-| 2 | Struktura: G1–G6 | testy pytest przechodzą |
+| 2 | Struktura G1–G4/G6 oraz raport kompletności G5 | Właściwe testy struktury i raportu przechodzą; przegląd G5 rozlicza dziedziny, klasyfikacje oraz ograniczenia opisane przy G5. |
 | 3 | Bezpieczeństwo: S1–S15, z S7a i S7b zamiast S7 | Hypothesis (E2) i TLC (E3) bez naruszeń |
 | 4 | L1: możliwość zakończenia; L2/L3/L5: postęp pod jawnymi przesłankami i F1–F3; L4: budżet wersji (DEC-PRO-017) | L1: jawna metoda CTL na pełnym grafie instancji; pozostałe: TLC, czułość i niepustość przesłanek; bez utożsamiania granicy eksploracji z zakończeniem |
 | 5 | Dowód w granicach `test_instance` z uzasadnieniem granic | OBS: wersja TLC, liczba stanów, czas |
-| 6 | Każda właściwość ma mutanta, na którym pada | raport mutacji: 100% zabitych |
+| 6 | Każda właściwość G0–G4, G6, S1–S15 (S7a i S7b zamiast S7), L1–L5 ma co najmniej jeden celowo zepsuty model wykrywany właściwą metodą | Macierz właściwość → mutant → oczekiwane naruszenie → rzeczywisty wynik obejmuje cały wymieniony zbiór; wszystkie wymagane mutanty wykryte. G5 rozliczane osobno w DoD 2, poza wynikiem mutacji. Dla własności semantycznych błąd składni, środowiska lub timeout nie zastępuje naruszenia własności. |
 | 7 | Ścieżki świadkowie WIT1–WIT5 wygenerowane i przejrzane przez użytkownika | DEC z cytatem |
 | 8 | Powiązania z ISO: każde przejście ma pole `iso`; każdy efekt PM.O1–O7, SI.O1–O7 pokryty przez co najmniej jedno przejście | test G6 |
 | 9 | Sprawdzenia i dowody czytają ten sam `process.yaml`; odtworzenie historii vcs-lite wykrywa DEC-VCS-096 i Beyond Compare po DEC-VCS-102 | test odtworzenia |
@@ -37,8 +37,10 @@ Semantyka wielu wydań (DEC-PRO-003, INT-017): W04 utrwala własną kopię zakre
 | G2 | Brak martwych przejść | każde przejście jest możliwe w jakimś osiągalnym stanie systemu (warunek spełnialny) | `guard` T04 wymaga `state = approved` także dla CODE |
 | G3 | Brak ślepych stanów | każdy stan niekońcowy ma przejście wyjściowe | usunięte T07, T08 i T10 → `deferred` bez wyjścia (DEC-PRO-006) |
 | G4 | Determinizm | z danego stanu dane przejście prowadzi do dokładnie jednego stanu; cel W06 to jednoznacznie nowy rekord numer `current_release + 1` | T03 z dwoma stanami docelowymi |
-| G5 | Kompletność | dla każdej pary (stan, przejście) przejście jest zdefiniowane albo jawnie niedozwolone | — (raport, nie test) |
+| G5 | Kompletność zadeklarowanej struktury | Dla każdego rodzaju item/question/release raport obejmuje iloczyn zadeklarowanych stanów wraz ze stanem początkowym i zadeklarowanych przejść; klasyfikuje parę jako wykluczoną przez from albo dotyczącą obecnej/nowej instancji pod warunkiem spełnienia pozostałych reguł | Nie dotyczy; testy raportu i przegląd według DoD 2 |
 | G6 | Pokrycie ISO | każdy efekt PM.O1–O7, SI.O1–O7 wskazany przez co najmniej jedno przejście | usunięte W04 → PM.O2 (odbiór) niepokryty |
+
+G5 (DEC-PRO-018): przegląd wskazuje wersję modelu, pełną macierz, wynik sprawdzenia dziedzin i klasyfikacji oraz rozbieżności wobec przyjętej listy przejść. Sama liczba par nie zastępuje przeglądu. G5 nie dowodzi spełnialności guard, osiągalności ani kompletności potrzeb; wykonalność pozostaje przedmiotem G2 i właściwych badań E3. Zachowujemy istniejące testy raportu. DoD 6 nadal obejmuje właściwe błędy schematu G0/G4; wymóg semantycznego kontrprzykładu dotyczy własności semantycznych. F1–F3 pozostają założeniami podlegającymi dotychczasowym kontrolom czułości i niepustości. Historyczny odbiór E2 (DEC-PRO-012) i jego ograniczenia pozostają bez zmiany; nowego wyniku przeglądu nie dopisujemy wstecz.
 
 G6 sprawdza jawne powiązania zapisane w polach `iso`, w tym PM.O1–PM.O7 i SI.O1–SI.O7 (DEC-PRO-006). Nie dowodzi realizacji wszystkich składowych efektu ISO. Dla przejścia wielotypowego adnotacja dotyczy właściwego zastosowania, np. PM.O1 dla T02 na PLAN. Uzasadnienia przyjętych adnotacji: `model/proposals/e2-structure.yaml`; źródłem danych testów pozostaje `model/process.yaml`.
 
