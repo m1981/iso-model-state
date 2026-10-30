@@ -10,6 +10,26 @@ Jeden, sprawdzalny model stanów produktów pracy dla zespołu „użytkownik i 
 
 Zgoda: DEC-PRO-001, 2026-10-23, użytkownik: „d1 tak” na DoD 1–10 i stos narzędzi.
 
+## Bieżąca mapa prac i miejsca odbioru — 2026-10-29
+
+Ta mapa porządkuje istniejące zobowiązania, nie dodaje etapu ani nie nadaje statusu odbioru. DEC-PRO-016 zamknęła izolowaną próbę praktyczną vcs_lite z wynikiem technicznym dodatnim w dopasowanym zakresie i procesowym częściowym. Aktywnym kierunkiem ponownie jest dokończenie E3. Zachowujemy pozostałe zobowiązania E3–E5 i otwarty odbiór N1–N3. Szczegółowy punkt wznowienia: [STAN](docs/STAN.md).
+
+| Kolejność / etap | Wynik i stan | Warunek zakończenia / źródło kryteriów |
+|---|---|---|
+| E1–E2 — wykonane i odebrane | Model procesu i sprawdzenia w Pythonie, odebrana v0.7. | DEC-PRO-005 i DEC-PRO-012 w STAN; poniższy DoD techniczny. |
+| N1–N3 — wykonane, odbiór otwarty | Katalog, propozycja modelu informacji i sprawdzony przykład; pełny profil nie został wdrożony. | [Raport N3](docs/preparations/n3/REPORT.md), przegląd R i odbiór U. |
+| Próba P0 — wykonane | Izolowana gałąź vcs_lite, rozpoznany kontrakt, testy bazowe i rejestr; commit produktu b38ff93. | [Założenia próby, §12–13](docs/PROBA-ZMIANY-ARCHIWIZACJA.md#12-rejestr-rozpoczęcia-na-vcs_lite--2026-10-28). Nie jest to gotowa archiwizacja. |
+| Próba P1 — wykonane technicznie | B1: format 2, CAS/flock, ochrona metadanych, błędy i callbacki. Specyfikacja 80bcd1e, dostawa 5dafd1e, lokalny tag trial-archive-b1. | 746 testów dokładnego indeksu passed, 4 mutanty wykryte, niezależny R bez blokerów; raport i manifest w rejestrze produktu. Historyczny wynik P1; zamknięcie całej próby: DEC-PRO-016. |
+| Próba P2 — wykonane technicznie | Archiwizacja/przywracanie, pilot/control, wznawiana migracja i idempotentne polecenia; dostawa trial-archive-p2. | 783 testy dokładnego indeksu passed, zgodność magazynu B1 na danych P2, 2 mutanty wykryte, R bez blokerów. Odtworzenie kontekstu 5/5, lecz trzy niespójności dokumentów wymagały korekty; zamknięcie próby: DEC-PRO-016. |
+| Próba P3 — wykonane technicznie | Wykonanie i rzeczywiste wznowienie przez dwóch agentów bez historii rozmowy; 807 testów, R bez blokerów po jednej rundzie korekt. Dostawa trial-archive-p3; źródła aplikacji bez zmiany. | [Wynik i ograniczenia przekazania](docs/PROBA-ZMIANY-ARCHIWIZACJA.md#16-przekazanie-wykonania-p3--2026-10-29). Sam wynik P3 nie był odbiorem ani pomiarem oszczędności; późniejsze zamknięcie: DEC-PRO-016. |
+| **Próba P4 — wykonane; próba zamknięta DEC-PRO-016** | Dostawa `trial-archive-p4` / `9987fbf`, kod `7e2c1fd`: 800 testów dokładnego indeksu, 2 mutanty, R bez blokerów. Schemat 3, usunięte przejściowe sterowanie; po migracji naprawa naprzód. | [Wynik całej próby, §17](docs/PROBA-ZMIANY-ARCHIWIZACJA.md#17-wykonanie-p4--2026-10-29): częściowy wobec pełnego DoD (koszt U i ARC-11 niesprawdzone). U przyjął zamknięcie z tymi ograniczeniami; bez dalszego rozszerzania. |
+| **Pozostałe E3 — następne** | Pełna relacja, pozostałe przejścia, S/L/F i OBS; E3.1–E3.4 już wykonane. | Dowody w określonych granicach, mutanty i niezależny przegląd; bramka całego E3 nadal otwarta. |
+| E4, następnie E5 | Odtworzenie rzeczywistej historii, następnie minimalny program sprawdzający i instrukcja użycia w szablonie. | Bramki w tabeli etapów poniżej; końcowy odbiór U. CLI jest dopuszczonym kierunkiem, nie gotowym produktem. |
+
+**Kryteria mają dwa poziomy:** techniczny DoD całego projektu poniżej pozostaje przyjęty. DoD praktycznej próby jest zapisany w jej dokumencie; wyrocznie P1/P2 dopasowano do wpisów obserwowania zamiast zadań; P3 skonkretyzowano i wykonano; P4 wykonano według kontraktu przed kodem, z TDD i niezależnym R. Progi kosztu procesu w §8 są propozycją do ustalenia z U przed pomiarem. Nie oznaczamy ich jako już zatwierdzonych ani spełnionych.
+
+**Rejestr wykonania próby:** [PROBA-ARCHIWIZACJI.md w worktree produktu](artifacts/worktrees/vcs-lite-archive-trial/packages/vcs_lite/docs/PROBA-ARCHIWIZACJI.md), wpisy ARC-Z i punkt wznowienia. Dokument jest śledzony przez Git produktu, mimo że jego worktree leży w ignorowanym katalogu artifacts repo procesu. Rejestr rozpoczęcia i zmian niniejszej mapy: §12 dokumentu założeń. Nie kopiujemy tu szczegółowych wyników ani kolejnej listy testów.
+
 ## Definition of Done (skrót; pełna treść w `docs/WLASCIWOSCI.md`)
 
 1. Zamknięty słownik w `model/process.yaml`; każdy stan z Tabeli 12 normy albo z INT.
@@ -38,11 +58,30 @@ Kolejność jest ścisła: bez zgody na E1 nie piszemy kodu, bo kod i dowody wyw
 
 Stan etapów: E1 przyjęty jako podstawa E2 przez DEC-PRO-005 (2026-10-24); E2: dostawa v0.7 odebrana przez użytkownika — DEC-PRO-012 (2026-10-26, „d1 tak”), na podstawie docs/E2-RAPORT.md i docs/reviews/E2-V07-PRZEGLAD-2026-10-26.md. E3: wykonane E3.1–E3.4. Najnowsze E3.4 bada zgodę na zmianę, wpływ na zależne produkty i wydania: 514 testów passed, 413 kontroli spójności, 79 przebiegów TLC odtworzonych niezależnie, 34 mutanty z pełnymi świadkami. [Wynik i granice](docs/E3-04-RAPORT.md), [instrukcja](tla/README.md). Zgoda na narzędzie: DEC-PRO-013. E3 pozostaje w toku: dalej mapowanie pozostałych przejść T06–T10/T14 oraz W/P, pełna relacja, S/L przy F, jawna metoda CTL L1 i OBS. Odbiór całego E3 pozostaje przyszłą bramką; poprawny wycinek nie dowodzi wszystkich G/S/L.
 
+## Dokończenie E3 po zamknięciu próby
+
+2026-10-29, po DEC-PRO-016. Poniższe porządkuje wykonanie istniejącego E3, nie rozszerza DoD ani modelu. E3.1–E3.4 zachowujemy jako sprawdzone wycinki; nie powtarzamy ich projektowania. Korzyść dla klienta jest pośrednia: ograniczenie ryzyka błędnych decyzji i blokad w przyszłym narzędziu współpracy. Wynik formalny nie dowodzi wygody, satysfakcji ani oszczędności czasu U.
+
+| Kolejność | Co wykonamy | Wynik dla operatora / sprawdzalny warunek |
+|---|---|---|
+| 1. Domknąć mapowanie | Pozostałe T06–T10/T14 oraz W/P: podważenie, zastąpienie, wycofanie, odłożenie/wznowienie, przepięcie zależności, pytania i pełny cykl wydań. Lista operacji, właściwości i oczekiwanych skutków przed kodem; niezależny R ocenia zgodność z YAML i granice. | Wiadomo, co wolno po zmianie, co wymaga ponownego sprawdzenia i czego nie wolno zaliczyć dawnym dowodem. Macierz ujawnia brak pokrycia. |
+| 2. Uzupełnić wykonanie w TDD | Niezależne przykłady poprawne i odmowy → rzeczywiście czerwone testy → rozszerzenie istniejącego generatora → porównanie pełnych stanów z Pythonem i osobną wyrocznią. Zgoda dwóch implementacji nie zastępuje wyroczni. | Narzędzie nie pozwala obejść bramki ani odrzucać legalnej drogi tylko dlatego, że mapowanie jest niepełne. |
+| 3. Sprawdzić cały przebieg | Złożyć przejścia od stanu początkowego; bezpieczeństwo S i postęp L przy jawnych F, w deklarowanych granicach danych. L1 sprawdzić osobno jako osiągalność zakończenia z każdego osiągalnego stanu; algorytm/metodę CTL ustalić przed wykonaniem. Celowe naruszenia muszą dać właściwe kontrprzykłady. | Po odmowie, odłożeniu lub zmianie po odbiorze istnieje legalna kontynuacja; pytania nie giną, wcześniejszy odbiór pozostaje niezmienny. Postęp zależy od działania aktorów zgodnie z F — nie obiecujemy zakończenia przy wiecznej bezczynności U. |
+| 4. Zamknąć E3 | Raport OBS: co sprawdzono, zakres, wyniki, kontrprzykłady/ograniczenia i identyfikacja materiału. Niezależne odtworzenie dobrane do ryzyka, potem jedna bramka odbioru U. | Czytelna podstawa decyzji, czy reguły nadają się do sprawdzenia na historii projektu w E4. |
+
+**Operacyjne kryteria odbioru:** [E3-AC01–09](docs/E3-KRYTERIA-ODBIORU.md), zapisane przed kontynuacją na polecenie U. Realizacja rozpoczęta: mapowanie 28 przejść i odtwarzalne próby L/F. [Wynik kontroli wstępnej](docs/preparations/e3-05/README.md) ujawnił zbyt mocne obietnice postępu; [konkretna korekta L2/L3/L5](docs/preparations/e3-05/PROPOSAL.md) oczekuje jednej decyzji U. Obowiązujące gwarancje nie zostały samodzielnie zmienione.
+
+**Granica zakończenia:** pokryta przyjęta relacja przejść i właściwości należące do E3, zgodność implementacji z modelem, brak naruszeń w zadeklarowanej instancji, wykryte wymagane mutanty i odtworzone świadki, jawne F/bounds, brak otwartych blokerów R, raport i odbiór U. Odcięcie głębokości lub timeout nie jest dowodem braku zakleszczeń/postępu; jeśli ogranicza wniosek, raport ma to wskazać. Luka w zaakceptowanej regule wymaga konkretnego kontrprzykładu i decyzji U, bez samodzielnej zmiany zamiaru.
+
+**Najbliższy rezultat:** lista brakującego pokrycia i mapowanie pełnego cyklu wydania, z przykładem „odbiór v1 → zmiana/wycofanie zależności → ponowna ocena → odbiór v2”. Z tej listy wynika zakres kodu. Bez nowego pilotażu produktu, frameworka/API/CLI i ponownego otwierania P0–P4. Zadowolenie i koszt obsługi przyszłego narzędzia sprawdzimy oddzielnie w zastosowaniu użytkowym; E3 dostarcza podstawę jego wiarygodności.
+
 ## Ograniczony pakiet N1–N3 przed kontynuacją E3
 
 DEC-PRO-014 (2026-10-28): użytkownik przyjął N1 — orientacja w dokumentach, N2 — minimalny model informacji z diagramem logicznym, N3 — przykład, sprawdzenia i niezależny przegląd. [Plan i kryteria zakończenia](docs/PRZYROST-MODEL-INFORMACJI.md#11-plan-wykonania-i-wpływ-na-roadmapę), [rejestr zmian i postępu](docs/registers/n1-n3-changes.yaml).
 
-**Bezpośrednio po zamknięciu N3 wracamy do E3:** mapowanie T06–T10/T14 i W/P, pełna relacja, S/L/F, metoda CTL L1 i OBS. Nie dodajemy N4. Pakiet nie zmienia modelu v0.7, DoD ani odbioru E2, nie obejmuje implementacji CLI/API. Odbiór pakietu należy do U; nowe ustalenie blokujące przyjętą regułę wymaga osobnej decyzji, a nie milczącej zmiany planu.
+**Wykonanie pakietu (2026-10-28):** N1/N2 przygotowane, N3 przeprowadzone na syntetycznych zapisach; [raport i ograniczenia](docs/preparations/n3/REPORT.md), [niezależny przegląd](docs/reviews/N3-PRZEGLAD-2026-10-28.md). Pakiet oczekuje odbioru U. Wynik nie wdraża całego profilu N2-P1 ani nie zmienia DoD.
+
+**Pierwotna kolejność DEC-PRO-014:** bezpośrednio po zamknięciu N3 wracamy do E3: mapowanie T06–T10/T14 i W/P, pełna relacja, S/L/F, metoda CTL L1 i OBS. Późniejsze polecenie U uruchomiło próbę vcs_lite opisaną w bieżącej mapie powyżej; nie jest ona N4 ani odbiorem N3. Pakiet N1–N3 nie zmienia modelu v0.7, DoD ani odbioru E2, nie obejmuje implementacji CLI/API. Odbiór pakietu należy do U; nowe ustalenie blokujące przyjętą regułę wymaga osobnej decyzji, a nie milczącej zmiany planu.
 
 ## Kierunek narzędzia i sposób kolejnych przyrostów
 

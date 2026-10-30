@@ -1,0 +1,1029 @@
+{
+  "study": "N3",
+  "nature": "synthetic_tabletop_not_production_runtime",
+  "inspection": {
+    "data_sha256": "ca1e87d10353cce756758595cabf9a79343f0ae7150e4192edac319ec3257b1e",
+    "profile_section_sha256": "8691cac930e31efaee2179787f9a28cf98b336eb1191f05f7a3e6094f35de5b6",
+    "case_count": 25,
+    "source_material_count": 26,
+    "material_digest_errors": [],
+    "baseline_logical_record_counts": {
+      "product_ids": 10,
+      "revision_ids": 10,
+      "task_ids": 6,
+      "run_ids": 4,
+      "decision_ids": 3,
+      "operation_ids": 1,
+      "finding_ids": 0,
+      "links": 6,
+      "releases": 1,
+      "progress_records": 1,
+      "ledger_records": 1
+    },
+    "baseline_logical_record_total": 43,
+    "repeated_memberships_in_three_declared_pairs": {
+      "run_ids_vs_release_evidence": 4,
+      "task_ids_vs_progress_baseline": 6,
+      "scope_vs_manifest_product_ids": 9
+    },
+    "repeated_memberships_total": 19,
+    "repetition_measure_limit": "Membership repetition only in these three pairs; not all semantic duplication or redundant records.",
+    "checkspec_views_not_additional_records": 4,
+    "variant_set_assignments": 71,
+    "variant_assignments_per_case": {
+      "N3-01": 0,
+      "N3-02a": 1,
+      "N3-02b": 1,
+      "N3-02c": 2,
+      "N3-03": 0,
+      "N3-04b": 1,
+      "N3-04": 2,
+      "N3-05a": 0,
+      "N3-05b": 1,
+      "N3-06a": 4,
+      "N3-06b": 5,
+      "N3-07a": 2,
+      "N3-07b": 4,
+      "N3-07c": 2,
+      "N3-08": 1,
+      "N3-09": 12,
+      "N3-10a": 2,
+      "N3-10b": 4,
+      "N3-10c": 2,
+      "N3-10d": 3,
+      "N3-10e": 3,
+      "N3-11a": 4,
+      "N3-11b": 4,
+      "N3-12a": 5,
+      "N3-12b": 6
+    },
+    "accepted_release_sha256_before_open": "f7dcf7a2e3ed71813120c5e2006c618186ec13a74f824012d42f7833e59b9dc6",
+    "accepted_release_sha256_after_open": "f7dcf7a2e3ed71813120c5e2006c618186ec13a74f824012d42f7833e59b9dc6",
+    "base_code_process_version": 1,
+    "draft_code_process_version": 2,
+    "changed_code_process_version": 2,
+    "draft_code_material_sha256": "95579cf32927a289d088b64aaa28cd382a89dd47ed43893533d6fa5d21d79efc",
+    "authorization_trace": [
+      {
+        "step": 1,
+        "event": "attempt",
+        "actor": "U-fixture",
+        "operation": "T05",
+        "subject": "REQ-CSV-02@1",
+        "process_version": 1,
+        "decision": "DEC-CHANGE",
+        "consumed_before": false,
+        "result": "applied",
+        "consumed_after": true,
+        "pre_state": "baselined",
+        "post_state": "draft",
+        "post_process_version": 2
+      },
+      {
+        "step": 2,
+        "event": "retry_same_request",
+        "actor": "U-fixture",
+        "operation": "T05",
+        "subject": "REQ-CSV-02@1",
+        "process_version": 1,
+        "decision": "DEC-CHANGE",
+        "consumed_before": true,
+        "result": "refused",
+        "consumed_after": true,
+        "state_unchanged": true
+      }
+    ],
+    "base_code_material_sha256": "95579cf32927a289d088b64aaa28cd382a89dd47ed43893533d6fa5d21d79efc",
+    "changed_code_material_sha256": "376c8522ed540ee1f9caa1aeab69f0f05c93bc93685f116f3f13630d5d511544",
+    "cases": {
+      "N3-01": {
+        "state_sha256": "ead368370b714eda87d9f2595fc14116f4a3267e707141c478217953304eae97",
+        "duplicate_product_ids": [],
+        "undefined_active_current_revisions": [],
+        "known_runs": [
+          "RUN-FIELDS",
+          "RUN-UTF8",
+          "RUN-REVIEW",
+          "RUN-VALIDATE"
+        ],
+        "known_fails": [],
+        "unlinked_runs": [],
+        "ledger_generation": 4,
+        "inspection_generation": 4,
+        "task_done": 6,
+        "task_total": 6,
+        "baseline_task_total": 6,
+        "added_task_total": 0,
+        "current_release_state": "reviewed",
+        "current_material_manifest": [
+          "PLAN-CSV@1",
+          "REQ-CSV-01@1",
+          "REQ-CSV-02@1",
+          "DES-CSV@1",
+          "CODE-CSV@1",
+          "CHK-FIELDS@1",
+          "CHK-UTF8@1",
+          "CHK-REVIEW@1",
+          "CHK-VALIDATE@1"
+        ]
+      },
+      "N3-02a": {
+        "state_sha256": "ea0677e77d58481e516cf00de4abc7d0e202fdc80a8d5eb570372d95f2a3e47a",
+        "duplicate_product_ids": [],
+        "undefined_active_current_revisions": [
+          "REQ-CSV-02@1"
+        ],
+        "known_runs": [
+          "RUN-FIELDS",
+          "RUN-UTF8",
+          "RUN-REVIEW",
+          "RUN-VALIDATE"
+        ],
+        "known_fails": [],
+        "unlinked_runs": [],
+        "ledger_generation": 4,
+        "inspection_generation": 4,
+        "task_done": 6,
+        "task_total": 6,
+        "baseline_task_total": 6,
+        "added_task_total": 0,
+        "current_release_state": "reviewed",
+        "current_material_manifest": [
+          "PLAN-CSV@1",
+          "REQ-CSV-01@1",
+          "REQ-CSV-02@1",
+          "DES-CSV@1",
+          "CODE-CSV@1",
+          "CHK-FIELDS@1",
+          "CHK-UTF8@1",
+          "CHK-REVIEW@1",
+          "CHK-VALIDATE@1"
+        ]
+      },
+      "N3-02b": {
+        "state_sha256": "c2641e63e2e8d7d5b0fefa1a3f50d8acd94346a817265511b272c68dd99676fa",
+        "duplicate_product_ids": [
+          "REQ-CSV-02"
+        ],
+        "undefined_active_current_revisions": [],
+        "known_runs": [
+          "RUN-FIELDS",
+          "RUN-UTF8",
+          "RUN-REVIEW",
+          "RUN-VALIDATE"
+        ],
+        "known_fails": [],
+        "unlinked_runs": [],
+        "ledger_generation": 4,
+        "inspection_generation": 4,
+        "task_done": 6,
+        "task_total": 6,
+        "baseline_task_total": 6,
+        "added_task_total": 0,
+        "current_release_state": "reviewed",
+        "current_material_manifest": [
+          "PLAN-CSV@1",
+          "REQ-CSV-01@1",
+          "REQ-CSV-02@1",
+          "DES-CSV@1",
+          "CODE-CSV@1",
+          "CHK-FIELDS@1",
+          "CHK-UTF8@1",
+          "CHK-REVIEW@1",
+          "CHK-VALIDATE@1"
+        ]
+      },
+      "N3-02c": {
+        "state_sha256": "ecd3a5cf2a3cf665ea3584f94cc6e1ee84a4e5a00db63d8aa0415e017cfb8483",
+        "duplicate_product_ids": [],
+        "undefined_active_current_revisions": [],
+        "known_runs": [
+          "RUN-FIELDS",
+          "RUN-UTF8",
+          "RUN-REVIEW",
+          "RUN-VALIDATE"
+        ],
+        "known_fails": [],
+        "unlinked_runs": [],
+        "ledger_generation": 4,
+        "inspection_generation": 4,
+        "task_done": 6,
+        "task_total": 6,
+        "baseline_task_total": 6,
+        "added_task_total": 0,
+        "current_release_state": "reviewed",
+        "current_material_manifest": [
+          "PLAN-CSV@1",
+          "REQ-CSV-01@1",
+          "REQ-CSV-02@1",
+          "DES-CSV@1",
+          "CODE-CSV@1",
+          "CHK-FIELDS@1",
+          "CHK-UTF8@1",
+          "CHK-REVIEW@1",
+          "CHK-VALIDATE@1"
+        ]
+      },
+      "N3-03": {
+        "state_sha256": "ead368370b714eda87d9f2595fc14116f4a3267e707141c478217953304eae97",
+        "duplicate_product_ids": [],
+        "undefined_active_current_revisions": [],
+        "known_runs": [
+          "RUN-FIELDS",
+          "RUN-UTF8",
+          "RUN-REVIEW",
+          "RUN-VALIDATE"
+        ],
+        "known_fails": [],
+        "unlinked_runs": [],
+        "ledger_generation": 4,
+        "inspection_generation": 4,
+        "task_done": 6,
+        "task_total": 6,
+        "baseline_task_total": 6,
+        "added_task_total": 0,
+        "current_release_state": "reviewed",
+        "current_material_manifest": [
+          "PLAN-CSV@1",
+          "REQ-CSV-01@1",
+          "REQ-CSV-02@1",
+          "DES-CSV@1",
+          "CODE-CSV@1",
+          "CHK-FIELDS@1",
+          "CHK-UTF8@1",
+          "CHK-REVIEW@1",
+          "CHK-VALIDATE@1"
+        ]
+      },
+      "N3-04b": {
+        "state_sha256": "2496976c7778e6645fb7c52c7d9687019e797424925999e3b7bedfd82c89fcfd",
+        "duplicate_product_ids": [],
+        "undefined_active_current_revisions": [],
+        "known_runs": [
+          "RUN-FIELDS",
+          "RUN-UTF8",
+          "RUN-REVIEW",
+          "RUN-VALIDATE"
+        ],
+        "known_fails": [],
+        "unlinked_runs": [],
+        "ledger_generation": 4,
+        "inspection_generation": 4,
+        "task_done": 6,
+        "task_total": 6,
+        "baseline_task_total": 6,
+        "added_task_total": 0,
+        "current_release_state": "reviewed",
+        "current_material_manifest": [
+          "PLAN-CSV@1",
+          "REQ-CSV-01@1",
+          "REQ-CSV-02@1",
+          "DES-CSV@1",
+          "CODE-CSV@1",
+          "CHK-FIELDS@1",
+          "CHK-UTF8@1",
+          "CHK-REVIEW@1",
+          "CHK-VALIDATE@1"
+        ]
+      },
+      "N3-04": {
+        "state_sha256": "b18f6d0ec39b4912fc225bab02395abf9238dc7720e3b7984b559a2fcae8bcf6",
+        "duplicate_product_ids": [],
+        "undefined_active_current_revisions": [],
+        "known_runs": [
+          "RUN-FIELDS",
+          "RUN-REVIEW",
+          "RUN-VALIDATE"
+        ],
+        "known_fails": [],
+        "unlinked_runs": [],
+        "ledger_generation": 4,
+        "inspection_generation": 4,
+        "task_done": 6,
+        "task_total": 6,
+        "baseline_task_total": 6,
+        "added_task_total": 0,
+        "current_release_state": "reviewed",
+        "current_material_manifest": [
+          "PLAN-CSV@1",
+          "REQ-CSV-01@1",
+          "REQ-CSV-02@1",
+          "DES-CSV@1",
+          "CODE-CSV@1",
+          "CHK-FIELDS@1",
+          "CHK-UTF8@1",
+          "CHK-REVIEW@1",
+          "CHK-VALIDATE@1"
+        ]
+      },
+      "N3-05a": {
+        "state_sha256": "ead368370b714eda87d9f2595fc14116f4a3267e707141c478217953304eae97",
+        "duplicate_product_ids": [],
+        "undefined_active_current_revisions": [],
+        "known_runs": [
+          "RUN-FIELDS",
+          "RUN-UTF8",
+          "RUN-REVIEW",
+          "RUN-VALIDATE"
+        ],
+        "known_fails": [],
+        "unlinked_runs": [],
+        "ledger_generation": 4,
+        "inspection_generation": 4,
+        "task_done": 6,
+        "task_total": 6,
+        "baseline_task_total": 6,
+        "added_task_total": 0,
+        "current_release_state": "reviewed",
+        "current_material_manifest": [
+          "PLAN-CSV@1",
+          "REQ-CSV-01@1",
+          "REQ-CSV-02@1",
+          "DES-CSV@1",
+          "CODE-CSV@1",
+          "CHK-FIELDS@1",
+          "CHK-UTF8@1",
+          "CHK-REVIEW@1",
+          "CHK-VALIDATE@1"
+        ]
+      },
+      "N3-05b": {
+        "state_sha256": "5ea615caecc67861a65e92e4cbba95c176c4e751262d75020438081b9a5dcb27",
+        "duplicate_product_ids": [],
+        "undefined_active_current_revisions": [],
+        "known_runs": [
+          "RUN-FIELDS",
+          "RUN-UTF8",
+          "RUN-REVIEW",
+          "RUN-VALIDATE"
+        ],
+        "known_fails": [],
+        "unlinked_runs": [],
+        "ledger_generation": 4,
+        "inspection_generation": 4,
+        "task_done": 6,
+        "task_total": 6,
+        "baseline_task_total": 6,
+        "added_task_total": 0,
+        "current_release_state": "reviewed",
+        "current_material_manifest": [
+          "PLAN-CSV@1",
+          "REQ-CSV-01@1",
+          "REQ-CSV-02@1",
+          "DES-CSV@1",
+          "CODE-CSV@1",
+          "CHK-FIELDS@1",
+          "CHK-UTF8@1",
+          "CHK-REVIEW@1",
+          "CHK-VALIDATE@1"
+        ]
+      },
+      "N3-06a": {
+        "state_sha256": "14981f15f4314d4f4670bc905a2dbe78c1af24c7d522d5d6cecb5e46c60e563b",
+        "duplicate_product_ids": [],
+        "undefined_active_current_revisions": [],
+        "known_runs": [
+          "RUN-FIELDS",
+          "RUN-UTF8",
+          "RUN-REVIEW",
+          "RUN-VALIDATE"
+        ],
+        "known_fails": [],
+        "unlinked_runs": [],
+        "ledger_generation": 4,
+        "inspection_generation": 4,
+        "task_done": 6,
+        "task_total": 6,
+        "baseline_task_total": 6,
+        "added_task_total": 0,
+        "current_release_state": "reviewed",
+        "current_material_manifest": [
+          "PLAN-CSV@1",
+          "REQ-CSV-01@1",
+          "REQ-CSV-02@1",
+          "DES-CSV@1",
+          "CODE-CSV@2",
+          "CHK-FIELDS@1",
+          "CHK-UTF8@1",
+          "CHK-REVIEW@1",
+          "CHK-VALIDATE@1"
+        ]
+      },
+      "N3-06b": {
+        "state_sha256": "c6089fedf3f8b3f88bfce290bf666a3b981ba16399aa40e77ddacc41a5d638e7",
+        "duplicate_product_ids": [],
+        "undefined_active_current_revisions": [],
+        "known_runs": [
+          "RUN-FIELDS",
+          "RUN-UTF8",
+          "RUN-REVIEW",
+          "RUN-VALIDATE"
+        ],
+        "known_fails": [],
+        "unlinked_runs": [],
+        "ledger_generation": 4,
+        "inspection_generation": 4,
+        "task_done": 6,
+        "task_total": 6,
+        "baseline_task_total": 6,
+        "added_task_total": 0,
+        "current_release_state": "reviewed",
+        "current_material_manifest": [
+          "PLAN-CSV@1",
+          "REQ-CSV-01@1",
+          "REQ-CSV-02@1",
+          "DES-CSV@1",
+          "CODE-CSV@2",
+          "CHK-FIELDS@1",
+          "CHK-UTF8@1",
+          "CHK-REVIEW@1",
+          "CHK-VALIDATE@1"
+        ]
+      },
+      "N3-07a": {
+        "state_sha256": "6bfb46844dfdb76a7d4caf9b338f14f291aa49ca5219afde70e6b119f2a80a07",
+        "duplicate_product_ids": [],
+        "undefined_active_current_revisions": [],
+        "known_runs": [
+          "RUN-FIELDS",
+          "RUN-UTF8",
+          "RUN-REVIEW",
+          "RUN-VALIDATE",
+          "RUN-LATE"
+        ],
+        "known_fails": [
+          "RUN-LATE"
+        ],
+        "unlinked_runs": [
+          "RUN-LATE"
+        ],
+        "ledger_generation": 5,
+        "inspection_generation": 4,
+        "task_done": 6,
+        "task_total": 6,
+        "baseline_task_total": 6,
+        "added_task_total": 0,
+        "current_release_state": "reviewed",
+        "current_material_manifest": [
+          "PLAN-CSV@1",
+          "REQ-CSV-01@1",
+          "REQ-CSV-02@1",
+          "DES-CSV@1",
+          "CODE-CSV@1",
+          "CHK-FIELDS@1",
+          "CHK-UTF8@1",
+          "CHK-REVIEW@1",
+          "CHK-VALIDATE@1"
+        ]
+      },
+      "N3-07b": {
+        "state_sha256": "520f119b52db6bbed6654a99b4bcafae612cb5db3f2196968f0bd627f0539809",
+        "duplicate_product_ids": [],
+        "undefined_active_current_revisions": [],
+        "known_runs": [
+          "RUN-FIELDS",
+          "RUN-UTF8",
+          "RUN-REVIEW",
+          "RUN-VALIDATE",
+          "RUN-LATE"
+        ],
+        "known_fails": [
+          "RUN-LATE"
+        ],
+        "unlinked_runs": [
+          "RUN-LATE"
+        ],
+        "ledger_generation": 5,
+        "inspection_generation": 4,
+        "task_done": 6,
+        "task_total": 6,
+        "baseline_task_total": 6,
+        "added_task_total": 0,
+        "current_release_state": "reviewed",
+        "current_material_manifest": [
+          "PLAN-CSV@1",
+          "REQ-CSV-01@1",
+          "REQ-CSV-02@1",
+          "DES-CSV@1",
+          "CODE-CSV@1",
+          "CHK-FIELDS@1",
+          "CHK-UTF8@1",
+          "CHK-REVIEW@1",
+          "CHK-VALIDATE@1"
+        ]
+      },
+      "N3-07c": {
+        "state_sha256": "330f54388b41ecc0423dc3a370b45f2c2ff38e7474da6fae7b0dd8ab2daab7c7",
+        "duplicate_product_ids": [],
+        "undefined_active_current_revisions": [],
+        "known_runs": [
+          "RUN-FIELDS",
+          "RUN-UTF8",
+          "RUN-REVIEW",
+          "RUN-VALIDATE",
+          "RUN-LATE",
+          "RUN-NEWPASS"
+        ],
+        "known_fails": [
+          "RUN-LATE"
+        ],
+        "unlinked_runs": [
+          "RUN-LATE",
+          "RUN-NEWPASS"
+        ],
+        "ledger_generation": 6,
+        "inspection_generation": 4,
+        "task_done": 6,
+        "task_total": 6,
+        "baseline_task_total": 6,
+        "added_task_total": 0,
+        "current_release_state": "reviewed",
+        "current_material_manifest": [
+          "PLAN-CSV@1",
+          "REQ-CSV-01@1",
+          "REQ-CSV-02@1",
+          "DES-CSV@1",
+          "CODE-CSV@1",
+          "CHK-FIELDS@1",
+          "CHK-UTF8@1",
+          "CHK-REVIEW@1",
+          "CHK-VALIDATE@1"
+        ]
+      },
+      "N3-08": {
+        "state_sha256": "cf4ea44f1d7cc2cf5d4d1a22a5599c4ae102f94266398ef16ef7655f1c5939bc",
+        "duplicate_product_ids": [],
+        "undefined_active_current_revisions": [],
+        "known_runs": [
+          "RUN-FIELDS",
+          "RUN-UTF8",
+          "RUN-REVIEW",
+          "RUN-VALIDATE"
+        ],
+        "known_fails": [],
+        "unlinked_runs": [],
+        "ledger_generation": 4,
+        "inspection_generation": 4,
+        "task_done": 6,
+        "task_total": 6,
+        "baseline_task_total": 6,
+        "added_task_total": 0,
+        "current_release_state": "reviewed",
+        "current_material_manifest": [
+          "PLAN-CSV@1",
+          "REQ-CSV-01@1",
+          "REQ-CSV-02@1",
+          "DES-CSV@1",
+          "CODE-CSV@1",
+          "CHK-FIELDS@1",
+          "CHK-UTF8@1",
+          "CHK-REVIEW@1",
+          "CHK-VALIDATE@1"
+        ]
+      },
+      "N3-09": {
+        "state_sha256": "1dd4f908c5c2e9d678c4f54758f180c4be59ddd518f81487a805cea88d9c8598",
+        "duplicate_product_ids": [],
+        "undefined_active_current_revisions": [],
+        "known_runs": [
+          "RUN-FIELDS",
+          "RUN-UTF8",
+          "RUN-REVIEW",
+          "RUN-VALIDATE",
+          "RUN-LATE"
+        ],
+        "known_fails": [
+          "RUN-LATE"
+        ],
+        "unlinked_runs": [
+          "RUN-LATE"
+        ],
+        "ledger_generation": 5,
+        "inspection_generation": 4,
+        "task_done": 7,
+        "task_total": 7,
+        "baseline_task_total": 6,
+        "added_task_total": 1,
+        "current_release_state": "reviewed",
+        "current_material_manifest": [
+          "PLAN-CSV@1",
+          "REQ-CSV-01@1",
+          "REQ-CSV-02@1",
+          "DES-CSV@1",
+          "CODE-CSV@2",
+          "CHK-FIELDS@1",
+          "CHK-UTF8@1",
+          "CHK-REVIEW@1",
+          "CHK-VALIDATE@1"
+        ]
+      },
+      "N3-10a": {
+        "state_sha256": "191755fcf0d5bb6f79a2edf8b3d6343c40de09800a6a0b89ced0eea2ba587f43",
+        "duplicate_product_ids": [],
+        "undefined_active_current_revisions": [],
+        "known_runs": [
+          "RUN-FIELDS",
+          "RUN-UTF8",
+          "RUN-REVIEW",
+          "RUN-VALIDATE"
+        ],
+        "known_fails": [],
+        "unlinked_runs": [],
+        "ledger_generation": 4,
+        "inspection_generation": 4,
+        "task_done": 6,
+        "task_total": 6,
+        "baseline_task_total": 6,
+        "added_task_total": 0,
+        "current_release_state": "reviewed",
+        "current_material_manifest": [
+          "PLAN-CSV@1",
+          "REQ-CSV-01@1",
+          "REQ-CSV-02@1",
+          "DES-CSV@1",
+          "CODE-CSV@1",
+          "CHK-FIELDS@1",
+          "CHK-UTF8@1",
+          "CHK-REVIEW@1",
+          "CHK-VALIDATE@1"
+        ]
+      },
+      "N3-10b": {
+        "state_sha256": "214efd1bceccf3a69f272be8d17502be7b8c5adf705f2ac5801f5078b479edd2",
+        "duplicate_product_ids": [],
+        "undefined_active_current_revisions": [],
+        "known_runs": [
+          "RUN-FIELDS",
+          "RUN-UTF8",
+          "RUN-REVIEW",
+          "RUN-VALIDATE"
+        ],
+        "known_fails": [],
+        "unlinked_runs": [],
+        "ledger_generation": 4,
+        "inspection_generation": 4,
+        "task_done": 6,
+        "task_total": 6,
+        "baseline_task_total": 6,
+        "added_task_total": 0,
+        "current_release_state": "reviewed",
+        "current_material_manifest": [
+          "PLAN-CSV@1",
+          "REQ-CSV-01@1",
+          "REQ-CSV-02@1",
+          "DES-CSV@1",
+          "CODE-CSV@1",
+          "CHK-FIELDS@1",
+          "CHK-UTF8@1",
+          "CHK-REVIEW@1",
+          "CHK-VALIDATE@1"
+        ]
+      },
+      "N3-10c": {
+        "state_sha256": "ac54179dffe4c3cec9859f1f7210605bdd054940fdcc8d850b7642be1278ca86",
+        "duplicate_product_ids": [],
+        "undefined_active_current_revisions": [],
+        "known_runs": [
+          "RUN-FIELDS",
+          "RUN-UTF8",
+          "RUN-REVIEW",
+          "RUN-VALIDATE"
+        ],
+        "known_fails": [],
+        "unlinked_runs": [],
+        "ledger_generation": 4,
+        "inspection_generation": 4,
+        "task_done": 6,
+        "task_total": 6,
+        "baseline_task_total": 6,
+        "added_task_total": 0,
+        "current_release_state": "reviewed",
+        "current_material_manifest": [
+          "PLAN-CSV@1",
+          "REQ-CSV-01@1",
+          "REQ-CSV-02@1",
+          "DES-CSV@1",
+          "CODE-CSV@1",
+          "CHK-FIELDS@1",
+          "CHK-UTF8@1",
+          "CHK-REVIEW@1",
+          "CHK-VALIDATE@1"
+        ]
+      },
+      "N3-10d": {
+        "state_sha256": "69a58eb0ed980c2df237a27c4c60f61dc24db37c4e88e1dc3a81f97dbf477222",
+        "duplicate_product_ids": [],
+        "undefined_active_current_revisions": [],
+        "known_runs": [
+          "RUN-FIELDS",
+          "RUN-UTF8",
+          "RUN-REVIEW",
+          "RUN-VALIDATE"
+        ],
+        "known_fails": [],
+        "unlinked_runs": [],
+        "ledger_generation": 4,
+        "inspection_generation": 4,
+        "task_done": 6,
+        "task_total": 6,
+        "baseline_task_total": 6,
+        "added_task_total": 0,
+        "current_release_state": "reviewed",
+        "current_material_manifest": [
+          "PLAN-CSV@1",
+          "REQ-CSV-01@1",
+          "REQ-CSV-02@1",
+          "DES-CSV@1",
+          "CODE-CSV@1",
+          "CHK-FIELDS@1",
+          "CHK-UTF8@1",
+          "CHK-REVIEW@1",
+          "CHK-VALIDATE@1"
+        ]
+      },
+      "N3-10e": {
+        "state_sha256": "3662ac758761e14dbbb09f61a04560d9b10819d3eaded74395a6777610ca60bd",
+        "duplicate_product_ids": [],
+        "undefined_active_current_revisions": [],
+        "known_runs": [
+          "RUN-FIELDS",
+          "RUN-UTF8",
+          "RUN-REVIEW",
+          "RUN-VALIDATE"
+        ],
+        "known_fails": [],
+        "unlinked_runs": [],
+        "ledger_generation": 4,
+        "inspection_generation": 4,
+        "task_done": 6,
+        "task_total": 6,
+        "baseline_task_total": 6,
+        "added_task_total": 0,
+        "current_release_state": "reviewed",
+        "current_material_manifest": [
+          "PLAN-CSV@1",
+          "REQ-CSV-01@1",
+          "REQ-CSV-02@1",
+          "DES-CSV@1",
+          "CODE-CSV@1",
+          "CHK-FIELDS@1",
+          "CHK-UTF8@1",
+          "CHK-REVIEW@1",
+          "CHK-VALIDATE@1"
+        ]
+      },
+      "N3-11a": {
+        "state_sha256": "d8c35b7b35daaa4c7f01c21e5ec8ddc637596fb1452299709b61834170abed1e",
+        "duplicate_product_ids": [],
+        "undefined_active_current_revisions": [],
+        "known_runs": [
+          "RUN-FIELDS",
+          "RUN-UTF8",
+          "RUN-REVIEW",
+          "RUN-VALIDATE"
+        ],
+        "known_fails": [],
+        "unlinked_runs": [],
+        "ledger_generation": 4,
+        "inspection_generation": 4,
+        "task_done": 6,
+        "task_total": 6,
+        "baseline_task_total": 6,
+        "added_task_total": 0,
+        "current_release_state": "accepted",
+        "current_material_manifest": [
+          "PLAN-CSV@1",
+          "REQ-CSV-01@1",
+          "REQ-CSV-02@1",
+          "DES-CSV@1",
+          "CODE-CSV@1",
+          "CHK-FIELDS@1",
+          "CHK-UTF8@1",
+          "CHK-REVIEW@1",
+          "CHK-VALIDATE@1"
+        ]
+      },
+      "N3-11b": {
+        "state_sha256": "8bd42988d02dfeee946ce8ec0dade9fc4e84f5df2c6a3663514d6159bd1e5dd7",
+        "duplicate_product_ids": [],
+        "undefined_active_current_revisions": [],
+        "known_runs": [
+          "RUN-FIELDS",
+          "RUN-UTF8",
+          "RUN-REVIEW",
+          "RUN-VALIDATE"
+        ],
+        "known_fails": [],
+        "unlinked_runs": [
+          "RUN-FIELDS",
+          "RUN-REVIEW",
+          "RUN-UTF8",
+          "RUN-VALIDATE"
+        ],
+        "ledger_generation": 4,
+        "inspection_generation": 4,
+        "task_done": 6,
+        "task_total": 6,
+        "baseline_task_total": 6,
+        "added_task_total": 0,
+        "current_release_state": "in_preparation",
+        "current_material_manifest": null
+      },
+      "N3-12a": {
+        "state_sha256": "3adc4471e4575062d661376c612583432b84cf143e2cb0488e30e90001a995e1",
+        "duplicate_product_ids": [],
+        "undefined_active_current_revisions": [],
+        "known_runs": [
+          "RUN-FIELDS",
+          "RUN-UTF8",
+          "RUN-REVIEW",
+          "RUN-VALIDATE",
+          "RUN-LATE",
+          "RUN-FIX"
+        ],
+        "known_fails": [
+          "RUN-LATE"
+        ],
+        "unlinked_runs": [
+          "RUN-FIX",
+          "RUN-LATE"
+        ],
+        "ledger_generation": 7,
+        "inspection_generation": 4,
+        "task_done": 7,
+        "task_total": 7,
+        "baseline_task_total": 6,
+        "added_task_total": 1,
+        "current_release_state": "reviewed",
+        "current_material_manifest": [
+          "PLAN-CSV@1",
+          "REQ-CSV-01@1",
+          "REQ-CSV-02@1",
+          "DES-CSV@1",
+          "CODE-CSV@2",
+          "CHK-FIELDS@1",
+          "CHK-UTF8@1",
+          "CHK-REVIEW@1",
+          "CHK-VALIDATE@1"
+        ]
+      },
+      "N3-12b": {
+        "state_sha256": "138498a2227b48e6ed862d58989d08dc229df1f4228732c4d3b9012851ffedff",
+        "duplicate_product_ids": [],
+        "undefined_active_current_revisions": [],
+        "known_runs": [
+          "RUN-FIELDS",
+          "RUN-UTF8",
+          "RUN-REVIEW",
+          "RUN-VALIDATE",
+          "RUN-LATE",
+          "RUN-FIX",
+          "RUN-RECURRENCE"
+        ],
+        "known_fails": [
+          "RUN-LATE",
+          "RUN-RECURRENCE"
+        ],
+        "unlinked_runs": [
+          "RUN-FIX",
+          "RUN-LATE",
+          "RUN-RECURRENCE"
+        ],
+        "ledger_generation": 8,
+        "inspection_generation": 4,
+        "task_done": 7,
+        "task_total": 7,
+        "baseline_task_total": 6,
+        "added_task_total": 1,
+        "current_release_state": "reviewed",
+        "current_material_manifest": [
+          "PLAN-CSV@1",
+          "REQ-CSV-01@1",
+          "REQ-CSV-02@1",
+          "DES-CSV@1",
+          "CODE-CSV@2",
+          "CHK-FIELDS@1",
+          "CHK-UTF8@1",
+          "CHK-REVIEW@1",
+          "CHK-VALIDATE@1"
+        ]
+      }
+    },
+    "limitations": "Facts about synthetic records; no rule evaluator, actual CSV tests, API or concurrency proof."
+  },
+  "oracle_section_sha256": "c3019a7e7fb9e7198dc2095162295b1a7336c63f56e0028443a994c86e5133d1",
+  "input_file_sha256": {
+    "docs/preparations/n3/case-data.yaml": "ca1e87d10353cce756758595cabf9a79343f0ae7150e4192edac319ec3257b1e",
+    "docs/preparations/n3/case-data-v1.yaml.gz": "4ee7b7edef816dfefef14a2e4c14bd9c1cd8ead944c90bbb130c85ab4bbd86b3",
+    "docs/preparations/n3/case-data-v2.yaml.gz": "237a5dc0d2a1443eaa2e2733a319cfd35e61c6ccafb2000efe912dd4686812f4",
+    "docs/preparations/n3/inspect_data.py": "14b403489e77a96f7e4197f7a2437f9a0a7d78a8981976f285a5f24384a62dc7",
+    "docs/preparations/n3/author-readings.md": "f89564d4661807c810f02f7c452f3373d81bfd6519c745c249b234bafe360eff",
+    "docs/preparations/n3/reviewer-readings.md": "2f42d8667dc01042a54794d0f660edaf8e94c016d481c2a66585544e3037ec8c"
+  },
+  "inventory_trial": {
+    "before": {
+      "exit_code": 0,
+      "output": {
+        "tracked": 588,
+        "untracked": [
+          "docs/preparations/n3/author-readings.md",
+          "docs/preparations/n3/case-data.yaml",
+          "docs/preparations/n3/inspect_data.py",
+          "docs/preparations/n3/reviewer-readings.md"
+        ],
+        "total": 592,
+        "classified": 592,
+        "groups": 49,
+        "errors": [],
+        "self_checks": 8,
+        "authority_decisions_pending": [],
+        "limitation": "Checks inventory and metadata, not truth, evidence freshness or user acceptance."
+      }
+    },
+    "during": {
+      "exit_code": 1,
+      "output": {
+        "tracked": 588,
+        "untracked": [
+          "docs/preparations/n3/UNREGISTERED-N3-CONTROL.txt",
+          "docs/preparations/n3/author-readings.md",
+          "docs/preparations/n3/case-data.yaml",
+          "docs/preparations/n3/inspect_data.py",
+          "docs/preparations/n3/reviewer-readings.md"
+        ],
+        "total": 593,
+        "classified": 592,
+        "groups": 49,
+        "errors": [
+          "unclassified file: docs/preparations/n3/UNREGISTERED-N3-CONTROL.txt"
+        ],
+        "self_checks": 8,
+        "authority_decisions_pending": [],
+        "limitation": "Checks inventory and metadata, not truth, evidence freshness or user acceptance."
+      }
+    },
+    "after": {
+      "exit_code": 0,
+      "output": {
+        "tracked": 588,
+        "untracked": [
+          "docs/preparations/n3/author-readings.md",
+          "docs/preparations/n3/case-data.yaml",
+          "docs/preparations/n3/inspect_data.py",
+          "docs/preparations/n3/reviewer-readings.md"
+        ],
+        "total": 592,
+        "classified": 592,
+        "groups": 49,
+        "errors": [],
+        "self_checks": 8,
+        "authority_decisions_pending": [],
+        "limitation": "Checks inventory and metadata, not truth, evidence freshness or user acceptance."
+      }
+    },
+    "restored": true
+  },
+  "protected_baseline": "0bf7add",
+  "unchanged_files_count": 582,
+  "excluded_maintained_docs": [
+    "PLAN.md",
+    "docs/KATALOG.md",
+    "docs/PRZYROST-MODEL-INFORMACJI.md",
+    "docs/STAN.md",
+    "docs/registers/artifacts.yaml",
+    "docs/registers/n1-n3-changes.yaml"
+  ],
+  "limitations": [
+    "Nie ocenia działania programu CSV.",
+    "Nie jest kontrolerem reguł N2-P1 ani testem atomowości API.",
+    "Liczba rekordów/edycji syntetycznych nie mierzy czasu i korzyści realnego U."
+  ],
+  "final_catalog": {
+    "tracked": 588,
+    "untracked": [
+      "docs/preparations/n3/REPORT.md",
+      "docs/preparations/n3/author-readings.md",
+      "docs/preparations/n3/case-data-v1.yaml.gz",
+      "docs/preparations/n3/case-data-v2.yaml.gz",
+      "docs/preparations/n3/case-data.yaml",
+      "docs/preparations/n3/checks.json",
+      "docs/preparations/n3/inspect_data.py",
+      "docs/preparations/n3/reviewer-readings.md",
+      "docs/reviews/N3-PRZEGLAD-2026-10-28.md"
+    ],
+    "total": 597,
+    "classified": 597,
+    "groups": 50,
+    "errors": [],
+    "self_checks": 8,
+    "authority_decisions_pending": [],
+    "limitation": "Checks inventory and metadata, not truth, evidence freshness or user acceptance."
+  },
+  "section_hash_recipe": {
+    "source": "docs/PRZYROST-MODEL-INFORMACJI.md",
+    "read": "Path(source).read_text(encoding=\"utf-8\"); preserve all whitespace in the extracted text",
+    "profile": "sha256(document.split(\"### 13.3 \")[1].split(\"### 13.7 \")[0].encode(\"utf-8\"))",
+    "oracle": "sha256(document.split(\"### 13.7 \")[1].split(\"### 13.8 \")[0].encode(\"utf-8\"))",
+    "note": "Opening heading token including its trailing space is excluded; remaining heading text is included. The next heading token is excluded."
+  }
+}

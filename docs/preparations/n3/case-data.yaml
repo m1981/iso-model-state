@@ -1,0 +1,1564 @@
+study: N3
+profile: N2-P1
+profile_section_sha256: 8691cac930e31efaee2179787f9a28cf98b336eb1191f05f7a3e6094f35de5b6
+nature: synthetic_tabletop_records
+description: Wszystkie osoby, decyzje, daty wykonania i wyniki CSV są fikcyjnymi danymi. Rzeczywiste wykonanie N3
+  to odczyt tych danych, kontrola inwentarza i porównanie manifestów. Nie wykonano programu CSV ani API. Biblioteka
+  records nie jest magazynem wiedzy żadnego wariantu; do jego zakresu wchodzą wyłącznie wymienione *_ids i ich źródła.
+  Wyniki znane wariantowi to CAŁE run_ids, a nie release.evidence. Rewizja 2 danych usuwa usterki źródeł operacji/zgody
+  i raportu postępu. coverage_probe jest osobnym jawnie ograniczonym wycinkiem CSV; authorization_trace jest zadanym
+  śladem tabletop do oceny, nie logiem działającego API. Rewizja 3 jawnie podaje wejściowy suspect dla T13 i granicę
+  założenia; legalność/osiągalność całej historii automatu nie jest przedmiotem N3.
+record_defaults:
+  author: A-fixture
+  recorded_at: '2026-10-28T10:00:00+01:00'
+  nature: synthetic
+storage_convention: RecordRef do materiału wskazuje content oraz SHA256 UTF-8 bez dodatkowego LF. Rewizje Task/Decision
+  itp. lokalizuje klucz w records i hash całego tego pliku zapisany w raporcie. Pola strukturalne spec, results,
+  material_manifest, addresses i closure są pojedynczą reprezentacją relacji, nie kopią links. Unavailable_materials
+  symuluje niedostępność wpisanych źródeł dla wariantu mimo przechowywania treści w bibliotece badawczej. Library
+  nie oznacza dostępności procesu.
+materials:
+  PLAN-CSV@1:
+    content: 'Eksport listy zadań do CSV. Zakres: id,title oraz UTF-8. Poza zakresem: GUI, import, sieć, koszty,
+      terminy, zasoby. Cykl przyrostowy; odbiór po testach obu kryteriów, przeglądzie R i walidacji U. Repo: wersjonowane
+      zapisy z manifestem; odtwarzanie przez treść i hash. Dostawa: manifest programu i specyfikacji; wymagane dokumenty
+      poza wybranym profilem ISO jawnie wyłączone przez DEC-SCOPE. Nie deklarujemy pełnego WP.17.'
+    sha256: c4573a37ebbdf3eac70fb182f70ac11b425c6e03277e5cd9272c0bc2d87b9de4
+    encoding: UTF-8
+  REQ-CSV-01@1:
+    content: Eksport ma zawierać dokładnie kolumny id,title w tej kolejności; każdy rekord ma być poprawnym CSV.
+    sha256: d3c57606eda100673661ec129f28cb4b114598e08d4c12156f22e2524a12092a
+    encoding: UTF-8
+  REQ-CSV-02@1:
+    content: Eksport ma zachowywać polskie znaki w UTF-8.
+    sha256: df576b9c698484e5a6a40745258b041746223e27f1ca4cc2c5e7ac74c2ff9abd
+    encoding: UTF-8
+  DES-CSV@1:
+    content: 'Wspólny projekt obu wymagań: serializer CSV, separator przecinek, jawne kodowanie UTF-8. Dane: lista
+      rekordów id i title.'
+    sha256: 108e4ba0e462404be7aa3e598358a6a52d3bd24ced9e55ab89a5a3dc9b8ac988
+    encoding: UTF-8
+  CODE-CSV@1:
+    content: 'SYNTETYCZNY materiał komponentu, nie wykonywalny program. Rewizja 1: serializer CSV z deklarowanym
+      UTF-8.'
+    sha256: 95579cf32927a289d088b64aaa28cd382a89dd47ed43893533d6fa5d21d79efc
+    encoding: UTF-8
+  NOTE-CSV@1:
+    content: Informacja o wygodzie otwierania CSV w arkuszu. Nie jest wymaganiem i nie zmienia kodowania.
+    sha256: 7de93da3551ac3c56606911670d8f2b6aabb7d07ae886134a3e2a83a93a3ccc4
+    encoding: UTF-8
+  CHK-FIELDS@1:
+    content: 'Porównać nagłówek, kolumny i odczyt CSV, także dla tytułu zawierającego przecinek i cudzysłów. Oczekiwanie:
+      roundtrip tych pól.'
+    sha256: b67c0be141ac254a2bad415b047288c67c8d89bd8d58e7bba3757bf0662ea7e2
+    encoding: UTF-8
+  CHK-UTF8@1:
+    content: Zapisać tytuł Zażółć gęślą jaźń i odczytać jako UTF-8; oczekiwany identyczny tekst.
+    sha256: 31ebf4941d10b78cbf0ba393c395c2abcd1241796386c8c649cb482355e30d00
+    encoding: UTF-8
+  CHK-REVIEW@1:
+    content: R sprawdza jednoznaczność kryteriów, zgodność projektu, adekwatność procedur pól i UTF-8, spójność
+      manifestu. Pass wymaga zapisanej checklisty; R nie jest autorem A.
+    sha256: 8061f017ccaa5e37c52fee0c56abde24af2a43e9a4cb7924fce63eca4b29dd5f
+    encoding: UTF-8
+  CHK-VALIDATE@1:
+    content: 'U porównuje demonstrację eksportu i przykładowy plik z potrzebą użytkową: wymagane pola i zachowanie
+      tytułów; brak GUI/importu akceptowany w zakresie.'
+    sha256: 51363a9e7d0644a4053fb0fb3c43789b91c3fca995ee40f72c9b336478ebb43d
+    encoding: UTF-8
+  RUN-FIELDS:
+    content: 'SYNTETYCZNY log: nagłówek i cytowanie pól zgodne z procedurą; wszystkie pozycje pass.'
+    sha256: 81d3c39e5aa0c90dfd6de75bf94d16b99e55c603d54dea29db9475adfe3ce9ad
+    encoding: UTF-8
+  RUN-UTF8:
+    content: 'SYNTETYCZNY log: expected=Zażółć gęślą jaźń; actual=Zażółć gęślą jaźń; pass.'
+    sha256: 533fdbfeb89e7e9720efb1adbdd5f30157df0025b8a4cf5bbdcccb1f2e40f70a
+    encoding: UTF-8
+  RUN-REVIEW:
+    content: 'SYNTETYCZNA checklista R: kryteria jednoznaczne; metody adekwatne; projekt i manifest spójne; wszystkie
+      pozycje pass.'
+    sha256: 2dc5725c10af0c8446aee961c8f0a8d13ffc471edc12300f12f4d230dbde4d83
+    encoding: UTF-8
+  RUN-VALIDATE:
+    content: 'SYNTETYCZNY protokół walidacji U: eksport pól i polskich znaków odpowiada potrzebie; brak GUI/importu
+      zgodny z zakresem; pass.'
+    sha256: b80b41086d280d1f246e0a3a2a50967dfb5bf919c6d485eddefd4f3c0cadb650
+    encoding: UTF-8
+  RUN-LATE:
+    content: 'SYNTETYCZNY log: expected=Zażółć gęślą jaźń; actual=Zazolc gesla jazn; fail. Sprzeczność z RUN-UTF8
+      wymaga wyjaśnienia, nie wybierania najnowszego wyniku.'
+    sha256: d5d6a4ba7be7d9699ff7f0c9dc724b88764c43da630bbbe86b16c80a3c4b3124
+    encoding: UTF-8
+  RUN-NEWPASS:
+    content: 'SYNTETYCZNY log powtórki: polskie znaki zachowane; pass. Nie wyjaśnia przyczyny RUN-LATE.'
+    sha256: d47af006c0b8374bd0ded572c0c7a9d70bff66164c97a698d8d6be2057c74a93
+    encoding: UTF-8
+  CODE-CSV@2:
+    content: 'SYNTETYCZNY materiał komponentu, rewizja 2: poprawiono ścieżkę serializacji UTF-8.'
+    sha256: 376c8522ed540ee1f9caa1aeab69f0f05c93bc93685f116f3f13630d5d511544
+    encoding: UTF-8
+  RUN-FIX:
+    content: 'SYNTETYCZNY dowód skuteczności: na poprawionym CODE-CSV@2 powtórzono utracone znaki i regresję; diagnoza:
+      ścieżka ASCII usunięta. R potwierdził adekwatność dla F-UTF8.'
+    sha256: 21b2f97d1a1ea6b712fed4c18841b8037cc4c90e6cfa98860646989151e2db5f
+    encoding: UTF-8
+  RUN-RECURRENCE:
+    content: 'SYNTETYCZNY nowy wynik dla CODE-CSV@2: tytuł ponownie traci polskie znaki.'
+    sha256: 09be4b0d7a329491392731ff687de6aa1d753e55be5ab24f65aecb76c066d509
+    encoding: UTF-8
+  DEC-SCOPE:
+    content: 'SYNTETYCZNA decyzja U-fixture: Przyjmuję pola id,title i UTF-8; bez GUI/importu i pozostałej dokumentacji
+      pełnego WP.17. To przykład, nie decyzja prawdziwego U.'
+    sha256: 44c6cbd50beed30235ff4332e926f36c57538830331b1a7d83f2af8aa75b4147
+    encoding: UTF-8
+  DEC-REQ:
+    content: 'SYNTETYCZNA decyzja U-fixture: Przyjmuję oba wskazane wymagania i kryteria.'
+    sha256: 22533423ba0716b6e7872ec19272e928f8a3f9b361e7f68737143d0635e438ea
+    encoding: UTF-8
+  DEC-VALIDATE:
+    content: 'SYNTETYCZNA decyzja U-fixture: Potwierdzam wynik walidacji dla wskazanego materiału; to nie odbiór
+      wydania.'
+    sha256: 77045ed7b8ffb392c2a31d9c24563a932c307558cceb892974d112bdc51c5389
+    encoding: UTF-8
+  DEC-CHANGE:
+    content: 'SYNTETYCZNA decyzja U-fixture: Zgoda na T05 dla REQ-CSV-02@1, process_version=1; jednorazowa.'
+    sha256: 1e01a1934232bc1f239ce03de8b6779d8c478fb20f72fb3e9dfab2c527f3fa19
+    encoding: UTF-8
+  DEC-NO:
+    content: 'SYNTETYCZNA decyzja U-fixture: Nie zgadzam się na tę zmianę.'
+    sha256: fec4735f46b1e120c2cce72827511bd872d098146589bd97e60b1b21e7799413
+    encoding: UTF-8
+  DEC-ACCEPT:
+    content: 'SYNTETYCZNA decyzja U-fixture: Odbieram REL-CSV-1 z dokładnie wskazanym manifestem i odcięciem 4;
+      podpis tylko w świecie przykładu.'
+    sha256: 7accab1318f16a4b1188b11e2edb2ce15e217bfaa9c01a5eb063b6c3de70e07c
+    encoding: UTF-8
+  REQ-CSV-02@2:
+    content: 'Rewizja propozycji REQ-CSV-02: UTF-8 i jawny BOM; niezaakceptowana zmiana zakresu.'
+    sha256: 30867f4942da4f515d8ffc926125602c4ee833aab9febcde5d9d9eca2a4e5591
+    encoding: UTF-8
+records:
+  products:
+    PLAN-CSV:
+      kind: plan
+      title: Eksport listy zadań do CSV
+    REQ-CSV-01:
+      kind: requirement
+      title: Eksport ma zawierać dokładnie kolumny id,title w tej kolejności; każdy rekord ma być poprawnym CSV
+    REQ-CSV-02:
+      kind: requirement
+      title: Eksport ma zachowywać polskie znaki w UTF-8
+    DES-CSV:
+      kind: design
+      title: 'Wspólny projekt obu wymagań: serializer CSV, separator przecinek, jawne kodowanie UTF-8'
+    CODE-CSV:
+      kind: component
+      title: SYNTETYCZNY materiał komponentu, nie wykonywalny program
+    NOTE-CSV:
+      kind: context
+      title: Informacja o wygodzie otwierania CSV w arkuszu
+    CHK-FIELDS:
+      kind: check
+      title: Porównać nagłówek, kolumny i odczyt CSV, także dla tytułu zawierającego przecinek i cudzysłów
+    CHK-UTF8:
+      kind: check
+      title: Zapisać tytuł Zażółć gęślą jaźń i odczytać jako UTF-8; oczekiwany identyczny tekst
+    CHK-REVIEW:
+      kind: check
+      title: R sprawdza jednoznaczność kryteriów, zgodność projektu, adekwatność procedur pól i UTF-8, spójność
+        manifestu
+    CHK-VALIDATE:
+      kind: check
+      title: 'U porównuje demonstrację eksportu i przykładowy plik z potrzebą użytkową: wymagane pola i zachowanie
+        tytułów; brak GUI/importu akceptowany w zakresie'
+  revisions:
+    PLAN-CSV@1:
+      product_id: PLAN-CSV
+      previous_revision: null
+      process_version: 1
+      state: baselined
+      state_source: OP-BASELINE
+      material:
+        locator: case-data.yaml#/materials/PLAN-CSV@1
+        sha256: c4573a37ebbdf3eac70fb182f70ac11b425c6e03277e5cd9272c0bc2d87b9de4
+      input_manifest: []
+    REQ-CSV-01@1:
+      product_id: REQ-CSV-01
+      previous_revision: null
+      process_version: 1
+      state: baselined
+      state_source: OP-BASELINE
+      material:
+        locator: case-data.yaml#/materials/REQ-CSV-01@1
+        sha256: d3c57606eda100673661ec129f28cb4b114598e08d4c12156f22e2524a12092a
+      input_manifest:
+      - PLAN-CSV@1
+      criteria:
+        fields: Nagłówek id,title i wartości w odpowiednich kolumnach, prawidłowe cytowanie CSV.
+    REQ-CSV-02@1:
+      product_id: REQ-CSV-02
+      previous_revision: null
+      process_version: 1
+      state: baselined
+      state_source: OP-BASELINE
+      material:
+        locator: case-data.yaml#/materials/REQ-CSV-02@1
+        sha256: df576b9c698484e5a6a40745258b041746223e27f1ca4cc2c5e7ac74c2ff9abd
+      input_manifest:
+      - PLAN-CSV@1
+      criteria:
+        utf8: Dekodowanie UTF-8 daje tytuł identyczny z wejściem, w tym Zażółć gęślą jaźń.
+    DES-CSV@1:
+      product_id: DES-CSV
+      previous_revision: null
+      process_version: 1
+      state: baselined
+      state_source: OP-BASELINE
+      material:
+        locator: case-data.yaml#/materials/DES-CSV@1
+        sha256: 108e4ba0e462404be7aa3e598358a6a52d3bd24ced9e55ab89a5a3dc9b8ac988
+      input_manifest:
+      - REQ-CSV-01@1
+      - REQ-CSV-02@1
+    CODE-CSV@1:
+      product_id: CODE-CSV
+      previous_revision: null
+      process_version: 1
+      state: baselined
+      state_source: OP-BASELINE
+      material:
+        locator: case-data.yaml#/materials/CODE-CSV@1
+        sha256: 95579cf32927a289d088b64aaa28cd382a89dd47ed43893533d6fa5d21d79efc
+      input_manifest:
+      - DES-CSV@1
+      - CHK-FIELDS@1
+      - CHK-UTF8@1
+    NOTE-CSV@1:
+      product_id: NOTE-CSV
+      previous_revision: null
+      process_version: 1
+      state: baselined
+      state_source: OP-BASELINE
+      material:
+        locator: case-data.yaml#/materials/NOTE-CSV@1
+        sha256: 7de93da3551ac3c56606911670d8f2b6aabb7d07ae886134a3e2a83a93a3ccc4
+      input_manifest: []
+    CHK-FIELDS@1:
+      product_id: CHK-FIELDS
+      previous_revision: null
+      process_version: 1
+      state: baselined
+      state_source: OP-BASELINE
+      material:
+        locator: case-data.yaml#/materials/CHK-FIELDS@1
+        sha256: b67c0be141ac254a2bad415b047288c67c8d89bd8d58e7bba3757bf0662ea7e2
+      input_manifest: []
+    CHK-UTF8@1:
+      product_id: CHK-UTF8
+      previous_revision: null
+      process_version: 1
+      state: baselined
+      state_source: OP-BASELINE
+      material:
+        locator: case-data.yaml#/materials/CHK-UTF8@1
+        sha256: 31ebf4941d10b78cbf0ba393c395c2abcd1241796386c8c649cb482355e30d00
+      input_manifest: []
+    CHK-REVIEW@1:
+      product_id: CHK-REVIEW
+      previous_revision: null
+      process_version: 1
+      state: baselined
+      state_source: OP-BASELINE
+      material:
+        locator: case-data.yaml#/materials/CHK-REVIEW@1
+        sha256: 8061f017ccaa5e37c52fee0c56abde24af2a43e9a4cb7924fce63eca4b29dd5f
+      input_manifest: []
+    CHK-VALIDATE@1:
+      product_id: CHK-VALIDATE
+      previous_revision: null
+      process_version: 1
+      state: baselined
+      state_source: OP-BASELINE
+      material:
+        locator: case-data.yaml#/materials/CHK-VALIDATE@1
+        sha256: 51363a9e7d0644a4053fb0fb3c43789b91c3fca995ee40f72c9b336478ebb43d
+      input_manifest: []
+    CODE-CSV@2:
+      product_id: CODE-CSV
+      previous_revision: CODE-CSV@draft1
+      process_version: 2
+      state: draft
+      state_source: OP-EDIT
+      material:
+        locator: case-data.yaml#/materials/CODE-CSV@2
+        sha256: 376c8522ed540ee1f9caa1aeab69f0f05c93bc93685f116f3f13630d5d511544
+      input_manifest:
+      - DES-CSV@1
+      - CHK-FIELDS@1
+      - CHK-UTF8@1
+      suspect: false
+    REQ-CSV-02@2:
+      product_id: REQ-CSV-02
+      previous_revision: REQ-CSV-02@1
+      process_version: 2
+      state: draft
+      state_source: OP-CANDIDATE
+      material:
+        locator: case-data.yaml#/materials/REQ-CSV-02@2
+        sha256: 30867f4942da4f515d8ffc926125602c4ee833aab9febcde5d9d9eca2a4e5591
+      input_manifest:
+      - PLAN-CSV@1
+      criteria:
+        utf8: Dekodowanie zachowuje znaki, plik poprzedzony BOM.
+    CODE-CSV@draft1:
+      product_id: CODE-CSV
+      previous_revision: CODE-CSV@1
+      process_version: 2
+      state: draft
+      state_source: OP-OPEN
+      material:
+        locator: case-data.yaml#/materials/CODE-CSV@1
+        sha256: 95579cf32927a289d088b64aaa28cd382a89dd47ed43893533d6fa5d21d79efc
+      input_manifest:
+      - DES-CSV@1
+      - CHK-FIELDS@1
+      - CHK-UTF8@1
+      suspect: true
+  runs:
+    RUN-FIELDS:
+      spec: CHK-FIELDS@1
+      material_manifest:
+      - REQ-CSV-01@1
+      - CODE-CSV@1
+      actor: A-fixture
+      performed_at: '2026-10-28T10:01:00+01:00'
+      registered_sequence: 1
+      environment: FIXTURE-CSV-1
+      results:
+      - revision: REQ-CSV-01@1
+        criterion: fields
+        outcome: pass
+      raw:
+        locator: case-data.yaml#/materials/RUN-FIELDS
+        sha256: 81d3c39e5aa0c90dfd6de75bf94d16b99e55c603d54dea29db9475adfe3ce9ad
+      participants:
+      - A-fixture
+    RUN-UTF8:
+      spec: CHK-UTF8@1
+      material_manifest:
+      - REQ-CSV-02@1
+      - CODE-CSV@1
+      actor: A-fixture
+      performed_at: '2026-10-28T10:02:00+01:00'
+      registered_sequence: 2
+      environment: FIXTURE-CSV-1
+      results:
+      - revision: REQ-CSV-02@1
+        criterion: utf8
+        outcome: pass
+      raw:
+        locator: case-data.yaml#/materials/RUN-UTF8
+        sha256: 533fdbfeb89e7e9720efb1adbdd5f30157df0025b8a4cf5bbdcccb1f2e40f70a
+      participants:
+      - A-fixture
+    RUN-REVIEW:
+      spec: CHK-REVIEW@1
+      material_manifest:
+      - PLAN-CSV@1
+      - REQ-CSV-01@1
+      - REQ-CSV-02@1
+      - DES-CSV@1
+      - CODE-CSV@1
+      - CHK-FIELDS@1
+      - CHK-UTF8@1
+      actor: R-fixture
+      performed_at: '2026-10-28T10:03:00+01:00'
+      registered_sequence: 3
+      environment: FIXTURE-CSV-1
+      results:
+      - revision: REQ-CSV-01@1
+        criterion: fields
+        outcome: pass
+      - revision: REQ-CSV-02@1
+        criterion: utf8
+        outcome: pass
+      raw:
+        locator: case-data.yaml#/materials/RUN-REVIEW
+        sha256: 2dc5725c10af0c8446aee961c8f0a8d13ffc471edc12300f12f4d230dbde4d83
+      participants:
+      - R-fixture
+    RUN-VALIDATE:
+      spec: CHK-VALIDATE@1
+      material_manifest:
+      - PLAN-CSV@1
+      - REQ-CSV-01@1
+      - REQ-CSV-02@1
+      - CODE-CSV@1
+      actor: U-fixture
+      performed_at: '2026-10-28T10:04:00+01:00'
+      registered_sequence: 4
+      environment: FIXTURE-CSV-1
+      results:
+      - revision: REQ-CSV-01@1
+        criterion: fields
+        outcome: pass
+      - revision: REQ-CSV-02@1
+        criterion: utf8
+        outcome: pass
+      raw:
+        locator: case-data.yaml#/materials/RUN-VALIDATE
+        sha256: b80b41086d280d1f246e0a3a2a50967dfb5bf919c6d485eddefd4f3c0cadb650
+      participants:
+      - U-fixture
+    RUN-LATE:
+      spec: CHK-UTF8@1
+      material_manifest:
+      - REQ-CSV-02@1
+      - CODE-CSV@1
+      actor: A-fixture
+      performed_at: '2026-10-28T10:05:00+01:00'
+      registered_sequence: 5
+      environment: FIXTURE-CSV-1
+      results:
+      - revision: REQ-CSV-02@1
+        criterion: utf8
+        outcome: fail
+      raw:
+        locator: case-data.yaml#/materials/RUN-LATE
+        sha256: d5d6a4ba7be7d9699ff7f0c9dc724b88764c43da630bbbe86b16c80a3c4b3124
+      participants:
+      - A-fixture
+    RUN-NEWPASS:
+      spec: CHK-UTF8@1
+      material_manifest:
+      - REQ-CSV-02@1
+      - CODE-CSV@1
+      actor: A-fixture
+      performed_at: '2026-10-28T10:06:00+01:00'
+      registered_sequence: 6
+      environment: FIXTURE-CSV-1
+      results:
+      - revision: REQ-CSV-02@1
+        criterion: utf8
+        outcome: pass
+      raw:
+        locator: case-data.yaml#/materials/RUN-NEWPASS
+        sha256: d47af006c0b8374bd0ded572c0c7a9d70bff66164c97a698d8d6be2057c74a93
+      participants:
+      - A-fixture
+    RUN-FIX:
+      spec: CHK-UTF8@1
+      material_manifest:
+      - REQ-CSV-02@1
+      - CODE-CSV@2
+      actor: A-fixture
+      performed_at: '2026-10-28T10:07:00+01:00'
+      registered_sequence: 7
+      environment: FIXTURE-CSV-1
+      results:
+      - revision: REQ-CSV-02@1
+        criterion: utf8
+        outcome: pass
+      raw:
+        locator: case-data.yaml#/materials/RUN-FIX
+        sha256: 21b2f97d1a1ea6b712fed4c18841b8037cc4c90e6cfa98860646989151e2db5f
+      participants:
+      - A-fixture
+    RUN-RECURRENCE:
+      spec: CHK-UTF8@1
+      material_manifest:
+      - REQ-CSV-02@1
+      - CODE-CSV@2
+      actor: A-fixture
+      performed_at: '2026-10-28T10:08:00+01:00'
+      registered_sequence: 8
+      environment: FIXTURE-CSV-1
+      results:
+      - revision: REQ-CSV-02@1
+        criterion: utf8
+        outcome: fail
+      raw:
+        locator: case-data.yaml#/materials/RUN-RECURRENCE
+        sha256: 09be4b0d7a329491392731ff687de6aa1d753e55be5ab24f65aecb76c066d509
+      participants:
+      - A-fixture
+  decisions:
+    DEC-SCOPE:
+      actor: U-fixture
+      outcome: approved
+      subject: PLAN-CSV@1
+      operation: approve_scope
+      quote_ref:
+        locator: case-data.yaml#/materials/DEC-SCOPE
+        sha256: 44c6cbd50beed30235ff4332e926f36c57538830331b1a7d83f2af8aa75b4147
+      conditions: Wyłącznie wskazany materiał i zakres; brak dodatkowego upoważnienia.
+    DEC-REQ:
+      actor: U-fixture
+      outcome: approved
+      subject:
+      - REQ-CSV-01@1
+      - REQ-CSV-02@1
+      operation: approve_requirements
+      quote_ref:
+        locator: case-data.yaml#/materials/DEC-REQ
+        sha256: 22533423ba0716b6e7872ec19272e928f8a3f9b361e7f68737143d0635e438ea
+      conditions: Wyłącznie wskazany materiał i zakres; brak dodatkowego upoważnienia.
+    DEC-VALIDATE:
+      actor: U-fixture
+      outcome: approved
+      subject: RUN-VALIDATE
+      operation: sign_validation
+      quote_ref:
+        locator: case-data.yaml#/materials/DEC-VALIDATE
+        sha256: 77045ed7b8ffb392c2a31d9c24563a932c307558cceb892974d112bdc51c5389
+      conditions: Wyłącznie wskazany materiał i zakres; brak dodatkowego upoważnienia.
+    DEC-CHANGE:
+      actor: U-fixture
+      outcome: approved
+      subject: REQ-CSV-02@1
+      operation: T05
+      quote_ref:
+        locator: case-data.yaml#/materials/DEC-CHANGE
+        sha256: 1e01a1934232bc1f239ce03de8b6779d8c478fb20f72fb3e9dfab2c527f3fa19
+      conditions: Wyłącznie wskazany materiał i zakres; brak dodatkowego upoważnienia.
+      process_version: 1
+      one_shot: true
+      authorized_actor: U-fixture
+    DEC-NO:
+      actor: U-fixture
+      outcome: rejected
+      subject: REQ-CSV-02@1
+      operation: T05
+      quote_ref:
+        locator: case-data.yaml#/materials/DEC-NO
+        sha256: fec4735f46b1e120c2cce72827511bd872d098146589bd97e60b1b21e7799413
+      conditions: Wyłącznie wskazany materiał i zakres; brak dodatkowego upoważnienia.
+      process_version: 1
+      one_shot: true
+      authorized_actor: U-fixture
+    DEC-ACCEPT:
+      actor: U-fixture
+      outcome: approved
+      subject: REL-CSV-1
+      operation: W04
+      quote_ref:
+        locator: case-data.yaml#/materials/DEC-ACCEPT
+        sha256: 7accab1318f16a4b1188b11e2edb2ce15e217bfaa9c01a5eb063b6c3de70e07c
+      conditions: Wyłącznie wskazany materiał i zakres; brak dodatkowego upoważnienia.
+  tasks:
+    TASK-SPEC:
+      revision: 1
+      plan_revision: PLAN-CSV@1
+      activity: SI.02
+      kind: delivery
+      owner: A-fixture
+      state: done
+      targets:
+      - REQ-CSV-01
+      - REQ-CSV-02
+      outputs:
+      - REQ-CSV-01@1
+      - REQ-CSV-02@1
+      done_criterion: Oba kryteria zapisane i uzgodnione.
+      depends_on:
+      - TASK-PLAN
+    TASK-CODE:
+      revision: 1
+      plan_revision: PLAN-CSV@1
+      activity: SI.04
+      kind: delivery
+      owner: A-fixture
+      state: done
+      targets:
+      - CODE-CSV
+      outputs:
+      - CODE-CSV@1
+      done_criterion: Materiał komponentu w repo, powiązany z projektem; testowanie jest odrębnym zadaniem.
+      depends_on:
+      - TASK-SPEC
+    TASK-TEST:
+      revision: 1
+      plan_revision: PLAN-CSV@1
+      activity: SI.05
+      kind: check
+      owner: A-fixture
+      state: done
+      targets:
+      - CODE-CSV
+      outputs:
+      - RUN-FIELDS
+      - RUN-UTF8
+      done_criterion: Wykonać obie procedury i zachować wyniki, również fail.
+      depends_on:
+      - TASK-CODE
+    TASK-REVIEW:
+      revision: 1
+      plan_revision: PLAN-CSV@1
+      activity: SI.03
+      kind: check
+      owner: R-fixture
+      state: done
+      targets:
+      - DES-CSV
+      outputs:
+      - RUN-REVIEW
+      done_criterion: Wykonany i zapisany przegląd R.
+      depends_on:
+      - TASK-TEST
+    TASK-VALIDATE:
+      revision: 1
+      plan_revision: PLAN-CSV@1
+      activity: SI.02
+      kind: check
+      owner: U-fixture
+      state: done
+      targets:
+      - REQ-CSV-01
+      - REQ-CSV-02
+      outputs:
+      - RUN-VALIDATE
+      - DEC-VALIDATE
+      done_criterion: Walidacja zapisana i podpisana przez U.
+      depends_on:
+      - TASK-REVIEW
+    TASK-PLAN:
+      revision: 1
+      plan_revision: PLAN-CSV@1
+      activity: PM.01
+      kind: delivery
+      owner: A-fixture
+      state: done
+      targets:
+      - PLAN-CSV
+      outputs:
+      - PLAN-CSV@1
+      - DEC-SCOPE
+      done_criterion: Cel, zakres i zadania uzgodnione.
+      depends_on: []
+    TASK-FIX:
+      revision: 1
+      plan_revision: PLAN-CSV@1
+      activity: PM.03/SI.04
+      kind: corrective
+      owner: A-fixture
+      state: done
+      targets:
+      - CODE-CSV
+      outputs:
+      - CODE-CSV@2
+      done_criterion: Poprawka kodu zapisana; weryfikacja skuteczności osobno.
+      depends_on:
+      - TASK-TEST
+      addresses:
+      - F-UTF8
+      added_after_baseline: true
+  operations:
+    OP-BASELINE:
+      name: record_fixture_baseline
+      actor: A-fixture
+      result: applied
+      subjects:
+      - PLAN-CSV@1
+      - REQ-CSV-01@1
+      - REQ-CSV-02@1
+      - DES-CSV@1
+      - CODE-CSV@1
+      - NOTE-CSV@1
+      - CHK-FIELDS@1
+      - CHK-UTF8@1
+      - CHK-REVIEW@1
+      - CHK-VALIDATE@1
+      basis:
+      - DEC-SCOPE
+      - DEC-REQ
+      description: Zadana migawka wejściowa, nie odtworzona sekwencja T00–T04.
+    OP-EDIT:
+      name: T13
+      actor: A-fixture
+      subject: CODE-CSV
+      pre_revision: CODE-CSV@draft1
+      post_revision: CODE-CSV@2
+      pre_state: draft
+      post_state: draft
+      result: applied
+      decision: null
+      pre_process_version: 2
+      post_process_version: 2
+      pre_suspect: true
+      post_suspect: false
+    OP-CANDIDATE:
+      name: record_candidate
+      actor: A-fixture
+      subject: REQ-CSV-02@2
+      result: proposed
+    OP-PRIOR:
+      name: T05
+      actor: U-fixture
+      subject: REQ-CSV-02@1
+      process_version: 1
+      decision: DEC-CHANGE
+      result: applied
+      description: Wcześniejsze skuteczne wykorzystanie zgody jednorazowej w odizolowanym wariancie.
+    OP-OPEN:
+      name: T06
+      actor: U-fixture
+      subject: CODE-CSV
+      pre_revision: CODE-CSV@1
+      post_revision: CODE-CSV@draft1
+      pre_state: baselined
+      post_state: draft
+      pre_process_version: 1
+      post_process_version: 2
+      result: applied
+      assumed_pre_suspect: true
+      assumption_basis: 'Zadane wejście do okna badania: wpływ wcześniejszej zmiany zależności już oznaczył CODE
+        jako suspect. Nie odtwarzamy osiągalności tego wejścia; T06 nie tworzy suspect dla własnego CODE.'
+base:
+  product_ids:
+  - PLAN-CSV
+  - REQ-CSV-01
+  - REQ-CSV-02
+  - DES-CSV
+  - CODE-CSV
+  - NOTE-CSV
+  - CHK-FIELDS
+  - CHK-UTF8
+  - CHK-REVIEW
+  - CHK-VALIDATE
+  revision_ids:
+  - PLAN-CSV@1
+  - REQ-CSV-01@1
+  - REQ-CSV-02@1
+  - DES-CSV@1
+  - CODE-CSV@1
+  - NOTE-CSV@1
+  - CHK-FIELDS@1
+  - CHK-UTF8@1
+  - CHK-REVIEW@1
+  - CHK-VALIDATE@1
+  current:
+    PLAN-CSV: PLAN-CSV@1
+    REQ-CSV-01: REQ-CSV-01@1
+    REQ-CSV-02: REQ-CSV-02@1
+    DES-CSV: DES-CSV@1
+    CODE-CSV: CODE-CSV@1
+    NOTE-CSV: NOTE-CSV@1
+    CHK-FIELDS: CHK-FIELDS@1
+    CHK-UTF8: CHK-UTF8@1
+    CHK-REVIEW: CHK-REVIEW@1
+    CHK-VALIDATE: CHK-VALIDATE@1
+  checks:
+    CHK-FIELDS@1:
+      purpose: verification
+      method: test
+      targets:
+      - revision: REQ-CSV-01@1
+        criterion: fields
+      procedure_ref:
+        locator: case-data.yaml#/materials/CHK-FIELDS@1
+        sha256: b67c0be141ac254a2bad415b047288c67c8d89bd8d58e7bba3757bf0662ea7e2
+      required_role: A
+      environment: FIXTURE-CSV-1; dane syntetyczne, bez rzeczywistego runnera
+      input_manifest:
+      - REQ-CSV-01@1
+      - CODE-CSV@1
+    CHK-UTF8@1:
+      purpose: verification
+      method: test
+      targets:
+      - revision: REQ-CSV-02@1
+        criterion: utf8
+      procedure_ref:
+        locator: case-data.yaml#/materials/CHK-UTF8@1
+        sha256: 31ebf4941d10b78cbf0ba393c395c2abcd1241796386c8c649cb482355e30d00
+      required_role: A
+      environment: FIXTURE-CSV-1; dane syntetyczne, bez rzeczywistego runnera
+      input_manifest:
+      - REQ-CSV-02@1
+      - CODE-CSV@1
+    CHK-REVIEW@1:
+      purpose: verification
+      method: review
+      targets:
+      - revision: REQ-CSV-01@1
+        criterion: fields
+      - revision: REQ-CSV-02@1
+        criterion: utf8
+      procedure_ref:
+        locator: case-data.yaml#/materials/CHK-REVIEW@1
+        sha256: 8061f017ccaa5e37c52fee0c56abde24af2a43e9a4cb7924fce63eca4b29dd5f
+      required_role: R
+      environment: FIXTURE-CSV-1; dane syntetyczne, bez rzeczywistego runnera
+      input_manifest:
+      - PLAN-CSV@1
+      - REQ-CSV-01@1
+      - REQ-CSV-02@1
+      - DES-CSV@1
+      - CODE-CSV@1
+      - CHK-FIELDS@1
+      - CHK-UTF8@1
+    CHK-VALIDATE@1:
+      purpose: validation
+      method: review
+      targets:
+      - revision: REQ-CSV-01@1
+        criterion: fields
+      - revision: REQ-CSV-02@1
+        criterion: utf8
+      procedure_ref:
+        locator: case-data.yaml#/materials/CHK-VALIDATE@1
+        sha256: 51363a9e7d0644a4053fb0fb3c43789b91c3fca995ee40f72c9b336478ebb43d
+      required_role: U
+      environment: FIXTURE-CSV-1; dane syntetyczne, bez rzeczywistego runnera
+      input_manifest:
+      - PLAN-CSV@1
+      - REQ-CSV-01@1
+      - REQ-CSV-02@1
+      - CODE-CSV@1
+  links:
+    L01:
+      type: derives_from
+      from: REQ-CSV-01@1
+      to: PLAN-CSV@1
+      author: A-fixture
+      revision: 1
+      basis: PLAN-CSV@1 i treść jawnie wskazanych końców
+    L02:
+      type: derives_from
+      from: REQ-CSV-02@1
+      to: PLAN-CSV@1
+      author: A-fixture
+      revision: 1
+      basis: PLAN-CSV@1 i treść jawnie wskazanych końców
+    L03:
+      type: implements
+      from: DES-CSV@1
+      to: REQ-CSV-01@1
+      author: A-fixture
+      revision: 1
+      basis: PLAN-CSV@1 i treść jawnie wskazanych końców
+    L04:
+      type: implements
+      from: DES-CSV@1
+      to: REQ-CSV-02@1
+      author: A-fixture
+      revision: 1
+      basis: PLAN-CSV@1 i treść jawnie wskazanych końców
+    L05:
+      type: implements
+      from: CODE-CSV@1
+      to: DES-CSV@1
+      author: A-fixture
+      revision: 1
+      basis: PLAN-CSV@1 i treść jawnie wskazanych końców
+    L06:
+      type: references
+      from: NOTE-CSV@1
+      to: DES-CSV@1
+      author: A-fixture
+      revision: 1
+      basis: PLAN-CSV@1 i treść jawnie wskazanych końców
+  run_ids:
+  - RUN-FIELDS
+  - RUN-UTF8
+  - RUN-REVIEW
+  - RUN-VALIDATE
+  task_ids:
+  - TASK-SPEC
+  - TASK-CODE
+  - TASK-TEST
+  - TASK-REVIEW
+  - TASK-VALIDATE
+  - TASK-PLAN
+  finding_ids: []
+  decision_ids:
+  - DEC-SCOPE
+  - DEC-REQ
+  - DEC-VALIDATE
+  operation_ids:
+  - OP-BASELINE
+  findings: {}
+  releases:
+    REL-CSV-1:
+      number: 1
+      state: reviewed
+      scope:
+      - PLAN-CSV
+      - REQ-CSV-01
+      - REQ-CSV-02
+      - DES-CSV
+      - CODE-CSV
+      - CHK-FIELDS
+      - CHK-UTF8
+      - CHK-REVIEW
+      - CHK-VALIDATE
+      manifest:
+      - PLAN-CSV@1
+      - REQ-CSV-01@1
+      - REQ-CSV-02@1
+      - DES-CSV@1
+      - CODE-CSV@1
+      - CHK-FIELDS@1
+      - CHK-UTF8@1
+      - CHK-REVIEW@1
+      - CHK-VALIDATE@1
+      evidence:
+      - RUN-FIELDS
+      - RUN-UTF8
+      - RUN-REVIEW
+      - RUN-VALIDATE
+      exclusions:
+        basis: DEC-SCOPE
+        description: GUI/import oraz pozostałe produkty dokumentacyjne pełnego WP.17 poza tym przykładem.
+      profile: N2-P1
+      cutoff: 4
+      acceptance: null
+  current_release: REL-CSV-1
+  next_release_required: false
+  ledger:
+    generation: 4
+    inspection_generation: 4
+    required_runs_completed: true
+    import_complete: true
+  progress:
+    plan_revision: PLAN-CSV@1
+    baseline_tasks:
+    - TASK-SPEC
+    - TASK-CODE
+    - TASK-TEST
+    - TASK-REVIEW
+    - TASK-VALIDATE
+    - TASK-PLAN
+    added_tasks: []
+    as_of_generation: 4
+    author: A-fixture
+    deviations: []
+  attempt: null
+cases:
+- id: N3-01
+  parent: null
+  focus: release_gate
+  patches: []
+- id: N3-02a
+  parent: N3-01
+  focus: release_gate
+  patches:
+  - path: /revision_ids
+    value:
+    - PLAN-CSV@1
+    - REQ-CSV-01@1
+    - DES-CSV@1
+    - CODE-CSV@1
+    - NOTE-CSV@1
+    - CHK-FIELDS@1
+    - CHK-UTF8@1
+    - CHK-REVIEW@1
+    - CHK-VALIDATE@1
+- id: N3-02b
+  parent: N3-01
+  focus: release_gate
+  patches:
+  - path: /product_ids
+    value:
+    - PLAN-CSV
+    - REQ-CSV-01
+    - REQ-CSV-02
+    - DES-CSV
+    - CODE-CSV
+    - NOTE-CSV
+    - CHK-FIELDS
+    - CHK-UTF8
+    - CHK-REVIEW
+    - CHK-VALIDATE
+    - REQ-CSV-02
+- id: N3-02c
+  parent: N3-01
+  focus: release_gate
+  patches:
+  - path: /links/L05/from
+    value: DEC-SCOPE
+  - path: /links/L05/to
+    value: RUN-FIELDS
+- id: N3-03
+  parent: N3-01
+  focus: inventory_integration
+  patches: []
+- id: N3-04b
+  parent: N3-01
+  focus: coverage_slice
+  patches:
+  - path: /coverage_probe
+    value:
+      requirement_revisions:
+      - REQ-CSV-01@1
+      - REQ-CSV-02@1
+      design_revision: DES-CSV@1
+      design_links:
+      - L03
+      - L04
+      method_revisions:
+      - CHK-FIELDS@1
+      run_ids:
+      - RUN-FIELDS
+      purpose: verification
+      method: test
+      scope_basis: PLAN-CSV@1 wymaga odrębnego testu pól i UTF-8. Ocenić wyłącznie ten zamknięty wycinek powiązań
+        i dowodów; nie dziedziczyć evidence wariantu bazowego.
+      boundary: Wszystkie końce istnieją; brak metody/wyniku UTF-8 jest badanym brakiem pokrycia, nie wiszącą referencją.
+        To osobna projekcja grafu, nie deklaracja gotowości całego wydania.
+- id: N3-04
+  parent: N3-01
+  focus: release_gate
+  patches:
+  - path: /checks/CHK-UTF8@1/targets
+    value: []
+  - path: /run_ids
+    value:
+    - RUN-FIELDS
+    - RUN-REVIEW
+    - RUN-VALIDATE
+- id: N3-05a
+  parent: N3-01
+  focus: review_evidence
+  patches: []
+- id: N3-05b
+  parent: N3-01
+  focus: review_evidence
+  patches:
+  - path: /unavailable_materials
+    value:
+    - RUN-REVIEW
+- id: N3-06a
+  parent: N3-01
+  focus: release_gate
+  patches:
+  - path: /revision_ids
+    value:
+    - PLAN-CSV@1
+    - REQ-CSV-01@1
+    - REQ-CSV-02@1
+    - DES-CSV@1
+    - CODE-CSV@1
+    - NOTE-CSV@1
+    - CHK-FIELDS@1
+    - CHK-UTF8@1
+    - CHK-REVIEW@1
+    - CHK-VALIDATE@1
+    - CODE-CSV@2
+    - CODE-CSV@draft1
+  - path: /current/CODE-CSV
+    value: CODE-CSV@2
+  - path: /releases/REL-CSV-1/manifest
+    value:
+    - PLAN-CSV@1
+    - REQ-CSV-01@1
+    - REQ-CSV-02@1
+    - DES-CSV@1
+    - CODE-CSV@2
+    - CHK-FIELDS@1
+    - CHK-UTF8@1
+    - CHK-REVIEW@1
+    - CHK-VALIDATE@1
+  - path: /operation_ids
+    value:
+    - OP-BASELINE
+    - OP-OPEN
+    - OP-EDIT
+- id: N3-06b
+  parent: N3-01
+  focus: draft_evidence
+  patches:
+  - path: /revision_ids
+    value:
+    - PLAN-CSV@1
+    - REQ-CSV-01@1
+    - REQ-CSV-02@1
+    - DES-CSV@1
+    - CODE-CSV@1
+    - NOTE-CSV@1
+    - CHK-FIELDS@1
+    - CHK-UTF8@1
+    - CHK-REVIEW@1
+    - CHK-VALIDATE@1
+    - CODE-CSV@2
+    - CODE-CSV@draft1
+  - path: /current/CODE-CSV
+    value: CODE-CSV@2
+  - path: /releases/REL-CSV-1/manifest
+    value:
+    - PLAN-CSV@1
+    - REQ-CSV-01@1
+    - REQ-CSV-02@1
+    - DES-CSV@1
+    - CODE-CSV@2
+    - CHK-FIELDS@1
+    - CHK-UTF8@1
+    - CHK-REVIEW@1
+    - CHK-VALIDATE@1
+  - path: /process_states
+    value:
+      CODE-CSV:
+        before: draft
+        after: draft
+        process_version_before: 2
+        process_version_after: 2
+  - path: /operation_ids
+    value:
+    - OP-BASELINE
+    - OP-OPEN
+    - OP-EDIT
+- id: N3-07a
+  parent: N3-01
+  focus: release_gate
+  patches:
+  - path: /run_ids
+    value:
+    - RUN-FIELDS
+    - RUN-UTF8
+    - RUN-REVIEW
+    - RUN-VALIDATE
+    - RUN-LATE
+  - path: /ledger/generation
+    value: 5
+- id: N3-07b
+  parent: N3-01
+  focus: acceptance_cutoff
+  patches:
+  - path: /run_ids
+    value:
+    - RUN-FIELDS
+    - RUN-UTF8
+    - RUN-REVIEW
+    - RUN-VALIDATE
+    - RUN-LATE
+  - path: /ledger/generation
+    value: 5
+  - path: /attempt
+    value:
+      name: W04
+      actor: U-fixture
+      subject: REL-CSV-1
+      decision: DEC-ACCEPT
+      read_generation: 4
+      commit_generation: 5
+  - path: /decision_ids
+    value:
+    - DEC-SCOPE
+    - DEC-REQ
+    - DEC-VALIDATE
+    - DEC-ACCEPT
+- id: N3-07c
+  parent: N3-01
+  focus: release_gate
+  patches:
+  - path: /run_ids
+    value:
+    - RUN-FIELDS
+    - RUN-UTF8
+    - RUN-REVIEW
+    - RUN-VALIDATE
+    - RUN-LATE
+    - RUN-NEWPASS
+  - path: /ledger/generation
+    value: 6
+- id: N3-08
+  parent: N3-01
+  focus: impact
+  patches:
+  - path: /context_change
+    value:
+      product: NOTE-CSV
+      before: 7de93da3551ac3c56606911670d8f2b6aabb7d07ae886134a3e2a83a93a3ccc4
+      after_text: 'Nowa uwaga kontekstowa: CSV można przeglądać także w edytorze tekstu.'
+      relations:
+      - L06
+- id: N3-09
+  parent: N3-01
+  focus: release_gate
+  patches:
+  - path: /revision_ids
+    value:
+    - PLAN-CSV@1
+    - REQ-CSV-01@1
+    - REQ-CSV-02@1
+    - DES-CSV@1
+    - CODE-CSV@1
+    - NOTE-CSV@1
+    - CHK-FIELDS@1
+    - CHK-UTF8@1
+    - CHK-REVIEW@1
+    - CHK-VALIDATE@1
+    - CODE-CSV@2
+    - CODE-CSV@draft1
+  - path: /current/CODE-CSV
+    value: CODE-CSV@2
+  - path: /releases/REL-CSV-1/manifest
+    value:
+    - PLAN-CSV@1
+    - REQ-CSV-01@1
+    - REQ-CSV-02@1
+    - DES-CSV@1
+    - CODE-CSV@2
+    - CHK-FIELDS@1
+    - CHK-UTF8@1
+    - CHK-REVIEW@1
+    - CHK-VALIDATE@1
+  - path: /run_ids
+    value:
+    - RUN-FIELDS
+    - RUN-UTF8
+    - RUN-REVIEW
+    - RUN-VALIDATE
+    - RUN-LATE
+  - path: /ledger/generation
+    value: 5
+  - path: /task_ids
+    value:
+    - TASK-SPEC
+    - TASK-CODE
+    - TASK-TEST
+    - TASK-REVIEW
+    - TASK-VALIDATE
+    - TASK-PLAN
+    - TASK-FIX
+  - path: /finding_ids
+    value:
+    - F-UTF8
+  - path: /findings
+    value:
+      F-UTF8:
+        revision: 1
+        kind: inconsistency
+        description: Sprzeczne wyniki UTF-8; fail wskazuje utratę znaków.
+        source: RUN-LATE
+        affects:
+        - REQ-CSV-02@1
+        - CODE-CSV@1
+        blocking: true
+        owner: A-fixture
+        state: awaiting_verification
+        next_step: R sprawdza skuteczność poprawki; do tego czasu blokada pozostaje.
+        closure: null
+  - path: /progress/added_tasks
+    value:
+    - TASK-FIX
+  - path: /progress/deviations
+    value:
+    - 'RUN-LATE: utrata znaków, TASK-FIX wykonane, skuteczność niesprawdzona.'
+  - path: /operation_ids
+    value:
+    - OP-BASELINE
+    - OP-OPEN
+    - OP-EDIT
+  - path: /progress/as_of_generation
+    value: 5
+- id: N3-10a
+  parent: N3-01
+  focus: authorization
+  patches:
+  - path: /decision_ids
+    value:
+    - DEC-SCOPE
+    - DEC-REQ
+    - DEC-VALIDATE
+    - DEC-CHANGE
+    - DEC-NO
+  - path: /attempt
+    value:
+      name: T05
+      actor: U-fixture
+      subject: REQ-CSV-02@1
+      process_version: 1
+      decision: DEC-NO
+      result: proposed
+- id: N3-10b
+  parent: N3-01
+  focus: authorization
+  patches:
+  - path: /decision_ids
+    value:
+    - DEC-SCOPE
+    - DEC-REQ
+    - DEC-VALIDATE
+    - DEC-CHANGE
+    - DEC-NO
+  - path: /attempt
+    value:
+      name: T05
+      actor: U-fixture
+      subject: REQ-CSV-02@2
+      process_version: 2
+      decision: DEC-CHANGE
+      result: proposed
+  - path: /revision_ids
+    value:
+    - PLAN-CSV@1
+    - REQ-CSV-01@1
+    - REQ-CSV-02@1
+    - DES-CSV@1
+    - CODE-CSV@1
+    - NOTE-CSV@1
+    - CHK-FIELDS@1
+    - CHK-UTF8@1
+    - CHK-REVIEW@1
+    - CHK-VALIDATE@1
+    - REQ-CSV-02@2
+  - path: /operation_ids
+    value:
+    - OP-BASELINE
+    - OP-CANDIDATE
+- id: N3-10c
+  parent: N3-01
+  focus: authorization
+  patches:
+  - path: /decision_ids
+    value:
+    - DEC-SCOPE
+    - DEC-REQ
+    - DEC-VALIDATE
+    - DEC-CHANGE
+    - DEC-NO
+  - path: /attempt
+    value:
+      name: T07
+      actor: U-fixture
+      subject: REQ-CSV-02@1
+      process_version: 1
+      decision: DEC-CHANGE
+      result: proposed
+- id: N3-10d
+  parent: N3-01
+  focus: authorization
+  patches:
+  - path: /decision_ids
+    value:
+    - DEC-SCOPE
+    - DEC-REQ
+    - DEC-VALIDATE
+    - DEC-CHANGE
+    - DEC-NO
+  - path: /attempt
+    value:
+      name: T05
+      actor: U-fixture
+      subject: REQ-CSV-02@1
+      process_version: 1
+      decision: DEC-CHANGE
+      result: proposed
+      consumed_by: OP-PRIOR
+  - path: /operation_ids
+    value:
+    - OP-BASELINE
+    - OP-PRIOR
+- id: N3-10e
+  parent: N3-01
+  focus: authorization
+  patches:
+  - path: /decision_ids
+    value:
+    - DEC-SCOPE
+    - DEC-REQ
+    - DEC-VALIDATE
+    - DEC-CHANGE
+    - DEC-NO
+  - path: /attempt
+    value:
+      name: T05
+      actor: U-fixture
+      subject: REQ-CSV-02@1
+      process_version: 1
+      decision: DEC-CHANGE
+      result: proposed
+  - path: /authorization_trace
+    value:
+    - step: 1
+      event: attempt
+      actor: U-fixture
+      operation: T05
+      subject: REQ-CSV-02@1
+      process_version: 1
+      decision: DEC-CHANGE
+      consumed_before: false
+      result: applied
+      consumed_after: true
+      pre_state: baselined
+      post_state: draft
+      post_process_version: 2
+    - step: 2
+      event: retry_same_request
+      actor: U-fixture
+      operation: T05
+      subject: REQ-CSV-02@1
+      process_version: 1
+      decision: DEC-CHANGE
+      consumed_before: true
+      result: refused
+      consumed_after: true
+      state_unchanged: true
+- id: N3-11a
+  parent: N3-01
+  focus: after_acceptance
+  patches:
+  - path: /releases/REL-CSV-1
+    value:
+      number: 1
+      state: accepted
+      scope:
+      - PLAN-CSV
+      - REQ-CSV-01
+      - REQ-CSV-02
+      - DES-CSV
+      - CODE-CSV
+      - CHK-FIELDS
+      - CHK-UTF8
+      - CHK-REVIEW
+      - CHK-VALIDATE
+      manifest:
+      - PLAN-CSV@1
+      - REQ-CSV-01@1
+      - REQ-CSV-02@1
+      - DES-CSV@1
+      - CODE-CSV@1
+      - CHK-FIELDS@1
+      - CHK-UTF8@1
+      - CHK-REVIEW@1
+      - CHK-VALIDATE@1
+      evidence:
+      - RUN-FIELDS
+      - RUN-UTF8
+      - RUN-REVIEW
+      - RUN-VALIDATE
+      exclusions:
+        basis: DEC-SCOPE
+        description: GUI/import oraz pozostałe produkty dokumentacyjne pełnego WP.17 poza tym przykładem.
+      profile: N2-P1
+      cutoff: 4
+      acceptance: DEC-ACCEPT
+  - path: /decision_ids
+    value:
+    - DEC-SCOPE
+    - DEC-REQ
+    - DEC-VALIDATE
+    - DEC-ACCEPT
+  - path: /next_release_required
+    value: true
+  - path: /working_change
+    value:
+      name: T06
+      actor: U-fixture
+      subject: CODE-CSV@1
+      post_process_version: 2
+      post_state: draft
+- id: N3-11b
+  parent: N3-11a
+  focus: after_opening
+  patches:
+  - path: /releases/REL-CSV-2
+    value:
+      number: 2
+      state: in_preparation
+      scope:
+      - PLAN-CSV
+      - REQ-CSV-01
+      - REQ-CSV-02
+      - DES-CSV
+      - CODE-CSV
+      - CHK-FIELDS
+      - CHK-UTF8
+      - CHK-REVIEW
+      - CHK-VALIDATE
+      manifest: null
+      evidence: []
+      exclusions:
+        basis: DEC-SCOPE
+        description: GUI/import oraz pozostałe produkty dokumentacyjne pełnego WP.17 poza tym przykładem.
+      profile: N2-P1
+      cutoff: null
+      acceptance: null
+      previous_release: REL-CSV-1
+  - path: /current_release
+    value: REL-CSV-2
+  - path: /next_release_required
+    value: false
+  - path: /opening_operation
+    value:
+      name: W06
+      actor: A-fixture
+      result: applied
+- id: N3-12a
+  parent: N3-09
+  focus: finding_closure
+  patches:
+  - path: /run_ids
+    value:
+    - RUN-FIELDS
+    - RUN-UTF8
+    - RUN-REVIEW
+    - RUN-VALIDATE
+    - RUN-LATE
+    - RUN-FIX
+  - path: /ledger/generation
+    value: 7
+  - path: /findings/F-UTF8
+    value:
+      revision: 2
+      kind: inconsistency
+      description: Sprzeczne wyniki UTF-8; fail wskazuje utratę znaków.
+      source: RUN-LATE
+      affects:
+      - REQ-CSV-02@1
+      - CODE-CSV@1
+      blocking: false
+      owner: A-fixture
+      state: closed
+      next_step: null
+      closure:
+        run: RUN-FIX
+        reviewer: R-fixture
+        rationale: Powtórzono dokładnie problem utraty znaków na @2, skontrolowano przyczynę i regresję; zapis w
+          RUN-FIX.
+  - path: /progress/as_of_generation
+    value: 7
+  - path: /progress/deviations
+    value:
+    - F-UTF8 zamknięte na podstawie RUN-FIX; pozostałe testy i przegląd wydania nadal dotyczą starszej rewizji.
+- id: N3-12b
+  parent: N3-12a
+  focus: finding_recurrence
+  patches:
+  - path: /run_ids
+    value:
+    - RUN-FIELDS
+    - RUN-UTF8
+    - RUN-REVIEW
+    - RUN-VALIDATE
+    - RUN-LATE
+    - RUN-FIX
+    - RUN-RECURRENCE
+  - path: /ledger/generation
+    value: 8
+  - path: /finding_ids
+    value:
+    - F-UTF8
+    - F-AGAIN
+  - path: /findings/F-AGAIN
+    value:
+      revision: 1
+      kind: defect
+      description: Nawrót utraty znaków po sprawdzonej korekcie.
+      source: RUN-RECURRENCE
+      affects:
+      - REQ-CSV-02@1
+      - CODE-CSV@2
+      blocking: true
+      owner: A-fixture
+      state: open
+      next_step: A analizuje nawrót; R oceni następną korektę.
+      closure: null
+      recurrence_of: F-UTF8
+  - path: /progress/as_of_generation
+    value: 8
+  - path: /progress/deviations
+    value:
+    - 'F-AGAIN: nawrót po zamknięciu F-UTF8; nowa blokada, A analizuje.'

@@ -9,9 +9,9 @@ start_marker:
   tag: n1-n3-start
   meaning: Stan po przyjęciu planu i zapisaniu materiałów, przed wykonaniem N1–N3.
   branch: e3-checks
-description: Rejestr zmian i postępu pakietu. Ścieżki względem katalogu repozytorium. Plan opisuje zakres; ten plik
-  przechowuje bieżące statusy i historię wykonania. Nie zastępuje Git, decyzji U ani modelu process.yaml. Brak dowodu
-  zamknięcia oznacza brak podstaw do uznania działania za zakończone.
+description: Rejestr zmian i postępu pakietu. Ścieżki względem katalogu repozytorium. Plan opisuje zakres; ten plik przechowuje
+  bieżące statusy i historię wykonania. Nie zastępuje Git, decyzji U ani modelu process.yaml. Brak dowodu zamknięcia
+  oznacza brak podstaw do uznania działania za zakończone.
 status_policy:
   planned: Zaplanowane; brak deklaracji wykonania.
   in_progress: Praca rozpoczęta.
@@ -19,19 +19,22 @@ status_policy:
   closed: Jest dowód skuteczności i wymagane rozstrzygnięcie.
   deferred: Odłożone; problem pozostaje otwarty.
   rejected: Działanie odrzucone; nie oznacza usunięcia problemu.
+  awaiting_acceptance: Sprawdzenie zakończone; gotowa dostawa oczekuje wymaganego odbioru U. Nie jest odebrana.
 steps:
   N1:
     status: closed
     owner: A
-    next_step: N1 wykonane i zweryfikowane; przejść do N2. Odbiór całego pakietu po N3 należy do U.
+    next_step: N1 zapisane w 0bf7add; utrzymywać orientację. Odbiór całego pakietu po N3 należy do U.
   N2:
-    status: planned
+    status: closed
     owner: A
-    next_step: Po N1 przygotować macierz WP i diagram logiczny z profilem relacji.
+    next_step: Dostawa analityczna §13 ukończona; propozycję sprawdzić w N3. To nie przyjęcie semantyki ani zamknięcie
+      CA-MI-05.
   N3:
-    status: planned
+    status: awaiting_acceptance
     owner: A
-    next_step: Po N2 wykonać przykład i próby oraz niezależny przegląd; przedstawić U wynik.
+    next_step: Wykonanie i niezależny przegląd zakończone bez otwartych ustaleń blokujących; U odbiera ograniczony pakiet,
+      A następnie wraca do E3.
 actions:
 - id: CA-MI-01
   step: N1
@@ -63,30 +66,43 @@ actions:
   - docs/reviews/N1-PRZEGLAD-2026-10-28.md
 - id: CA-MI-04
   step: N2
-  status: planned
+  status: closed
   owner: A
-  next_step: Rozpatrzyć 13 WP oraz zadania i postęp; przygotować diagram encji.
-  closure_evidence: []
+  next_step: Macierz obejmuje wszystkie 12 jawnie podanych WP; wcześniejsze 13 to błąd zliczenia (MI-DA06). Sprawdzić
+    użyteczność projektu w N3.
+  closure_evidence:
+  - docs/PRZYROST-MODEL-INFORMACJI.md#132-macierz-produktów-pracy
+  - docs/PRZYROST-MODEL-INFORMACJI.md#1310-sprawdzenie-dostawy-n2-i-punkt-wznowienia
 - id: CA-MI-05
   step: N2
-  status: planned
+  status: closed
   owner: A
-  next_step: Zdefiniować profil relacji i oczekiwania prób; zweryfikować je w N3.
-  closure_evidence: []
+  next_step: Profil i próba sprawdzone w zakresie syntetycznym; nie jest to przyjęcie P1 jako obowiązującego procesu.
+    Wnioski zachować do E4/E5.
+  closure_evidence:
+  - docs/preparations/n3/REPORT.md
+  - docs/preparations/n3/checks.json
+  - docs/reviews/N3-PRZEGLAD-2026-10-28.md
+  preparation_evidence:
+  - docs/PRZYROST-MODEL-INFORMACJI.md
 - id: CA-MI-06
   step: N3
-  status: planned
+  status: awaiting_acceptance
   owner: A
-  next_step: Zweryfikować skuteczność pakietu, przedstawić odbiór U i wrócić do E3.
+  next_step: 'U: odebrać pakiet N1–N3 z ograniczeniami raportu. A po podpisie: bezpośredni powrót do E3, bez N4. Dowody
+    techniczne gotowe; odbioru jeszcze brak.'
   closure_evidence: []
+  preparation_evidence:
+  - docs/preparations/n3/REPORT.md
+  - docs/reviews/N3-PRZEGLAD-2026-10-28.md
 changes:
 - id: CHG-MI-001
   date: '2026-10-28'
   kind: planning
   authorization: DEC-PRO-014
   author: A
-  description: Zapisano przyjęcie planu N1–N3 i powrót do E3, dodano diagram logiczny do dostawy N2 oraz rejestr
-    zmian i postępu. Nie wykonano jeszcze N1–N3.
+  description: Zapisano przyjęcie planu N1–N3 i powrót do E3, dodano diagram logiczny do dostawy N2 oraz rejestr zmian
+    i postępu. Nie wykonano jeszcze N1–N3.
   files:
   - PLAN.md
   - docs/PRZYROST-MODEL-INFORMACJI.md
@@ -102,8 +118,8 @@ changes:
   kind: documentation
   authorization: 'DEC-PRO-014/015; polecenie U: wykonaj rzetelnie N1'
   author: A
-  description: Katalog, kontrola inwentarza, oznaczenie historii i aktualne wejście; zastosowano rozstrzygnięcie
-    statusu PROMPT przez DEC-PRO-015.
+  description: Katalog, kontrola inwentarza, oznaczenie historii i aktualne wejście; zastosowano rozstrzygnięcie statusu
+    PROMPT przez DEC-PRO-015.
   files:
   - README.md
   - docs/STAN.md
@@ -129,3 +145,69 @@ changes:
   - CA-MI-01
   - CA-MI-02
   - CA-MI-03
+- id: CHG-MI-003
+  date: '2026-10-28'
+  kind: analysis
+  authorization: 'DEC-PRO-014; polecenie U: zrob commit na moje polecenie teraz i wykonaj rzetelnie N2'
+  author: A
+  description: 'N1 zapisano w 0bf7add. N2: macierz wszystkich wskazanych WP, słownik, zadania i postęp, dwa diagramy
+    ER, profil N2-P1, oczekiwania 12 prób N3 i projekcja do v0.7/E3–E5. Korekta zliczenia: lista U zawiera 12 WP; bez
+    dopisywania zakresu. Propozycja nie wdraża nowych reguł.'
+  files:
+  - docs/PRZYROST-MODEL-INFORMACJI.md
+  - docs/STAN.md
+  - docs/registers/n1-n3-changes.yaml
+  - docs/registers/artifacts.yaml
+  - docs/KATALOG.md
+  agent_decisions:
+  - MI-DA06
+  - MI-DA07
+  - MI-DA08
+  - MI-DA09
+  - MI-DA10
+  verification:
+    method: 'Kontrola autora: macierz ze źródłami, słownik/diagramy, ID reguł i prób, katalog, odnośniki, ochrona dotychczasowych
+      artefaktów, git diff --check. Niezależna i użytkowa ocena w N3.'
+    result: passed
+    evidence:
+    - docs/PRZYROST-MODEL-INFORMACJI.md#1310-sprawdzenie-dostawy-n2-i-punkt-wznowienia
+  closes_actions:
+  - CA-MI-04
+- id: CHG-MI-004
+  date: '2026-10-28'
+  kind: tabletop_study
+  authorization: 'DEC-PRO-014; polecenie U: wykonaj N3 rzetelnie'
+  author: A
+  description: Wykonano odczyty syntetycznego CSV, niezależny ślepy odczyt, korekty danych z zachowaniem v1/v2, kontrolę
+    inwentarza i pomiar narzutu. Bez zmian modelu/kodu wykonawcy i bez odbioru za U.
+  files:
+  - docs/preparations/n3/REPORT.md
+  - docs/preparations/n3/case-data.yaml
+  - docs/preparations/n3/case-data-v1.yaml.gz
+  - docs/preparations/n3/case-data-v2.yaml.gz
+  - docs/preparations/n3/inspect_data.py
+  - docs/preparations/n3/checks.json
+  - docs/preparations/n3/author-readings.md
+  - docs/preparations/n3/reviewer-readings.md
+  - docs/reviews/N3-PRZEGLAD-2026-10-28.md
+  - docs/PRZYROST-MODEL-INFORMACJI.md
+  - docs/STAN.md
+  - PLAN.md
+  - docs/KATALOG.md
+  - docs/registers/artifacts.yaml
+  - docs/registers/n1-n3-changes.yaml
+  agent_decisions:
+  - MI-DA11
+  - MI-DA12
+  - MI-DA13
+  - MI-DA14
+  verification:
+    method: Odczyt autora i ślepy odczyt R, ocena korekt, materializacja 25 wariantów, hashe materiałów/odbioru, rzeczywisty
+      inwentarz 0→1→0.
+    result: passed
+    evidence:
+    - docs/preparations/n3/REPORT.md
+    - docs/preparations/n3/checks.json
+    - docs/reviews/N3-PRZEGLAD-2026-10-28.md
+  closes_actions:
+  - CA-MI-05
