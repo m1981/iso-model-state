@@ -488,3 +488,53 @@ W04 jest jedynym zapisem acceptance; nie analizuje cytatu, a każde wydanie moż
 Eksport wykorzystuje dwa techniczne kroki TLC: Choose przechowuje pełne pre, command i post/records/historię/granice, Commit przechodzi do wewnętrznego następnika. Wybór pozostaje legalnym krokiem procesu, a Commit jest techniczną fazą eksportu, nie dodatkową akcją aktora. Krawędź graniczna nie ma Commit. Fazy nie są używane do temporalnego PASS; CTL analizuje odtworzone wierzchołki procesu, nie fazy. Daje to w dumpie osobny rekord każdej równoległej etykiety, nawet gdy P00 A/R/U tworzy tę samą wartość świata. Kompletność eksportu wymaga zakończenia TLC, zgodności liczby stanów, braku duplikatów, obecności źródeł i wewnętrznych celów oraz osiągalności wszystkich wierzchołków od Init. Narzut pamięci/dysku podlega temu samemu budżetowi; nie obiecujemy zakończenia eksploracji.
 
 Zakres monitorów tej próby: S1/S2/S3/S8/S10/S15, numeracja/pending i monotoniczność bounds. Pozostałe S nie są zaliczane. Wyjściowe records są zachowane na krawędzi; testy następników porównują je osobno. Nie przyjmujemy jeszcze dowodu L/F. Różnica kolejności diagnostyki pozostaje jawna: dla niedostępnego T12 na none niezależna wyrocznia może wcześniej wskazać wadliwy link pytania, podczas gdy Raw odmawia from; oba wyniki są bez skutków, zgodność legalności jest badana osobno.
+
+**Ograniczenie wykonania, 2026-10-30 — DEC-PRO-019:** dalsze prace §9.4/11.5–11.6 podlegają przyjętej kampanii [E3-LIMIT-01](E3-KRYTERIA-ODBIORU.md#propozycja-granicy-prac-e3--e3-limit-01); po K1 brak gotowej metody prowadzi do raportu K3. Dotychczasowe argumenty i kryteria bez zmiany; limity nie odnawiają się po przekazaniu sesji.
+
+## 12. K1 E3-LIMIT-01 — wykonalność domknięcia
+
+2026-10-30, DEC-PRO-019. Analiza kanonicznego modelu v0.7 i kodu `f90efc9`, bez nowego TLC. Poniższe są argumentami ręcznymi i oceną metody, nie nowym wynikiem model checkera ani zmianą AC. Niezależny R: `e3_limit_review`.
+
+### 12.1. Konstruktywny argument L1 i jego granica
+
+Dla skończonego zbioru N produktów niezmienniki potrzebne do strategii z §11.5 można uzasadnić po klasach zapisów pełnej relacji:
+
+| Lemat | Init i zachowanie przez wszystkie 28 operacji |
+|---|---|
+| Typy produktów i poprawność typów zależności | Init ma stały zbiór ID i typów, zgodne zależności. Żadna operacja nie zmienia typu/zbioru produktów. T00 pozostawia depends_on bez zmiany; T14 jest jedyną zmianą krawędzi i wymaga dependency_types_ok. Pozostałe operacje pozostawiają graf. |
+| Acykliczność grafu | Init jest DAG; jedyna zmiana krawędzi T14 wymaga acyclic_dependencies dla całego grafu po zmianie. T00 sprawdza tę samą własność bez zmiany krawędzi. Zmiany state/suspect nie tworzą krawędzi. |
+| Indeks wydań i świeżość | Init: domena wydań={1}, current=1, number=1. Tylko W06 tworzy rekord i zmienia current, dodając n+1 do domeny 1..n; nie usuwa poprzednich. Pozostałe przejścia nie zmieniają number/current ani domeny. |
+| pending ⇒ current.accepted | Init pending=false. Ustawienie true w invalidate_release lub obserwatorze następuje tylko dla accepted. Gdy pending=true, priorytet dopuszcza wyłącznie W06; ten tworzy in_preparation i kasuje pending atomowo. Pozostałe przejścia nie mogą zastać pending=true i pozostawić go przy nieaccepted. |
+
+Dowód konstruktywny dotyczy legalnych komend z właściwymi aktorami i dostępnym poprawnym formalnie dowodem, zgodnie z przyjętą abstrakcją evidence. Nie twierdzi, że operator zechce je wykonać.
+
+Strategia: jeżeli done, zakończ. W przeciwnym razie przy pending wykonaj W06 jako A (from/guard i świeży numer wynikają z lematów). Aktualne wydanie jest teraz nieaccepted: gdyby accepted bez pending, done już zachodziłoby. Dla każdego none wykonaj T00(predecessor=none) jako A; guard wynika z typów/DAG i nie zależy od dojrzałości zależności ani suspect. Dla każdego draft/verified/approved/baselined/deferred wykonaj T08 jako U; guard=true. Kolejność produktów może być dowolna. Propagacja suspect nie zmienia ich stanów, a nieaccepted nie ustawia pending, więc strategia pozostaje dostępna. Stan końcowy: wszystkie produkty superseded/withdrawn i pending=false, czyli dokładnie obowiązujące done.
+
+Ranga `2·count(none) + count(draft,verified,approved,baselined,deferred) + bool(pending)` jest nieujemna i na każdym wybranym kroku maleje o jeden. W06 zmniejsza ostatni składnik, T00 zamienia wagę 2 na 1, T08 zamienia 1 na 0. Co najwyżej 2N+1 kroków, dla N=8 najwyżej 17; wcześniejsze accepted bez pending kończy strategię od razu. Produkty w superseded/withdrawn nie wymagają działania. Pytania nie blokują tych trzech przejść.
+
+**Co ustalono:** ręczny argument istnienia skończonej drogi w modelu konkretnym, obejmującej prawo U do wycofania pracy. **Czego nie ustalono:** maszynowo sprawdzonego certyfikatu ani CTL na kompletnym grafie wymaganym przez DoD4/AC04. W06 może wyjść do wydania3; nie wolno na tej podstawie zaliczyć brakującego fragmentu grafu ani utożsamić drogi wycofania z wartościową dostawą. Nie zmieniamy AC04, aby ten argument sam wystarczył.
+
+### 12.2. Jedyny kandydat redukcji: usunięcie technicznych wierzchołków
+
+Wybrano kontrakcję Choose→Commit do jednego kroku na `(world,history)`. Motywacja: w poprzednim fragmencie 20 495 z 25 340 pełnych rekordów stanowiły krawędzie; usunięcie ich jako wierzchołków nie wymaga od razu nowej abstrakcji danych biznesowych. To redukcja reprezentacji, nie liczby różnych światów.
+
+Warunki poprawności: każda legalna komenda Raw daje ten sam pełny następnik i aktualizację historii; wszystkie kontrole kroku są wykonane przed bounds, również dla wyjść. Po ukończeniu eksploracji trzeba odtworzyć wszystkie etykiety/wyjścia z pełnego Commands i Raw, sprawdzić domknięcie i dopiero użyć CTL. Drzewo rodziców nie wystarcza. Zachowanie bezpieczeństwa i takiego grafu nie stanowi osobnego dowodu zachowania fairness/LTL. Nie implementowano tego kandydata.
+
+**Konstruktywna dolna granica kosztu:**
+
+1. Każdy z 8 produktów może niezależnie mieć stan none, draft (T00), deferred (T00,T09) albo withdrawn (T00,T08). Wydanie pozostaje in_preparation; pending=false. Propagacja suspect nie blokuje tych kroków, nie zmienia typów/DAG ani wyboru stanów. Otrzymujemy co najmniej 4^8 różnych projekcji stanów produktów; inne wartości mogą tylko zwiększyć liczbę światów.
+2. W każdym z tych światów utworzyć trzy general/nonblocking przez P00 i natychmiast odkładać przez P04. Dla dowolnie wybranych pytań docelowo resolved wykonywać pojedynczo P05→P01→P02 (odpowiedź jednoznaczna, poprawny evidence); inne nierozwiązane są deferred, więc P01 ma dokładnie jedno open i nie ma asked. Na końcu P05 dla docelowo open; pozostałe pozostają deferred. Daje to wszystkie 3^3 kombinacje stanów pytań, bez zależności od stanu produktów. Bounds są zachowane.
+3. Zatem co najmniej **4^8·3^3 = 1 769 472 różnych osiągalnych światów**. To dolna granica, nie wynik enumeracji TLC ani szacunek całego grafu.
+4. Dotychczasowy tekstowy dump pełnego world zawiera w każdym z 8 rekordów co najmniej nazwy pól version(7), rejections(10), suspect(7), predecessor(11), depends_on(10): 45 bajtów ASCII na rekord, 360 na świat. Same te nazwy zajmują co najmniej **637 009 920 B = 607,5 MiB**, bez wartości, innych pól, pytań, historii, metadanych i wszystkich krawędzi. Kod `run_graph` nadal wymaga takiego dumpu; format potwierdzono w zachowanym `visited.dump` poprzedniej próby.
+
+**Wniosek K1:** nawet po usunięciu edge ten format kompletnego grafu przekroczyłby 100 MiB. Nie uruchamiamy eksperymentu o z góry wykazanej niezgodności z limitem. Nie jest to dowód niemożliwości innych algorytmów: kompresja/strumieniowanie, inne kodowanie albo abstrakcja danych stanowią inną metodę, której nie opracowano i nie oceniono w tej kampanii (najwyżej jeden kandydat). Wniosek dotyczy wybranego formatu, nie wszystkich zastosowań TLC.
+
+### 12.3. Postęp i rozliczenie gotowości K2
+
+Argument §11.5 pozostaje: w ograniczonym rejestrze nie istnieje nieskończony uczciwy przebieg przy obecnym F1/P00. Po ostatnim możliwym W06 pending albo wymaga dalszego W06 poza bounds, albo P00 A/R stale może tworzyć świeże pytania. Uczciwość wymusza wyjście poza trzy ID. Zablokowanie P00 na granicy zmieniłoby enabled i F, zaś pozostawienie F bez wyjść prowadziłoby do pustego zbioru uczciwych przebiegów. Sam większy limit tego nie naprawia.
+
+`tests_ok` występuje jako wejście W01; dotychczasowy świat i historia nie określają jego obserwacji przy innych krokach/stutter. Kodowanie FG tests_ok wymaga jawnego odwzorowania zachowań środowiska, nie domyślnego true. Do AC05 brakuje abstrakcji zachowującej napływ, priorytet/FIFO, konkretne zobowiązania q/e/n, fairness i przesłanki oraz modelu obserwacji tests_ok. Te braki nie są kontrprzykładem dla samego L/F i nie zostały usunięte zmianą reguł.
+
+Osobno oceniono niezależne S: dostępne monitory grafu obejmują S1/S2/S3/S8/S10/S15 i pomocniczy indeks; pełne S4–S7a/b, S9, S11–S14 nie są podłączone jako kompletny pakiet dowodu na całej relacji osiągalnej. Skończone rodziny i ślady mają wartość, ale nie zastępują AC03. Nowy pełny argument indukcyjny wymagałby jawnej dziedziny/Inv, inicjalizacji, zachowania i implikacji każdego S; nie otrzymaliśmy gotowej takiej kontroli z istniejącego pakietu S10. Nie rozszerzamy go bez konkretnej luki (E3-DA28).
+
+**Rozstrzygnięcie A w K1:** nie dopuszczać K2. Nie dlatego, że L blokuje wszystkie S, lecz dlatego, że oceniony kandydat pełnego grafu nie mieści się w limicie, a dla niezależnych zobowiązań nie przygotowano gotowej metody zamykającej brakujące AC zamiast kolejnych częściowych przykładów. Przejść do K3 zgodnie z DEC-PRO-019; niewykorzystany nakład K1/K2 nie staje się nową kampanią. Bez nowego kodu, TLC lub zmiany kryteriów. Ostateczny zakres recenzji i macierz AC: raport E3-05, sekcja kampanii.

@@ -128,3 +128,64 @@ Końcowy R zweryfikował 37 zgodnych hashów źródeł przed/po, hashe logów/mo
 Dowody tego przyrostu: [choices-evidence.json.gz](../tla/e3-05/choices-evidence.json.gz), słownik ścieżka → tekst z manifestem. Zawiera logi końcowego pakietu i wcześniejszych czterech TLC, raport z hashami, RED, niezależny zakres R, regresję parsera, opis fragmentu i pełnego świadka granicy. Dane robocze zatrzymanej próby pozostawiono w ignorowanym artifacts do diagnostyki; nie trafiają do Git.
 
 Paczka dowodów: **54400 B**, SHA-256 `020a9ca29ff2ddbfca1aeb52f529f1173c3b659844ac571bd79aaa55b5867ad7`. Wewnętrzny manifest sprawdzony; trzy źródła zmienione po badaniu mają zachowane oryginały i opis zmian. Generator, parser i model są zgodne z wykonaniem.
+
+
+## Kampania E3-LIMIT-01
+
+2026-10-30. Przyjęta przez DEC-PRO-019, U: „D1 tak wykonaj”. Baza kodu `f90efc9`; dokumentacja propozycji była zmianą roboczą, przyjęcie i rejestr zapisano przed badaniami. Model v0.7, G/S/L/F, bounds i AC bez zmiany. Wynik kampanii nie jest odbiorem E3.
+
+### Rejestr nakładu i zasobów
+
+| Pakiet / wykonawca | Podlimit | Początek UTC | Koniec / zużycie | Wynik |
+|---|---:|---|---|---|
+| K1 / A | 60 min | 2026-10-30 21:52:05 | 21:54:55 / 170 s | metoda oceniona; K2 niedopuszczone |
+| K1 / R e3_limit_review | 30 min | 2026-10-30 21:52:23 | 21:54:09 / 106 s | niezależna ocena metody, read-only; rekomendacja K1→K3 |
+| K2 / A i R | 180 min | — | 0 s | pominięte zgodnie z regułą stop K1 |
+| K3 / A | 60 min | 2026-10-30 21:54:55 | 21:57:17 / 142 s + 60 s rezerwy finalizacji = 202 s | raport, kontrole i punkt wznowienia; rezerwa rozliczona konserwatywnie |
+| K3 / R e3_limit_review | 30 min | 21:56:05 i 21:56:57 | 21:56:35 i 21:56:59 / 32 s | uwaga poprawiona i potwierdzona; brak blokerów raportu |
+
+Limity K1 90 min, K2 180 min, K3 90 min; nakład równoległych wykonawców sumuje się. K1 zakończone po 276 s łącznego nakładu; K2 niedopuszczone; K3 zamknięte po 234 s rozliczonego nakładu. **Razem 510 s (8 min 30 s), w tym 60 s konserwatywnej rezerwy na zapis końcowy i odpowiedź.** Niewykorzystany budżet nie uruchamia nowych prac. Nowe TLC: małe 0/32, duże 0/2 (drugie tylko odtworzenie ukończonej próby); nowe dane robocze 0/100 MiB. Historyczna eksploracja nie jest ponawiana. Aktualizacja przed przekazaniem sesji i nie rzadziej niż co 15 min aktywnej pracy. Rejestr obejmuje również prace bez kodu/TLC.
+
+
+### OBS — wynik i rozliczenie AC01–09
+
+**Wynik kampanii: nierozstrzygnięte wobec pełnego DoD E3; K2 pominięte na podstawie oceny K1.** Nie wykazano nowego naruszenia modelu. Nie ma nowego PASS TLC/CTL ani kontrprzykładu własności. Wynik pozytywny oceny wykonalności polega na uzasadnionym odrzuceniu konkretnego kosztownego badania, nie na dowiedzeniu całego procesu. K3 kończy kampanię, nie odbiera E3.
+
+| AC / związek z DoD | Istniejący materiał i wynik | Brak / zależność / status końcowy |
+|---|---|---|
+| AC01 / DoD1,8 | Wspólna relacja 28 przejść, 213 kroków WIT/E2 od Init, wszystkie ID i istotne odmowy; raport E3.5 i author-evidence | **Wykazane w zakresie opisanych prób:** pokrycie relacji krokowej. Nie utożsamiać z pełnym grafem; ten należy do AC03–05. |
+| AC02 / DoD9, implementacja | Niezależna wyrocznia, RED/GREEN, pełne następniki, 148 odmów, zmiany danych; generator wyborów z osobną wyrocznią, recenzje i hashe | **Wykazane w zakresie opisanych prób:** zgodność w skończonych próbach. Brak nowej redukcji/translatora wymagającego walidacji; nie jest to uniwersalny dowód implementacji. |
+| AC03 / DoD3 | E3.1–4, monitory śladów E3.5, rodzina S10 i niekompletna eksploracja; szczegóły powyżej | **Nieukończone:** brak pełnej kontroli wszystkich 16 S na wymaganej relacji. Samo dodanie monitorów do nieukończonego grafu nie zamknie AC03. |
+| AC04 / DoD4 | Zweryfikowany algorytm CTL na małych grafach; ręczny argument L1 z lematami i rangą w §12.1 mapowania | **Nieukończone:** brak kompletnego grafu wymaganej instancji i wyniku AG EF done. Argument konstruktywny nie zastępuje przyjętej metody odbioru. |
+| AC05 / DoD4 | Przyjęte warunkowe L/F (DEC-PRO-017), wcześniejsze badania wstępne i analiza §11.5/12.3 | **Nieukończone:** brak niepustej abstrakcji nieskończonych zachowań/F i obserwacji tests_ok; bounds nie mogą zastąpić przesłanek. L4 ma wcześniejsze sprawdziany budżetu, nie zamykające całego AC05. |
+| AC06 / DoD6 | Historyczne mutanty E2/E3.1–4, 23 krokowe i pięć monitorów E3.5; rodzina S10 i mutanty generatora | **Nieukończone:** nie ma pełnego rozliczenia wszystkich wymaganych właściwości, w szczególności temporalnych w brakującej metodzie AC05. Liczba mutantów nie zastępuje macierzy pokrycia. |
+| AC07 / DoD7 | WIT1–5 wykonane w E2 i TLC E3.5; model/zmiany intencji przyjęte DEC-PRO-005/008/009/010, dostawa E2 odebrana DEC-PRO-012 | Część wykonawcza wykazana. **Nie zamknięto pełnego rozliczenia przeglądu U dla świadków aktualnej dostawy E3.** Istniejące zgody zachowane; brak nowego przypisania U podpisu ani żądania ponownego zatwierdzenia zaakceptowanej treści. |
+| AC08 / DoD5 | Historyczne raporty, hashe, logi i granice; niniejsze OBS rozlicza wszystkie AC i rejestr kosztu | **Rozliczone dla wykonanych prób:** odtwarzalność i jawność wyniku; brak pełnych liczb stanów/czasu ukończonego grafu, bo takiego wykonania nie było. Nie zastępuje DoD5 dodatnim wynikiem. |
+| AC09 / DoD10 | Historyczne niezależne przeglądy dostaw; K1 obecnej kampanii ocenione przez R, wynik poniżej | Przegląd raportu K3 podany niżej; **całe E3 niegotowe do pozytywnego odbioru** z powodu AC03–06. Zamknięcie kampanii nie jest podpisem U pod E3. |
+
+DoD2 (struktura/G5) pozostaje rozliczany osobno zgodnie z DEC-PRO-018; ta kampania nie odbiera ponownie E2 i nie nadaje wyniku G5 przez brak nowych błędów. DoD9 dotyczący realnej historii oraz zastosowanie E5/końcowy DoD10 pozostają poza wykonaną kampanią. Próba P0–P4 nie zastąpiła E4 ani pomiaru pełnych korzyści z karty celu.
+
+### Dlaczego K1 nie dopuściło K2
+
+1. **Istnienie drogi można uzasadnić prościej niż wyliczaniem wszystkich historii:** niezmienniki typów/DAG, indeksu i pending oraz strategia W06/T00/T08 dają co najwyżej 17 kroków do done dla 8 produktów. Jest to droga obejmująca decyzję U o wycofaniu pracy; nie gwarancja sukcesu produktu. Argument, rama operacji i granice są w [§12.1 mapowania](E3-05-MAPOWANIE.md#121-konstruktywny-argument-l1-i-jego-granica). Bez zmiany AC04 nie zaliczamy nim wymaganego CTL.
+2. **Wybrana redukcja zapisu nie wystarczy:** konstrukcja co najmniej 1 769 472 osiągalnych światów, mieszczących się w bounds, daje co najmniej 607,5 MiB samych nazw pięciu pól ośmiu produktów w pełnym tekście dumpu, już bez wierzchołków Choose/Commit. Szczegółowy argument 4^8·3^3 i warunki poprawności kontrakcji w §12.2. To dolna granica dla tego formatu, nie pomiar całego grafu ani twierdzenie o wszystkich algorytmach. Limit kampanii 100 MiB uniemożliwia ukończenie tego kandydata. Nie wykonywano próby tylko po to, by uzyskać spodziewany timeout/limit.
+3. **Postęp wymaga innej reprezentacji zachowań:** przy obecnym F1 rejestr nie może przestać przyjmować świeżych pytań; każde nieskończone uczciwe zachowanie opuszcza skończone bounds. Brakuje też obserwacji tests_ok poza W01. Wynik dotyczy adekwatności metody, nie wykazanej fałszywości L/F. Większy limit pytań nie usuwa tego problemu.
+4. **S oceniono osobno:** nie ma nowej konkretnej luki uzasadniającej rozszerzenie skończonej rodziny S10, a pozostałe S wymagają pełnego grafu lub przygotowanej indukcji/redukcji. Nie przygotowano zamykającego AC03 zobowiązania w obecnym kandydacie. Brak L sam w sobie nie był powodem odmowy badania S.
+
+### Niezależny przegląd i identyfikacja materiału
+
+R `e3_limit_review`, K1 21:52:23–21:54:09 UTC (106 s), osobny przebieg bez historii tworzenia: przeczytał YAML, właściwości, mapowanie, kod i istniejący format dumpu. Potwierdził konstrukcję 4^8·3^3, dolną granicę 607,5 MiB, lematy/rangę L1 i braki AC04/05; rekomendował K1→K3. Bez TLC, testów, edycji lub nowych plików. Nie przypisujemy mu wykonawczego potwierdzenia dowodu; jest to recenzja argumentów i wykonalności.
+
+K3: R sprawdził końcowy argument i macierz AC; zgłosił jedną korektę reguły dalszej kampanii (zakres **i** dodatkowy limit **i** nowa zgoda, zamiast alternatywy). Korektę wdrożono; AC01/02/08 otrzymały jawne etykiety ograniczone do wykonanych prób. R potwierdził poprawne zachowanie wcześniejszych zgód przy AC07. Wynik końcowego sprawdzenia korekt i czas są w rejestrze powyżej; ocena dotyczy raportu kampanii, nie odbioru E3.
+
+Kontrole dokumentacji: 413 sprawdzeń strukturalnych modelu OK (skrypt sprawdza zapis DEC-PRO-003–010, nie dowód G/S/L ani nową DEC-PRO-019); katalog 631/631 plików, bez błędów; git diff --check bez błędów. Nowy wpis DEC-PRO-019 sprawdzono przez odczyt zgody, limitów, pól Zmienia/Przejrzane i odnośników. Bez ponowienia niezmienionych testów wykonawczych.
+
+Kod/model/testy/narzędzia pozostają zgodne z `f90efc9` (sprawdzone git diff dla model/process.yaml, WLASCIWOSCI, src, tests, mutants, tools, uv.lock). Historyczne pięć pozycji manifestu E3.5 i wewnętrzny manifest choices-evidence sprawdzone przez SHA-256, bez uruchamiania ponownie testów. Dokumentacja niniejszej kampanii jest nowa; nie przepisuje hashów ani zakresu dawnych wykonań. Nie powstały nowe wygenerowane grafy, dumpy ani paczka powielająca dowody.
+
+Odtworzenie analizy: §12 mapowania podaje konstrukcje, operacje, lematy i rachunek; źródła oraz istniejące archiwa są w repo. Sprawdzenie rachunku: `4**8 * 3**3 = 1769472`, `1769472 * 8 * 45 = 637009920`, podzielone przez `2**20 = 607.5`. Nowych stanów wyenumerowanych przez TLC: nie dotyczy; uruchomień 0, czasu TLC 0, surowego zapisu badania 0. Danych z historycznego grafu nie kasowano ani nie zaliczano do nowej kampanii.
+
+### Zamknięcie i rekomendacja
+
+**Wykonanie reguły stop / rekomendacja A:** kampania zakończona z wynikiem nierozstrzygniętym dla pełnego E3; nie uruchamiać następnej automatycznie. Zachować model, działający wykonawca, sprawdzone przypadki i nowe argumenty jako materiał o jawnych granicach; nie deklarować spełnienia całego DoD ani nie odbierać E3. Ta rekomendacja wykonuje regułę stop już przyjętą w DEC-PRO-019, nie wymaga ponownej zgody na samo zakończenie kampanii.
+
+**Jedno dalsze zagadnienie do U:** rozstrzygnięcie losu projektu po zapoznaniu się z raportem. E4/E5 pozostają niewykonane i nie startują automatycznie. Jeżeli U wybierze dalszy rozwój, nowa kampania wymaga łącznie konkretnego zakresu, dodatkowego limitu i nowej zgody U, a nie kolejnego „Dalej” odnawiającego ten budżet. Zmiana AC, F lub instancji dodatkowo wymaga jawnego rozstrzygnięcia konkretnej propozycji. Nie przedstawiamy teraz nieprzygotowanej metody jako gotowej decyzji do podpisu. Otwarte właściwości są przypisane w macierzy; techniczna obsługa przyszłej decyzji należy do A, wybór dalszej inwestycji do U.
