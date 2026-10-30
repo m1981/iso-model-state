@@ -1,5 +1,7 @@
 # E3.5 — mapowanie pełnej relacji krokowej
 
+**Aktualizacja 2026-10-30:** §1–8 zachowują przygotowanie relacji krokowej z 2026-10-29; jej wykonanie opisuje [raport E3.5](E3-05-RAPORT.md). [§9](#9-dobór-metod-dowodzenia-i-bezpiecznych-redukcji) rozwija metodę dalszego E3 na polecenie U, po analizie kosztu eksploracji. Jest planem zobowiązań dowodowych, nie wykonanym dowodem ani zmianą E3-AC01–09. Wcześniejsza recenzja mapowania nie obejmuje automatycznie tego dodatku. Obowiązują L/F z DEC-PRO-017 i retencja dowodów z E3-DA25; historyczne zapisy poniżej nie przywracają wcześniejszych gwarancji ani pełnych kopii danych roboczych.
+
 2026-10-29. **Przygotowanie przed kodem; [niezależny przegląd](preparations/e3-05/MAPPING-REVIEW.md) bez otwartych blokerów mapowania.** Kontynuacja E3 po zamknięciu próby DEC-PRO-016 i poleceniu U zapisania kryteriów oraz przejścia do realizacji. Ten dokument nie zmienia v0.7, właściwości, DoD ani statusu odbioru E3. Nie deklaruje wykonania nowego generatora, testów, TLC ani świadków. Właściciel wykonania i punktu wznowienia: A; ocena mapowania przed generatorem i odtworzenie wyniku: osobny R; zmiana zaakceptowanego zamiaru i odbiór E3: U.
 
 ## 1. Wynik dla operatora i granica przyrostu
@@ -186,3 +188,91 @@ Kryteria zakończenia **przyrostu**, bez zmiany DoD projektu:
 **Decyzja agenta E3.5-M2:** przykład wycofania r2 kończy się także wycofaniem a2, ponieważ przyjęte T14 wymaga superseded poprzednika. Naprawę z zachowaniem dostarczanego produktu pokazuje osobno przyjęty WIT3. Nie dopisujemy do modelu niezatwierdzonego „zastępowania withdrawn”.
 
 Stan wykonania dokumentu: odczytano źródła zamiaru, YAML, mapowania E3.1–4, bieżące translatory, `execution.py`, predykaty grafu i kontrakt testów uwag wydania. Nie pisano generatora ani wyroczni wykonawczej, nie zmieniano src/tests ani wcześniejszych dowodów. Następny krok: niezależny przegląd tego mapowania oraz wynik badania L/F; potem zamrożenie wyroczni i pierwszy rzeczywisty RED.
+
+## 9. Dobór metod dowodzenia i bezpiecznych redukcji
+
+2026-10-30. Polecenie U: „Opracuj w dokumencie E3 na bazie powyzszych analiz”. Cel: uzasadnić gwarancje najtańszą adekwatną metodą, zachowując znaczenie wyniku. Nie uruchomiono nowej eksploracji, nie zmieniono modelu, właściwości, narzędzi ani kryteriów odbioru. Wykonane dotychczas dowody pozostają opisane w raportach; poniższe metody są kandydatami do sprawdzenia. Właściciel opracowania i wykonania: A; niezależna ocena przed implementacją redukcji i kosztownym badaniem: R.
+
+### 9.1. Przedmiot i granice wiedzy
+
+Norma opisuje obowiązki, produkty pracy i oczekiwane rezultaty. Nasz model nadaje wybranym zasadom konkretną semantykę wykonawczą: kolejkę pytań, powiązanie i zużycie zgody, suspect, wydania i W06. Przykłady własnych polityk wskazują INT-008/018/019. Nie traktujemy ich jako jedynej implementacji ISO. Opisany przez ISO proces eksperckich konsultacji i konsensusu [1] nie jest dowodem matematycznym wszystkich przebiegów projektu; opis profilu [2] nie ustanawia obowiązku takiego dowodu. Trudność naszego automatu nie rozstrzyga jakości normy.
+
+| Przedmiot twierdzenia | Adekwatne uzasadnienie | Czego ono nie dowodzi |
+|---|---|---|
+| Reguła realizuje wymaganie i zamiar U | Odwołanie do normy, INT/DEC, przegląd znaczenia; G6 kontroluje same powiązania | Pełnej zgodności z ISO przez obecność etykiety `iso` |
+| Mechanizm zachowuje określoną własność | Dowód/model checking wskazanej formuły, dziedziny i założeń | Poprawności pominiętych zachowań lub prawdziwości materiału wejściowego |
+| Python i translator realizują model | Niezależna wyrocznia, testy zgodności, mutanty, przegląd implementacji | Ogólnego dowodu z samej zgodności dwóch implementacji |
+| Mechanizm pomaga operatorowi | Historia projektu i zastosowanie użytkowe w E4/E5; koszt i fałszywe alarmy | Korzyści praktycznej z samego wyniku TLC |
+
+Zapis wyniku testu nie jest jakością produktu, zapis zgody nie jest trafnością decyzji, a dozwolone przejście nie oznacza, że aktor je wykona. E3 zakłada działania przez modelowaną relację; nie dowodzi odporności przyszłego narzędzia na zmianę plików poza tym mechanizmem. Granice te wynikają z [karty celu](KARTA-CELU-I-ZAKRESU.md), a nie z nowego wyłączenia obowiązków modelu.
+
+Eksploracja jawna rozwija osiągalne stany i przejścia, współdzieląc już odwiedzone stany; nie musi wyliczać osobno każdej historii. Mimo tego kombinacje produktów, pytań, wersji i historii monitorów mogą powodować eksplozję liczby stanów. Liczba odwiedzonych stanów jest miarą kosztu i zakresu badania, nie samodzielną miarą wiarygodności.
+
+### 9.2. Mapa zobowiązań i metod
+
+Formuły pozostają w [WLASCIWOSCI](WLASCIWOSCI.md), bez kopiowania ich do drugiego źródła. Poniższa mapa obejmuje wszystkie 16 właściwości S i L1–L5. Metody analityczne pomagają skonstruować i sprawdzić dowód; nie zastępują samodzielnie wymaganych dziś wyników TLC/CTL z AC03–05. G0–G6 i zgodność semantyczna AC01–02 pozostają odrębną warstwą, z wykorzystaniem istniejących sprawdzeń zamiast ponownego budowania E2.
+
+| Gwarancja | Preferowana analiza przed dużym grafem | Warunek wiarygodności i wymagane interakcje |
+|---|---|---|
+| S1 — bramki U | Własność każdego kroku; sprawdzenie aktora we wszystkich bramkach | Rzeczywiste wywołania zagnieżdżone P00, odmowy bez skutków; nie tylko deklaracja listy ról |
+| S2/S3/S8 — wcześniejsze zatwierdzenie, weryfikacja, przegląd | Niezmiennik indukcyjny z monitorami historii | Historia przypisana do ID/wersji lub numeru wydania, z pustego Init; nie wywnioskowana z aktualnego stanu |
+| S4/S6 — dojrzałość zależności | Zachowanie niezmiennika przez wszystkie kroki | Aktualny graf, zmiany pośrednie, wyjątek suspect, wycofanie i czyszczenie flagi |
+| S5/S12 — wpływ i powiązania | Własność kroku oraz lematy o domknięciu grafu i zachowaniu pozostałych pól | Zależni z pre, T14, typy/cykle, niezmienny predecessor po T00; nie zamrażać grafu |
+| S7a/S7b/S14 — gotowość i odbiór | S7a jako niezmiennik; S7b/S14 jako własności kroku W04 | Produkt → helper/obserwator → wydanie; późny blocker po W02; pusty zakres i zmiana spoza zakresu |
+| S9 — jedno asked | Niezmiennik indukcyjny licznika | Wszystkie operacje tworzące, pytające, odkładające i wznawiające pytania |
+| S10 — niezmienność odbioru | Uniwersalna własność kroku dla każdego dawnego accepted rekordu | Wszystkie 28 operacji wraz z helperami/obserwatorami; brak mutacji współdzielonej migawki |
+| S11 — konkretna zgoda | Warunek i skutek T05/T07 oraz zachowanie powiązania przez P | Approved/rejected, ID, wersja, operacja i consumed; sprawdzić ponowne użycie i zmianę wersji |
+| S13 — rozszerzenie zakresu | Własność kroku W07 i zachowanie zakresu w pozostałych operacjach | W06 tworzy nowy rekord, W07 nie usuwa poprzednika, accepted chroni S10 |
+| S15/L4 — budżet odrzuceń | Niezmiennik wiążący licznik z historią ID/wersji; argument, że kolejne T03 zużywają skończony budżet | T09/T10 nie odnawiają budżetu; T05/T06 tworzą nową wersję. Nie wynika z tego zakończenie projektu ani brak innych nieskończonych przebiegów |
+| L1 — z każdego osiągalnego stanu istnieje droga do done | CTL przez odwrotną osiągalność na kompletnym grafie instancji; pomocniczo poszukiwanie konstruktywnej strategii dojścia | Żaden osiągalny stan pominięty; dokładne done, pending i granice. Strategia byłaby ogólnym uzasadnieniem dla wszystkich stanów, nie jednym WIT; nie zastępuje obecnego AC04 |
+| L2 — brak zagłodzenia pod przesłankami | Argument o obsłudze skończonej grupy poprzedników, po ustaniu admit_ahead i pending; kontrola cykli przy F1/F2 | Uwzględnić priorytety, P03, P05 i wszystkie źródła pytań. Samo „kolejka jest skończona” nie dowodzi obsługi |
+| L3 — usuwanie suspect pod przesłankami | Wyprowadzić dostępność właściwej akcji z warunków dziedzinowych, potem zastosować F1; sprawdzić cykle | T00 dla none, T11/T13, settled, stabilność zależności i brak pending; nie zastępować przesłanek założeniem wyniku |
+| L5 — obsługa wydań | Trzy osobne zobowiązania: wyjście z ready, obsługa pending, powracająca gotowość; F1/F3 zgodnie z formułą | Tożsamość wydania, W01–W06, odsyłanie i odmowy; nie wymuszać pozytywnego odbioru |
+
+Przykład indukcji: znaleźć pomocnicze `Inv`, wykazać `Init => Inv`, `Inv /\ Next => Inv'` i `Inv => S`. Dla własności kroku wykazać `Inv /\ Next => S_step(pre, post)`; S10 można sprawdzać w tej postaci dla dowolnego numeru n istniejącego w pre. Obejmuje to wszystkie przypadki dozwolone przez formułę, nie wyłącznie osiągalne przykłady z testów. Zbyt słabe Inv może dopuścić nieosiągalne kontrprzykłady — wzmocnienie też wymaga sprawdzenia inicjalizacji i zachowania. Formalny schemat opisuje Lamport [3]. Dowód ogólny może obejmować dowolną długość przebiegu; sprawdzenie jego zobowiązań przez TLC w skończonej dziedzinie nadal ogranicza dziedzinę wyniku.
+
+Podział na produkty, pytania i wydania jest podziałem pracy dowodowej, nie usunięciem ich interakcji. Założenie jednej części musi wynikać z dowodu innej albo być jawnie przyjętym założeniem środowiska. Nie uzasadniać dwóch części wzajemnym, niewykazanym założeniem poprawności. Wspólna relacja, obserwatory i punkty styku z tabeli pozostają przedmiotem AC01/03.
+
+### 9.3. Kandydaci na redukcje — każdy z osobnym obowiązkiem uzasadnienia
+
+| Kandydat | Co może zmniejszyć koszt | Co trzeba zachować / sprawdzić przed użyciem |
+|---|---|---|
+| Projekcja danych nieczytanych przez regułę | Pominąć w stanie badania nieistotny tekst lub odtwarzalny zapis | Analiza odczytów reguł, monitorów i właściwości. Tekst protokołu jest częścią równości S10: jego niezmienności nie wolno pominąć; reprezentant wymaga uzasadnienia |
+| Abstrakcja wersji | Relacje „ta sama / inna wersja” zamiast wielu liczb | Powiązania wszystkich istniejących zgód, historii, migawkowych wersji, świeżość i zużycie zgody; proste zawijanie licznika może przywrócić starą zgodę |
+| Normalizacja age | Porządek względny zamiast wartości liczbowych | Priorytet, FIFO, zachowanie age w P03/P05, kolejność findings i dopisywanie nowych pytań; nie usuwać wcześniejszego pytania, które może wrócić |
+| Symetria identyfikatorów | Jeden reprezentant stanów różniących się wyłącznie nazwami | Zamiana nazw zachowuje typy, role w grafie/scope/predecessor, reguły i właściwość. Różny typ lub szczególne ID może łamać symetrię; standardowej opcji SYMMETRY TLC nie używać do liveness [5] |
+| Redukcja kolejności operacji | Pominąć równoważne przeploty niezależnych kroków | Wzajemne zachowanie enabled i wyniku oraz zachowanie badanej logiki, cykli i fairness. Wspólne pytania, pending i wydania mogą czynić operacje zależnymi [6] |
+| Mniejsze instancje | Tanie szukanie błędów i porównywanie redukcji z bazą | PASS dotyczy tej instancji. Bez osobnego twierdzenia o wystarczającym rozmiarze nie uogólniać na większe projekty ani nie zastępować przyjętej test_instance |
+
+Dla abstrakcji bezpieczeństwa potrzebne jest odwzorowanie stanów/kroków, które reprezentuje wszystkie konkretne zachowania i zachowuje interpretację własności. Nadprzybliżenie może dodawać zachowania: brak naruszeń daje wniosek dopiero z tym uzasadnieniem, a znaleziony kontrprzykład trzeba sprawdzić w modelu konkretnym. Pozorny kontrprzykład prowadzi do doprecyzowania abstrakcji (CEGAR [4]), nie do zmiany procesu, żeby test przeszedł. Odtworzenie przykładu jest kontrolą, nie pełnym dowodem poprawności abstrakcji.
+
+Dla L1 `AG EF done` nadprzybliżenie może dodać fikcyjne wyjście i dać fałszywe PASS. Potrzebne jest osobne uzasadnienie zachowania tej formuły, np. odpowiednia równoważność rozgałęzień, albo konkretna strategia realizująca drogę z każdego reprezentowanego stanu. Dla L2/L3/L5 trzeba zachować nieskończone zachowania, enabled i F, również możliwość nieskończonych kroków niewidocznych po projekcji. Redukcja poprawna dla S nie jest automatycznie poprawna dla L ani CTL.
+
+### 9.4. Kolejność wykonania i warunek zakończenia przygotowania
+
+1. **A — skonkretyzować pierwsze zobowiązanie S10.** Na podstawie istniejącej relacji opisać ramę zapisu 28 operacji, helperów i obserwatorów; przygotować formułę kontroli kroku i potrzebne warunki Inv. Zachować mutant nadpisania starego wydania i mutacji migawki. To sprawdzi koszt metody bez budowania kolejnego frameworka.
+2. **A — domknąć domeny i granice.** W istniejącym mapowaniu wskazać wszystkie wybory wejść Next, zależności między własnościami i jedną konkretną redukcję, jeśli uzasadnia ją analiza. Przed uruchomieniem zadeklarować limit czasu, pamięci i zapisu oraz warunki przerwania. Nie przyjmować niezmierzonych korzyści; bez korzystnej redukcji pozostaje jawna eksploracja.
+3. **R — ocenić metodę przed implementacją.** Sprawdzić zgodność z formułą, kompletność przejść i domen, przeniesienie wyniku redukcji na model konkretny, tożsamość wersji/wydań oraz F. Porównanie z nią małej pełnej instancji i mutanty są kontrolą błędów, nie substytutem uzasadnienia.
+4. **A/R — wykonać badania AC03–07 i rozliczyć koszt.** Indukcja/lematy wspierają wymagane TLC; pełna relacja i globalne interakcje pozostają. Dla L1 obowiązuje metoda CTL na kompletnym grafie instancji; dla warunkowych L wymagane są dopuszczalne zachowania spełniające przesłanki i F, przypadki poza przesłankami oraz właściwe mutanty. Ustanie napływu/zmian wskutek bounds nie jest takim świadkiem.
+5. **A — złożyć OBS, R — ocenić, U — odebrać E3.** Przy każdym twierdzeniu: przedmiot i wersja, zakres, założenia, metoda, dowód/kontrprzykład, status i ograniczenia. Statusy: spełnione w podanym zakresie, naruszone, nieukończone, błąd narzędzia. Odtwarzalny kontrprzykład ma pokazać operatorowi blokadę lub obejście; PASS ma wskazać, czego nadal nie wiadomo.
+
+Przygotowanie konkretnego badania jest gotowe, gdy ma formułę i AC, domenę wejść i stanów, uzasadnienie ewentualnej redukcji, sprawdzenie granic oraz niewakuistyczności, bazę i mutanta, komendę odtworzenia, budżet zasobów i ocenę R bez blokerów. Niniejsza sekcja określa sposób dojścia do tego wyniku; nie deklaruje jeszcze gotowej redukcji, ogólnego Inv ani liczbowego budżetu następnego uruchomienia.
+
+Po przekroczeniu zasobów wynik pozostaje nieukończony. Nie zwiększać automatycznie budżetu, nie usuwać trudnych zachowań ani nie wzmacniać F. Najpierw wskazać przyczynę kosztu i czy istnieje uzasadniona redukcja. Zastąpienie wymaganego pełnego grafu innym dowodem, zmiana test_instance lub kryteriów odbioru wymaga osobnej konkretnej propozycji do U; samo opracowanie tej strategii tego nie zatwierdza. Nie instalować teraz nowego solvera — zmiana narzędzia nie zastępuje analizy przedmiotu dowodu.
+
+Zgodnie z E3-DA25 aktualizujemy istniejące mapowanie, raport i STAN. Zachowujemy źródła, konfigurację/komendę umożliwiającą odtworzenie, kompaktowe wyniki, hashe i istotne kontrprzykłady; nie dublujemy generowanych modułów, pełnych grafów ani archiwum R. Retencja nie może usuwać jedynego świadectwa uzasadniającego wynik. To strategia dalszego E3, bez nowego etapu i bez przesuwania E4/E5.
+
+### 9.5. Podstawy i zapis decyzji
+
+Źródła metody, analizowane 2026-10-30; nie zastępują przyjętej wersji normy ani dokumentów zamiaru:
+
+1. [ISO — Developing standards](https://www.iso.org/developing-standards.html): eksperci, konsultacje, konsensus.
+2. [ISO/IEC 29110-5-1-2 — opis profilu Basic](https://www.iso.org/standard/82669.html): charakter wytycznych zarządzania i wytwarzania; bez migracji źródła normatywnego projektu.
+3. [L. Lamport — Using TLC to Check Inductive Invariance](https://lamport.azurewebsites.net/tla/inductive-invariant.pdf): inicjalizacja, zachowanie i implikacja własności; ograniczenia sprawdzania w skończonej dziedzinie.
+4. [E. Clarke i in. — Counterexample-guided abstraction refinement](https://www.cs.cmu.edu/~emc/papers/Papers%20In%20Refereed%20Journals/Counterexample-guided%20abstraction%20refinement.pdf): abstrakcja i weryfikacja pozornych kontrprzykładów.
+5. [TLA+ — Symmetry Sets](https://learning.tlapl.us/blocking-queue/symmetry/): warunek symetrii specyfikacji/własności i ograniczenie TLC przy liveness.
+6. [SPIN — Partial order reduction](https://www.spinroot.com/spin/Man/Quick.html): redukcja równoważnych przeplotów; nie oznacza dostępności takiej redukcji w naszym generatorze TLC.
+
+**Decyzja agenta E3-DA26, 2026-10-30:** dobrać metodę do każdej gwarancji i uzasadniać redukcje przed zwiększaniem eksploracji, ponieważ rozmiar grafu nie zastępuje poprawnego związku między twierdzeniem a dowodem. Zmienia: sposób przygotowania dalszego badania w ramach E3; nie zmienia modelu, S/L/F, test_instance ani DoD. Analiza i tabela są opracowane; wykonanie zobowiązań pozostaje otwarte u A/R według §9.4.
+
+**Przegląd niezależny R, 2026-10-30:** osobny przebieg `e3_liveness_review` ocenił §9 i adnotację statusu wobec E3-AC01–09 i WLASCIWOSCI; brak blokerów dla strategii. Potwierdzono pokrycie 16 S i L1–L5, zachowanie wymagań TLC/CTL, rozróżnienie nadprzybliżenia od dowodu L1 oraz F, niewakuistyczności i bounds. Ocena nie jest przeglądem gotowej redukcji ani odbiorem E3: konkretne Inv/domeny/wyjścia poza bounds oraz zachowania nieskończone dla L pozostają do opracowania według §9.4. Bez nowych plików, testów wykonawczych i TLC.
