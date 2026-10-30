@@ -1055,3 +1055,4 @@ groups:
   - tla/e3-05/red.log
   - tla/e3-05/oracle-before-code.sha256
   - tla/e3-05/manifest.json
+  - tla/e3-05/s10-evidence.json.gz

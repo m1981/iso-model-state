@@ -406,3 +406,62 @@ def render_traces(model, traces, invariants=None):
             'Successor == (step > 0) => (world = ExpectedWorlds[trace_id][step] /\\ records = ExpectedRecords[trace_id][step])','====','']
     names = invariants if invariants is not None else ('Availability','Successor','VerifiedHistory','ApprovedHistory','ReviewedHistory','RejectionBudget','AcceptedImmutable')
     return '\n'.join(module),'INIT Init\nNEXT Next\n'+''.join('INVARIANT '+name+'\n' for name in names)+'CHECK_DEADLOCK FALSE\n'
+
+
+def preservation_predicates(model):
+    """Predykaty wartości z normalizowaną zewnętrzną strukturą świata.
+
+    Nie ograniczają liczby wersji/pytań/wydań ani nie zakładają własności S.
+    """
+    ids=set(model['test_instance']['items'])
+    item_types=_set(model['item_types']);states=_set(set(model['item_states'])|{'none'})
+    fields=f'type : {item_types}, state : {states}, version : Int, rejections : 0..{model["parameters"]["MAX_REJECTIONS"]}, suspect : BOOLEAN, depends_on : SUBSET ItemIds, predecessor : ItemIds \\cup {{"none"}}'
+    return '\n'.join([
+        'ItemIds == '+_set(ids),
+        'SnapshotItemType == ['+fields+']',
+        'ItemRecordType == [id : ItemIds, '+fields+']',
+        'QuestionRecordType == [id : STRING, state : '+_set(model['question_states'])+', blocking : BOOLEAN, age : Int, kind : '+_set(model['question_variables']['kind']['values'])+', about : ItemIds \\cup {"none"}, about_version : Int \\cup {"none"}, requested_transition : '+_set([t['id'] for k in ('item','question','release') for t in model[k+'_transitions']]+['none'])+', resolution : '+_set(model['question_variables']['resolution']['values'])+', consumed : BOOLEAN]',
+        'SnapshotOK(s) == IF s = NoValue THEN TRUE ELSE \\E d \\in SUBSET ItemIds: s \\in [d -> SnapshotItemType]',
+        'AcceptanceOK(a) == IF a = NoValue THEN TRUE ELSE a \\in [number : Nat \\ {0}, quote : STRING]',
+        'ReleaseOK(r) == /\\ DOMAIN r = {"number","state","scope","snapshot","acceptance"} /\\ r.number \\in Nat \\ {0} /\\ r.state \\in '+_set(model['release_states'])+' /\\ r.scope \\subseteq ItemIds /\\ SnapshotOK(r.snapshot) /\\ AcceptanceOK(r.acceptance)',
+        'WellFormed(w) == /\\ DOMAIN w = {"items","questions","releases","current_release","next_release_required"}',
+        ' /\\ w.items \\in [ItemIds -> ItemRecordType] /\\ (\\A i \\in ItemIds: w.items[i].id = i)',
+        ' /\\ DOMAIN w.questions \\subseteq STRING /\\ w.questions \\in [DOMAIN w.questions -> QuestionRecordType]',
+        ' /\\ (\\A q \\in DOMAIN w.questions: w.questions[q].id = q /\\ w.questions[q].age > 0)',
+        ' /\\ (\\A q,p \\in DOMAIN w.questions: (w.questions[q].age = w.questions[p].age) => q = p)',
+        ' /\\ DOMAIN w.releases \\subseteq Nat \\ {0} /\\ (\\A n \\in DOMAIN w.releases: ReleaseOK(w.releases[n]))',
+        ' /\\ w.current_release \\in DOMAIN w.releases /\\ w.next_release_required \\in BOOLEAN',
+        'ReleaseIndex(w) == /\\ w.current_release \\in Nat \\ {0} /\\ w.current_release \\in DOMAIN w.releases /\\ DOMAIN w.releases \\subseteq 1..w.current_release /\\ \\A n \\in DOMAIN w.releases: w.releases[n].number = n',
+        'PreserveAccepted(a,b) == \\A n \\in DOMAIN a.releases: a.releases[n].state = "accepted" => (IF n \\in DOMAIN b.releases THEN b.releases[n] = a.releases[n] ELSE FALSE)',
+    ])
+
+
+def render_s10(model, seeds, archives, *, invariants=None):
+    """Skończony produkt kontekstów; nie eksploracja wszystkich stanów procesu.
+
+    Krok odmówiony jest jawnym zakończeniem próby z legal=FALSE.
+    Nie filtrujemy pre ani post przez sprawdzane własności.
+    """
+    if not seeds or len(archives)!=2: raise ProjectionError('Wymagane konteksty i dwie migawki')
+    for seed in seeds: _validate_world(model,seed['before'])
+    commands=[normalize_command(model,s['before'],s['event'],s.get('inputs',{})) for s in seeds]
+    lines=[prelude(model),preservation_predicates(model),
+        'Seeds == '+value_literal([s['before'] for s in seeds]),
+        'Commands == '+value_literal(commands),'Archives == '+value_literal(archives),
+        'ScenarioType == [seed : 1..'+str(len(seeds))+', current : {1,2}, state : '+_set(model['release_states'])+', pending : BOOLEAN, payload : {1,2}]',
+        'Before(x) == LET w == Seeds[x.seed] old == w.releases[w.current_release]',
+        ' r == [old EXCEPT !.number = x.current, !.state = x.state, !.snapshot = IF x.state = "accepted" THEN Snapshot(w,old.scope) ELSE "__null__", !.acceptance = IF x.state = "accepted" THEN [number |-> x.current, quote |-> IF x.payload = 1 THEN "CURRENT-1" ELSE "CURRENT-2"] ELSE "__null__"]',
+        ' IN [w EXCEPT !.releases = IF x.current = 1 THEN (1 :> r) ELSE (1 :> Archives[x.payload]) @@ (2 :> r), !.current_release = x.current, !.next_release_required = x.pending]',
+        'VARIABLES scenario, phase, world, legal, boundary',
+        'Init == /\\ scenario \\in ScenarioType /\\ phase = 0 /\\ world = Before(scenario) /\\ legal = FALSE /\\ boundary = ""',
+        "Next == /\\ phase = 0 /\\ legal' = RawEnabled(world,Commands[scenario.seed])",
+        " /\\ world' = (IF legal' THEN RawResult(world,Commands[scenario.seed]).world ELSE world)",
+        " /\\ phase' = 1 /\\ boundary' = (IF legal' THEN Boundary(world') ELSE \"\") /\\ UNCHANGED scenario",
+        'InitialWellFormed == WellFormed(InitialWorld) /\\ ReleaseIndex(InitialWorld)',
+        'WorldWellFormed == WellFormed(world)',
+        'WorldReleaseIndex == ReleaseIndex(world)',
+        'AcceptedImmutable == (phase = 1) => PreserveAccepted(Before(scenario),world)',
+        '====','']
+    names=invariants if invariants is not None else ('InitialWellFormed','WorldWellFormed','WorldReleaseIndex','AcceptedImmutable')
+    module='\n'.join(lines).replace('EXTENDS Integers, Sequences, FiniteSets, TLC','EXTENDS Integers, Sequences, FiniteSets, TLC\nCONSTANTS NoValue, NoReference').replace('"__null__"','NoValue').replace('"none"','NoReference')
+    return module,'CONSTANTS NoValue = NoValue NoReference = NoReference\nINIT Init\nNEXT Next\n'+''.join('INVARIANT '+n+'\n' for n in names)+'CHECK_DEADLOCK FALSE\n'

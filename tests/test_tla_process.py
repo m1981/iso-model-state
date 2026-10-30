@@ -397,3 +397,191 @@ def test_two_release_withdrawal_and_resume_traces(model,tmp_path):
     assert len(traces[0])==39
     result=run_cases(model,traces,tmp_path/'release_traces',renderer=render_traces)
     assert result['status']=='passed',result
+
+
+# S10: skończona rodzina kontekstów; nie pełny dowód indukcyjny.
+def s10_seeds():
+    from copy import deepcopy
+    seeds=[]
+    for case in oracle().golden_steps():
+        if case['id']=='W03':
+            for findings in ([],['q1'],['q1','q2']):
+                changed=deepcopy(case);changed['event']['findings']=findings;seeds.append(changed)
+        else: seeds.append(case)
+    outside=deepcopy(next(s for s in seeds if s['id']=='T08'))
+    assert outside['event']['item']=='r2'
+    outside['before']['releases'][1]['scope'].remove('r2')
+    assert 'a2' in outside['before']['releases'][1]['scope']
+    outside['case']='outside_scope_with_dependent'
+    seeds.append(outside)
+    return seeds
+
+
+def s10_archives():
+    from copy import deepcopy
+    world=oracle().initial_world()
+    result=[]
+    for scope,version,quote in ((['p1','r1'],1,'OLD-A'),(['r2','a2'],2,'OLD-B')):
+        snapshot={i:{k:deepcopy(v) for k,v in world['items'][i].items() if k!='id'} for i in scope}
+        for item in snapshot.values(): item.update(state='baselined',version=version)
+        result.append(dict(number=1,state='accepted',scope=scope,snapshot=snapshot,acceptance=dict(number=1,quote=quote)))
+    return result
+
+
+def s10_before(seed, scenario, archives):
+    from copy import deepcopy
+    world=deepcopy(seed['before']);current=scenario['current']
+    release=deepcopy(world['releases'][world['current_release']])
+    release.update(number=current,state=scenario['state'],snapshot=None,acceptance=None)
+    if release['state']=='accepted':
+        release['snapshot']={i:{k:deepcopy(v) for k,v in world['items'][i].items() if k!='id'} for i in release['scope']}
+        release['acceptance']=dict(number=current,quote='CURRENT-'+str(scenario['payload']))
+    world['releases']={current:release}
+    if current==2: world['releases'][1]=deepcopy(archives[scenario['payload']-1])
+    world.update(current_release=current,next_release_required=scenario['pending'])
+    return world
+
+
+def test_s10_family_checks_full_steps_and_reports_nonvacuous_coverage(model,tmp_path):
+    from copy import deepcopy
+    from isomodel.tla_process import render_s10
+    from isomodel.tla_impact_graph import parse_dump
+    from isomodel.execution import execute_step,ExplorationBoundary
+    import pytest
+    seeds,archives=s10_seeds(),s10_archives()
+    result=run_cases(model,seeds,tmp_path/'s10-family',renderer=lambda m,s:render_s10(m,s,archives))
+    assert result['status']=='passed',result
+    rows=[s for s in s10_dump(Path(result['states_file']).read_text()) if s['phase']==1]
+    assert len(rows)==992 and result['distinct_states']==1984
+    counts={s['id']:dict(legal=0,refused=0,protected=0,boundary=0) for s in seeds}
+    ref=oracle();expanded=deepcopy(model);expanded['test_instance']['bounds']={k:10 for k in model['test_instance']['bounds']}
+    def literal(value):
+        if value is None:return 'NoValue'
+        if value == 'none':return 'NoReference'
+        if isinstance(value,dict):return {k:literal(v) for k,v in value.items()}
+        if isinstance(value,list):return [literal(v) for v in value]
+        return value
+    for row in rows:
+        scenario=row['scenario'];seed=seeds[scenario['seed']-1];before=s10_before(seed,scenario,archives)
+        expected=ref.expected_step(model,before,seed['event'],seed['inputs'])
+        assert expected['outcome'] in ('accepted','refused'),expected
+        assert row['legal']==(expected['outcome']=='accepted')
+        assert canonical(row['world'])==canonical(literal(expected['after']))
+        entry=counts[seed['id']];entry['legal' if row['legal'] else 'refused']+=1
+        if row['legal']:
+            protected={n:r for n,r in before['releases'].items() if r['state']=='accepted'}
+            if protected:entry['protected']+=1
+            actual=execute_step(expanded,before,seed['event'],seed['inputs'])
+            assert canonical(actual['after'])==canonical(expected['after'])
+            if seed.get('case')=='outside_scope_with_dependent' and scenario['state']=='accepted':
+                assert actual['after']['items']['a2']['suspect'] and actual['after']['next_release_required']
+            assert all(actual['after']['releases'][n]==r for n,r in protected.items())
+            if row['boundary']:
+                entry['boundary']+=1
+                with pytest.raises(ExplorationBoundary):execute_step(model,before,seed['event'],seed['inputs'])
+    assert len(counts)==28 and all(v['protected']>0 for v in counts.values()),counts
+    assert counts['W06']['boundary']==2
+    (tmp_path/'s10-coverage.json').write_text(json.dumps(dict(contexts=len(rows),counts=counts),indent=2)+'\n')
+
+
+def test_s10_mutants_violate_specific_checks_with_actual_successors(model,tmp_path):
+    from copy import deepcopy
+    import re
+    from isomodel.tla_process import render_s10
+    from isomodel.tla_impact_graph import parse_dump
+    specs=[('old_state','W06','AcceptedImmutable'),('old_scope','W06','AcceptedImmutable'),
+           ('number','W06','WorldReleaseIndex'),('snapshot_type','W04','WorldWellFormed')]
+    seeds={s['id']:s for s in s10_seeds()}
+    for name,op,invariant in specs:
+        changed=deepcopy(model);t=next(t for t in changed['release_transitions'] if t['id']==op)
+        if name=='old_state':t['effects'].insert(0,'release.state := in_preparation')
+        elif name=='old_scope':t['effects'].insert(0,'release.scope := {}')
+        elif name=='number':t['effects'][1]=t['effects'][1].replace('number: n + 1','number: n + 2')
+        else:t['effects'][0]='release.snapshot := {number: 1}'
+        selected=[seeds[op]]
+        result=run_cases(changed,selected,tmp_path/name,renderer=lambda m,s:render_s10(m,s,s10_archives(),invariants=(invariant,)))
+        assert result['status']=='invariant_violation' and result['invariant']==invariant,result
+        blocks=re.findall(r'@!@!@STARTMSG 2217:4 @!@!@\s*(.*?)@!@!@ENDMSG 2217 @!@!@',Path(result['log_file']).read_text(),re.S)
+        trace=s10_dump('\n'.join('State '+str(i+1)+':\n'+b.partition('\n')[2] for i,b in enumerate(blocks)))
+        before,after=trace[0]['world'],trace[-1]['world'];n=before['current_release']
+        assert trace[0]['phase']==0 and trace[-1]['phase']==1 and trace[-1]['legal']
+        if name=='old_state':assert before['releases'][n]['state']=='accepted' and after['releases'][n]['state']=='in_preparation'
+        elif name=='old_scope':assert before['releases'][n]['scope'] and after['releases'][n]['scope']==[]
+        elif name=='number':assert after['current_release']==n+1 and after['releases'][n+1]['number']==n+2
+        else:assert before['releases'][n]['state']=='reviewed' and after['releases'][n]['snapshot']=={'number':1}
+
+
+def test_s10_python_snapshot_alias_mutant_and_scope_isolation(model):
+    from copy import deepcopy
+    import types
+    from isomodel import execution
+    source=Path(execution.__file__).read_text()
+    snapshot_copy='deepcopy(state["items"][ident][key])'
+    assignment='target[field] = deepcopy(value)'
+    assert source.count(snapshot_copy)==1 and source.count(assignment)==1
+    source=source.replace(snapshot_copy,'state["items"][ident][key]')
+    source=source.replace(assignment,'target[field] = value if kind == "release" and field == "snapshot" else deepcopy(value)')
+    mutant=types.ModuleType('isomodel._snapshot_alias_mutant');mutant.__package__='isomodel'
+    exec(compile(source,'<snapshot-copy-mutant>','exec'),mutant.__dict__)
+    scenario=json.loads((ROOT/'tests/fixtures/wit5/scenario.json').read_text())
+    # WIT5 prefix through first W04; the implementation mutation changes no values yet.
+    accepted_prefix=next(i+1 for i,e in enumerate(scenario['events']) if e['transition']=='W04')
+    prefix=deepcopy(scenario);prefix['events']=prefix['events'][:accepted_prefix]
+    good=execution.replay(model,prefix)['final_state'];bad=mutant.replay(model,prefix)['final_state']
+    assert good==bad
+    frozen=deepcopy(good['releases'][1])
+    assert bad['items']['r1']['depends_on'] is bad['releases'][1]['snapshot']['r1']['depends_on']
+    # Representation stress, not an extra legal model transition: mutate nested live data.
+    good['items']['r1']['depends_on'].clear();bad['items']['r1']['depends_on'].clear()
+    assert good['releases'][1]==frozen and bad['releases'][1]!=frozen
+    assert bad['releases'][1]['snapshot']['r1']['depends_on']==[]
+    # Real WIT5 W06 creates an independent scope, including nested Python containers.
+    next_prefix=deepcopy(scenario)
+    next_prefix['events']=next_prefix['events'][:next(i+1 for i,e in enumerate(scenario['events']) if e['transition']=='W06')]
+    world=execution.replay(model,next_prefix)['final_state'];old=deepcopy(world['releases'][1])
+    assert world['releases'][1]['scope'] is not world['releases'][2]['scope']
+    world['releases'][2]['scope'].clear()
+    assert world['releases'][1]==old
+
+
+def s10_dump(text):
+    import re
+    from isomodel.tla_impact_graph import parse_dump
+    text=re.sub(r'"(?:[^"\\]|\\.)*"|\b(?:NoValue|NoReference)\b',
+                lambda m:m[0] if m[0].startswith('"') else json.dumps(m[0]),text)
+    def normalize(value,field=None):
+        if isinstance(value,dict):return {k:normalize(v,k) for k,v in value.items()}
+        if isinstance(value,list):
+            if field=='releases':return {i+1:normalize(v) for i,v in enumerate(value)}
+            if field in ('questions','snapshot') and not value:return {}
+            return [normalize(v) for v in value]
+        return value
+    return [normalize(row) for row in parse_dump(text)]
+
+
+def test_s10_predicates_classify_malformed_states_without_filtering(model,tmp_path):
+    from copy import deepcopy
+    from isomodel.tla_process import render_s10
+    from isomodel.tla_impact import value_literal
+    base=oracle().initial_world();worlds=[base];expected=[[True,True]]
+    def add(change,wf,index=True):
+        world=deepcopy(base);change(world);worlds.append(world);expected.append([wf,index])
+    add(lambda w:w['releases'][1].update(number=2),True,False)
+    def collision(w):
+        w['releases'][2]=deepcopy(w['releases'][1]);w['releases'][2]['number']=2
+    add(collision,True,False)
+    add(lambda w:w['releases'][1].update(snapshot={}),True)
+    add(lambda w:w['releases'][1].update(snapshot={'r1':{'state':'baselined'}}),False)
+    add(lambda w:w['releases'][1].update(acceptance={'number':1}),False)
+    add(lambda w:w['releases'][1].update(state='unknown'),False)
+    add(lambda w:w['releases'][1].update(extra=True),False)
+    add(lambda w:w['items']['r1'].update(depends_on=['absent']),False)
+    add(lambda w:w['items']['r1'].update(rejections=3),False)
+    # Initial canonical empty history and multiple variants must be tested, not filtered.
+    def renderer(m,unused):
+        module,_=render_s10(m,s10_seeds()[:1],s10_archives())
+        prefix=module.split('VARIABLES scenario,')[0]
+        data=value_literal(worlds).replace('"__null__"','NoValue').replace('"none"','NoReference')
+        return prefix+'\nWorlds == '+data+'\nExpected == '+value_literal(expected)+'\nVARIABLE case_id\nInit == case_id \\in 1..'+str(len(worlds))+'\nNext == case_id = 0 /\\ UNCHANGED case_id\nClassified == <<WellFormed(Worlds[case_id]),ReleaseIndex(Worlds[case_id])>> = Expected[case_id]\n====\n', 'CONSTANTS NoValue = NoValue NoReference = NoReference\nINIT Init\nNEXT Next\nINVARIANT Classified\nCHECK_DEADLOCK FALSE\n'
+    result=run_cases(model,[],tmp_path/'predicates',renderer=renderer)
+    assert result['status']=='passed',result

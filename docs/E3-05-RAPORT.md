@@ -65,3 +65,32 @@ Decyzja agenta E3-DA23, 2026-10-30: rozszerzyć istniejący kompilator o pełny 
 E3-DA25, 2026-10-30, na prośbę U o ograniczenie danych: w Git zachować kod, testy, jeden raport dostawy, niezależny przegląd i kompaktowy dowód wyniku. Nie dodawać kopii generowanych modułów, dumpów poprawnych przebiegów ani drugiego pełnego archiwum recenzenta. Raporty R, sumy źródeł i log pytest pozostają dowodem niezależnego odtworzenia; same hashe nie zastępują usuniętej zawartości. Starszych archiwów i danych roboczych nie kasowano. Kolejne opisy aktualizować w istniejących dokumentach, nowy plik tworzyć tylko dla odrębnego potrzebnego artefaktu.
 
 Pomiar retencji dostawy E3.5: 88 833 bajty całej paczki `tla/e3-05/`, w tym 29 925 bajtów archiwum autora i 26 714 bajtów podsumowania R/regresji. Pierwotna para pełnego archiwum autora i raportu zajmowała 879 169 bajtów, bez danych R. Końcowy przebieg 15 testów / 72 TLC potwierdził zapis kompaktowy i automatyczne usunięcie własnego katalogu prób.
+
+
+## Kontrola S10 po analizie ramy — 2026-10-30
+
+Kontynuacja po `7215b9c`, polecenie U „Dalej”. Problem operatora: kolejne poprawki nie mogą zmienić treści już podpisanego odbioru. Zrealizowano skończoną kontrolę [P1–P6, domena i budżet §10.5](E3-05-MAPOWANIE.md#105-pierwsza-wykonywalna-kontrola-s10--dziedzina-i-budżet), korzystając z istniejącej pełnej relacji krokowej. Model v0.7 i reguły S/L/F nie zostały zmienione przez ten przyrost. Równoległa korekta rozliczenia G5/DEC-PRO-018 jest odrębna.
+
+| Kontrola | Wynik autorski |
+|---|---|
+| Rodzina kontekstów | 31 seedów × 32 warianty = 992 konteksty, 1984 stany TLC (pre/post), bez filtrowania przez sprawdzany niezmiennik |
+| Legalność i zgodność | 376 legalnych kroków i 616 odmów; wszystkie pełne wyniki porównane z niezależną wyrocznią, legalne także z Pythonem |
+| Niepustość S10 | 232 legalne kroki z accepted w pre; każde z 28 ID ma taki przypadek. Całe stare rekordy pozostają równe |
+| Zakres i granice | Zmiana T08 poza scope podważa a2 w scope i wymusza następne wydanie; dwa W06 tworzą pełny kandydat wydania 3 poza bounds, bez udawania odmowy procesu |
+| Predykaty | Kanoniczny Init i wszystkie pre/post sprawdzone przez WellFormed/ReleaseIndex; osobno 10 jawnych przypadków poprawnych i wadliwych danych |
+| Czułość modelu | Cztery rzeczywiste kontrprzykłady: stary state i scope → AcceptedImmutable, numer nowego wydania → WorldReleaseIndex, wadliwa migawka → WorldWellFormed. Sprawdzono wykonane następniki, nie tylko nazwę błędu |
+| Reprezentacja Pythona | Mutant dwóch pominiętych kopii daje początkowo poprawną migawkę, a potem zmienia ją przez współdzieloną listę. Kontrola bazowa i izolacja scope W06 przechodzą. To próba pamięci po prefiksie WIT5, poza legalną relacją Step |
+| Wykonanie | 4 testy passed; 6 TLC: 2 passed i 4 oczekiwane invariant_violation; 13,60 s, szczyt obserwowany 5 562 929 bajtów danych roboczych |
+
+Rzeczywisty RED przed implementacją zgłosił brak `render_s10`. Błędy składni/typowania z rozwoju nie są dowodami czułości; zwłaszcza snapshot=0 dał błąd TLC. Ostateczny mutant `{number: 1}` daje oczekiwane naruszenie WellFormed i odtworzony błędny następnik. Nie używamy ogólnego porównania z wyrocznią do zaliczenia czterech osobnych monitorów mutantów.
+
+Odtworzenie: `.venv/bin/python scripts/run_e3_process.py --package s10 --output artifacts/e3-s10/reproduction` (nowy katalog). Budżet 300 s / 50 MiB, maksymalnie 8 TLC w tym pakiecie; każde TLC ma 60 s / 256 MiB sterty. Runner mierzy czas/dysk co 0,25 s i na końcu, więc jest to kontrola z interwałem, nie twarda kwota systemu plików. Liczba uruchomień jest sprawdzana po wykonaniu; aktualny pakiet ma stałe sześć. Przekroczenie daje `incomplete_resources`, zmiana źródeł w czasie badania `source_changed`, a nie PASS. Domyślnie pozostają kompaktowe logi, wyniki i hashe, bez dumpów i wygenerowanych modułów.
+
+**Granica wyniku:** rodzina wstrzykniętych kontekstów nie jest pełnym zbiorem stanów ani dowodem ich osiągalności. WellFormed sprawdza normalizowaną dziedzinę, a kodowanie znaczników jako model values dotyczy tej rodziny. Wynik nie zamyka pełnego P1/P2/P6, AC03, dowodu indukcyjnego ani całego E3. S10 nie dowodzi też poprawności utworzenia nowego wydania. Korzyść: odtwarzalny, czuły sprawdzian ochrony odbiorów bez przechowywania wszystkich historii.
+
+**Decyzja agenta E3-DA28, 2026-10-30:** użyć produktu jawnych kontekstów i kontroli pre/post jako ograniczonego sprawdzianu argumentu S10; zachować pełne rekordy i osobno wykrywać mutanty, ponieważ usuwa to konieczność wyliczania historii w tej próbie bez przypisywania jej nieudowodnionej kompletności. Następny krok A: zamknąć specyfikację dziedziny komend i granic pełnego grafu dla istniejącej relacji; R: ocenić kompletność i ewentualne redukcje przed eksploracją. Nie zwiększamy tej rodziny bez nowej konkretnej luki.
+
+
+Niezależny R `e3_liveness_review` odtworzył końcową wersję: 4 passed, 6 TLC, te same liczby pokrycia i granic; 18,50 s, 5 561 630 B szczytu obserwowanego. Wszystkie 34 hashe źródeł przed/po zgodne oraz zgodne z autorem. Poprzednie uwagi o zmianie spoza zakresu, opisie aliasów, typowaniu i zakresie porównań zamknięte; brak blokerów tej ograniczonej dostawy. Recenzent nie deklaruje pełnego dowodu indukcyjnego. Dowód autora, raport/log R, RED i regresja są w jednej paczce [s10-evidence.json.gz](../tla/e3-05/s10-evidence.json.gz); format: słownik ścieżka → tekst, z manifestem i SHA-256 zawartości. Historyczny manifest E3.5 pozostaje bez zmiany.
+
+Regresja dotychczasowej relacji: **15 passed**, 4 nowe testy pominięte celowo (sprawdzone osobnym pakietem), 89,28 s i 72 TLC (44 passed / 28 oczekiwanych invariant_violation). Nie ponawiano całych historycznych 529 testów repozytorium. Paczka S10 zajmuje **10821 B**; SHA-256 `2bdf3bb80878aee842b0155b0819ea23709a2fc9fad0009d15ff329c5264b3e1`. Skrypt spójności modelu: 413 kontroli OK.

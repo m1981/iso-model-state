@@ -115,3 +115,12 @@ Wymagany nowy katalog, istniejąca `.venv` i toolchain wskazany przez tests/test
 Domyślny wynik zachowuje logi, wyniki i hashe w kompaktowym archiwum; odtwarzalne moduły/config i dumpy usuwa po udanym badaniu. Opcja `--keep-raw` zachowuje dane robocze; przy błędzie pozostają zawsze. Archiwa JSON `.gz` w `e3-05/` są skompresowanymi słownikami względna ścieżka → tekst pliku. Nie przechowujemy drugiej kopii generowanych modeli recenzenta; jego podsumowanie, log testów i hashe źródeł są osobnym małym archiwum. [Manifest](e3-05/manifest.json) opisuje dowody dostawy. 23 mutanty krokowe mają oddzielne wykrycie oraz odtworzenie błędnego wyniku; pięć monitorów historii badanych jest bez ogólnych Availability/Successor. Wyniki wcześniejszych przyrostów pozostają historyczne.
 
 Nadal do wykonania: pełny graf i jego granice, S na całym grafie, CTL L1, warunkowe L2/L3/L5 przy F, mutanty temporalne i OBS. Zakończenie zadanej ścieżki albo odcięcie na bounds nie spełnia tych zobowiązań.
+
+
+Kontrola S10 (2026-10-30), osobny ograniczony pakiet na wspólnej relacji:
+
+```sh
+.venv/bin/python scripts/run_e3_process.py --package s10 --output artifacts/e3-s10/reproduction
+```
+
+992 wstrzyknięte konteksty, 28 rodzajów operacji, osobne mutanty i kontrola reprezentacji Pythona. Budżet 300 s / 50 MiB; przekroczenie lub zmiana źródeł nie daje PASS. Nie jest to pełny graf ani dowód wszystkich stanów. Domeny: [mapowanie §10.5](../docs/E3-05-MAPOWANIE.md#105-pierwsza-wykonywalna-kontrola-s10--dziedzina-i-budżet); wynik i ograniczenia: [raport S10](../docs/E3-05-RAPORT.md#kontrola-s10-po-analizie-ramy--2026-10-30). Domyślny `--package process` uruchamia także dodane testy S10, więc historyczne 15 testów / 72 TLC dotyczą wcześniejszej dostawy.
