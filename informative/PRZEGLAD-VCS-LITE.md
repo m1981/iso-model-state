@@ -1,5 +1,7 @@
 # Przegląd materiałów vcs-lite względem ISO/IEC 29110-5-1-2
 
+**Adnotacja 2026-11-01 — weryfikacja E4:** poniższy przegląd jest historyczny, bez wskazanego hasha ocenianej migawki. [Raport E4](../docs/E4-RAPORT.md) i korpus źródeł doprecyzowują A2/B3: DEC-VCS-096 dotyczy jednego punktu DoD, nie stanowi dowodu odbioru całości; w migawce `3dba540` wskazane główne zależności BC są zaktualizowane. Została ograniczona niespójność komentarza AT007. Nie rozstrzygnięto wszystkich wcześniejszych stanów roboczych ani potwierdzeń ręcznych. A2/B3 nie są gotowymi pozytywnymi wyroczniami modelu; oryginalną treść zachowano poniżej.
+
 Przegląd 2026-10-23 dokumentów: `PROMPT-STARTOWY.md`, `WSPOLPRACA.md`, `SPEC.md`, `DESIGN.md`, `ACCEPTANCE.feature`. Wnioski trafiły do szablonu; ta lista służy też jako zadania porządkowe dla samego vcs-lite.
 
 ## A. Niespójności (dokumenty sobie przeczą)

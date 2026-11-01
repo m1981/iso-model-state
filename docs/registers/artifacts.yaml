@@ -1060,3 +1060,19 @@ groups:
   - tla/e3-05/manifest.json
   - tla/e3-05/s10-evidence.json.gz
   - tla/e3-05/choices-evidence.json.gz
+- id: e4-report
+  purpose: Raport ograniczonej kampanii E4, ustalenia historyczne i reguła stop przed adapterem; bez odbioru E4.
+  authority: record
+  status: maintained
+  basis: DEC-PRO-020, E4-PLAN-01; źródła i niezależny R, DoD 9 niespełnione.
+  owner: A/R
+  files:
+  - docs/E4-RAPORT.md
+- id: e4-source-corpus
+  purpose: Sześć opisów przypadków, widoczne wyciągi i manifest pochodzenia; wszystkie wykonania modelu niewykonane.
+  authority: evidence
+  status: snapshot
+  basis: DEC-PRO-020; ograniczony odczyt źródeł i niezależna weryfikacja; bez kopii całych rozmów.
+  owner: A/R
+  files:
+  - replay/e4/corpus.json

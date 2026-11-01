@@ -96,6 +96,8 @@ Tabela jest widokiem `docs/registers/artifacts.yaml`. Pełne członkostwo grup j
 | [e3-05-code](../src/isomodel/tla_process.py) | 3 | Translacja pełnego kroku YAML do TLA+ i odtwarzalny runner badania. | implementation / maintained | E3.5, mapowanie i niezależna wyrocznia; bez semantycznej zmiany modelu v0.7. |
 | [e3-05-tests](../tests/test_tla_process.py) | 4 | Ręczne oczekiwania niezależne, testy zgodności E2/TLC, odmów, granic, mutantów i monitorów historii. | verification / maintained | E3.5 RED/GREEN i poprawki R-01–06; źródła oczekiwań opisane w E3-05-WYROCZNIA. |
 | [e3-05-evidence](../tla/e3-05/author-evidence.json.gz) | 8 | Kompaktowe wyniki autora i niezależnego R, logi RED i regresji, hashe źródeł; bez kopii odtwarzalnych modułów i dumpów. | evidence / snapshot | E3.5, E3-DA24/25; ograniczenie zapisu na prośbę U 2026-10-30. |
+| [e4-report](../docs/E4-RAPORT.md) | 1 | Raport ograniczonej kampanii E4, ustalenia historyczne i reguła stop przed adapterem; bez odbioru E4. | record / maintained | DEC-PRO-020, E4-PLAN-01; źródła i niezależny R, DoD 9 niespełnione. |
+| [e4-source-corpus](../replay/e4/corpus.json) | 1 | Sześć opisów przypadków, widoczne wyciągi i manifest pochodzenia; wszystkie wykonania modelu niewykonane. | evidence / snapshot | DEC-PRO-020; ograniczony odczyt źródeł i niezależna weryfikacja; bez kopii całych rozmów. |
 
 ## Aktualność i kontrola kompletności
 
