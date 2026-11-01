@@ -205,7 +205,7 @@ Dostawa po wykonaniu: niewielki korpus i manifest źródeł w replay/, minimalny
 
 ## Propozycja sprawdzenia Flowable — FLOW-FIT-01
 
-2026-11-01. **Status: F0 przyjęte przez DEC-PRO-021, 2026-11-01; wykonanie po commicie i tagu startowym. F1 nie rozpoczęte i wymaga osobnej zgody.** Cel: ustalić, czy osadzony silnik CMMN upraszcza lekki proces operator–agent względem obecnego wykonawcy, na jednym scenariuszu zmiany wymagania i przeglądu wpływu. Flowable jest kandydatem, nie wybraną architekturą produktu. To nie kontynuacja zamkniętej kampanii E4-PLAN-01 ani odbiór E3/E4/E5. Nie zmieniamy teraz DoD 9 ani process.yaml.
+2026-11-01. **Status: F0 przyjęte przez DEC-PRO-021, 2026-11-01; F0 zakończone: analiza, kontrakt i niezależna recenzja bez otwartych blokerów poniżej. Punkt startowy ec8208f / flowable-evaluation-start. F1 nie rozpoczęte i wymaga osobnej zgody.** Cel: ustalić, czy osadzony silnik CMMN upraszcza lekki proces operator–agent względem obecnego wykonawcy, na jednym scenariuszu zmiany wymagania i przeglądu wpływu. Flowable jest kandydatem, nie wybraną architekturą produktu. To nie kontynuacja zamkniętej kampanii E4-PLAN-01 ani odbiór E3/E4/E5. Nie zmieniamy teraz DoD 9 ani process.yaml.
 
 ### Co sprawdzamy
 
@@ -257,3 +257,125 @@ FLOW-DA01, 2026-11-01 — decyzja agenta: plan w istniejącym PLAN i punkt wznow
 **Proponowana najbliższa decyzja:** wykonać tylko F0 do 60 min A+R, z niezależnym R, bez pobierania zależności, instalacji i prototypu. Zmienia po zgodzie: najbliższy krok PLAN/STAN, dopuszczając ocenę Flowable przed dalszym E4. Przejrzane: KARTA-CELU-I-ZAKRESU, PLAN/E4-PLAN-01, STAN/DEC-PRO-020, E4-RAPORT, model/T05/T11/T12 i istniejące testy zgód. DoD 9, statusy E3/E4 i model pozostają bez zmian. F0 dostarczy kompletny zakres F1 do decyzji, nie ogólne pytania projektowe.
 
 **Przyjęcie F0:** DEC-PRO-021, U 2026-11-01: „zrob commit i labelke ze zaczynamy ewaluacje d1: tak”. Najpierw commit dotychczasowych dokumentów i lokalny tag `flowable-evaluation-start`, potem F0 do 60 min A+R (A45/R15); bez pobrań zależności, instalacji i prototypu. Zgoda nie obejmuje push ani F1. FLOW-DA02: „labelkę” realizujemy jako opisany tag Git, aby wskazywała niezmienny punkt startowy.
+
+### F0 — wynik oceny i kontrakt do próby F1
+
+2026-11-01. Baza `ec8208f166003727968e439289b25b37dab7b4b6`, lokalny tag opisany `flowable-evaluation-start`. **F0: analiza dokumentacji/kodu i projekt kontraktu, nie uruchomienie Flowable.** Start A 19:51:01 UTC; podlimit A45 min. R `flowable_f0_review`, osobny przebieg bez historii tworzenia. Nakład i werdykt końcowy na końcu sekcji. Model v0.7 i testy Pythona pozostają bez zmian.
+
+**Wniosek:** Flowable ma uzasadnioną rolę kandydata do trwałego wykonywania zadań przeglądu i udostępniania ich stanu. Nie zastępuje kontraktu domenowego: zgody, wersje, oceny relacji i aktualność dowodów nadal trzeba określić i zaimplementować. Rekomendujemy ograniczone F1 jako sprawdzenie tej korzyści, nie wybór platformy. Brak uruchomienia pozostawia ryzyko integracji; ujemny wynik jest dopuszczalnym zakończeniem.
+
+#### Odpowiedzialności i dobór silnika
+
+| Potrzeba | Mamy w Pythonie | Zapewnia kandydat Flowable | Nasza praca w F1 |
+|---|---|---|---|
+| Zgoda i odmowa, przedmiot/wersja/operacja | P02, T05/T07 i testy zgód; brak związania z hashem treści propozycji | Zadanie i możliwość przekazania danych; nie semantyka zgody | Niezmienna propozycja, jawny wynik operatora i kontrola dokładnego przedmiotu |
+| Skutki zmiany | Propagacja suspect na produkt, T11/T12 | Reakcja sentries na dane i cykl życia zadań | Oceny dwóch konkretnych relacji i wersji obu końców |
+| Lista zadań, przypisanie, odczyt po restarcie | Stan symulacji w pamięci i raporty | Runtime/task/history API i persystencja | Mapa zadanie → relacja/wersje/epoka oraz prosty widok tekstowy |
+| Atomowość | Kopia stanu i odmowa bez mutacji | Transakcje poleceń silnika | Jedna zewnętrzna transakcja obejmująca domenę i CMMN, jawny CAS domenowy |
+| Ponowienie polecenia i równoczesne zmiany | To nie produkcyjny magazyn komend | Mechanizmy blokowania silnika, ale nie nasz kontrakt idempotencji | Trwały commandId/digest/result, kontrolowane przeploty, konflikt bez częściowego zapisu |
+| Historyczny odbiór | Niezmienny snapshot W04 w symulacji | Historia silnika, którą API pozwala również usuwać i reaktywować | W F1 nie implementujemy odbioru; history nie jest protokołem niezmienności |
+
+CMMN pasuje do przeglądów uruchamianych stanem danych. BPMN też może wyrazić ten mały scenariusz; sama wykonalność nie dowodzi przewagi CMMN. Wybieramy jeden model CMMN do próby i mierzymy koszt jego uzupełnień. DMN/OPA nie są potrzebne dla kilku predykatów; brak nowych silników. Moduły API Form/Content lub DMN mogą wystąpić przechodnio w zależnościach silnika — ich obecność nie jest wdrożeniem tych funkcji. Nie wycinamy zależności na ślepo.
+
+#### Dane: fakty oddzielone od zadań
+
+To **kontrakt eksperymentalny**, nie nowa wersja process.yaml ani pełny model ISO. Jeden agregat `TrialState` ma stabilne ID, licznik `revision` i dokument JSON. W relacyjnej bazie wystarczy jedna własna tabela `trial_state(id PRIMARY KEY, revision BIGINT, payload CLOB)` obok tabel Flowable. Poniższe encje są strukturami tego JSON, nie siedmioma nowymi tabelami.
+
+| Struktura | Pola istotne dla próby / reguła |
+|---|---|
+| Artifact / ArtifactRevision | Stabilne ID R/TA/TB i wskaźnik bieżącej rewizji; rewizja ma ID, numer, treść i hash. Stare rewizje niezmienne przez kontrakt aplikacji. |
+| ChangeProposal | ID, targetArtifact, baseRevision, operation=revise, proposedContent i digest. Nie edytujemy propozycji po decyzji; inna treść oznacza nową propozycję. |
+| Decision | ID, proposalId/digest, actor, resolution=approved/rejected. Brak rekordu to brak zgody. Odmowy nie nadpisujemy późniejszą zgodą; nowa propozycja/nowa decyzja. |
+| TraceLink | ID, fromArtifact, type=validates, toArtifact. W F1 dwie stałe relacje TA→R i TB→R; brak edytowania grafu. |
+| LinkAssessment | ID, linkId, obie konkretne rewizje, verdict=valid/invalid, reason, assessor, campaignEpoch. `suspect` jest wynikiem braku oceny bieżącej pary, nie zapisem błędu. Stare oceny zachowujemy. |
+| CheckRun | ID, testRevision, subjectRevision/buildRef, result, evidenceRef. W F1 dane kontrolne bez uruchamiania testów produktu; przegląd relacji nigdy ich nie zmienia. |
+| ReviewCampaign | epoch, caseInstanceId, oceniana para rewizji dla każdej relacji. Nowe treści tworzą nową epokę; zakończenie case nie oznacza odbioru wydania. |
+| CommandReceipt | commandId, requestDigest obejmujący operację/argumenty/oczekiwaną rewizję i zaufaną tożsamość, result. Sukces zapisany atomowo z efektem; to samo ID z innym żądaniem daje conflict. |
+
+```mermaid
+erDiagram
+    ARTIFACT ||--|{ ARTIFACT_REVISION : versions
+    ARTIFACT_REVISION ||--o{ CHANGE_PROPOSAL : base
+    CHANGE_PROPOSAL ||--o| DECISION : receives
+    ARTIFACT ||--o{ TRACE_LINK : from
+    ARTIFACT ||--o{ TRACE_LINK : to
+    TRACE_LINK ||--o{ LINK_ASSESSMENT : assessed
+    ARTIFACT_REVISION ||--o{ LINK_ASSESSMENT : endpoint
+    REVIEW_CAMPAIGN ||--o{ LINK_ASSESSMENT : records
+    REVIEW_CAMPAIGN ||--|| CMMN_CASE : executes
+    CMMN_CASE ||--o{ CMMN_TASK : schedules
+    ARTIFACT_REVISION ||--o{ CHECK_RUN : tested
+```
+
+Digest to SHA-256 kanonicznego JSON (klucze sortowane, jawne kodowanie UTF-8, stałe separatory); treść, role i wersje są częścią przedmiotu, a identyfikatory techniczne zadań nie zastępują tej kontroli. `endpoint` oznacza dwie role rewizji w każdej ocenie; referencje są sprawdzane osobno. Diagram przedstawia związki logiczne, nie fizyczny schemat bazy. Task API pozostaje źródłem stanu zadania; JSON źródłem treści i decyzji domenowych. Zmienne case to projekcja potrzebna do sentries, aktualizowana tylko przez adapter w tej samej transakcji; nie pozwalamy wywołującemu wpisywać np. `allValid=true`.
+
+#### Operacje i granica zaufania
+
+Testowy `ActorContext` jest przekazywany z zaufanej warstwy wywołania, nie pobierany z pól JSON polecenia. `proposeChange` — A; `decideChange` i `applyChange` — U (zgodnie z aktorem T05 w v0.7); `recordAssessment` — A lub R; `view` — A/U/R. Agent może przygotować zmianę i ocenę, nie może zatwierdzić własnej propozycji. Rozdzielenie przyszłego wykonania przez A po decyzji U od logicznego aktu T05 nie jest wdrażane w F1.
+
+Wynik operacji to applied/replayed albo jawna odmowa: missing_approval, rejected_proposal, stale_revision, stale_assessment, command_conflict, forbidden. Nieznane ID/niepełne dane dają invalid_input, nigdy milczącą zgodę. Przyjęcie nowej oceny valid/invalid wymaga bieżących rewizji obu końców i bieżącego zadania/epoki. Zachowana wcześniejsza valid pozostaje stosowalna przy identycznej parze rewizji i jawnej referencji w nowej kampanii; nie dopisujemy jej jako nowego zdarzenia. Zakończenie zadania invalid zapisuje problem, nie sukces produktu. Zakończenie przeglądu nie ustawia tests_ok i nie wykonuje W04.
+
+Są to testy autoryzacji aplikacyjnej, nie logowanie produkcyjne. Surowe CMMN API i baza są poza interfejsem agenta; publiczny REST, IDM/LDAP i ochrona przed administratorem bazy pozostają poza F1. W raporcie trzeba jawnie zachować tę granicę.
+
+#### Transakcja i cykl kampanii
+
+**Wybrany mechanizm do zweryfikowania:** `SpringCmmnEngineConfiguration`, pojedynczy H2 DataSource, `DataSourceTransactionManager`, `JdbcTemplate` i `TransactionTemplate`. Bez Spring Boot/serwera. Każde polecenie domenowe to jedna zewnętrzna transakcja:
+
+1. Sprawdź rolę oraz odczytaj agregat. Dla istniejącego commandId porównaj pełny digest i tożsamość; identyczne żądanie zwraca zapisany wynik, inne daje conflict. Dopiero dla nowej komendy sprawdź oczekiwaną rewizję i reguły domenowe.
+2. Zarezerwuj zmianę przez `UPDATE trial_state SET revision = revision + 1 WHERE id = ? AND revision = ?`. Zero wierszy daje konflikt i rollback. Nie polegamy na technicznym REV_ zmiennej silnika jako kontroli odczytanej wcześniej domeny.
+3. Wykonaj zmiany domenowe i odpowiednie publiczne API CMMN, zapisz wynik/receipt/payload w zarezerwowanym wierszu. Wyjątek z dowolnego etapu musi opuścić transakcję i wycofać również CAS oraz zadania. Brak automatycznego ponawiania nieaktualnej operacji.
+4. Przy konflikcie równoczesnego identycznego commandId po rollback dopuszczalny jeden odczyt nowej transakcji: identyczny utrwalony receipt daje replayed. Inaczej zwróć conflict; bez pętli retry. Test wymaga pojedynczego skutku, a nie obietnicy exactly-once sieci.
+
+Przy zmianie treści R/TA/TB powstaje nowa epoka przeglądu. Poprzedni aktywny case zostaje zakończony jako przerwany (`terminateCaseInstance`), a case już zakończony pozostaje historyczny. Nie używamy reaktywacji ani usuwania historii. Nowy case tego samego modelu dostaje zakres dwóch relacji; ocena niezmienionej pary może być zachowana, ale musi być jawnie wskazana w projekcji. Zmiana R unieważnia aktualność obu ocen; zmiana tylko TB nie wymaga ponownej oceny TA→R. To kontrakt tej próby, nie automatyczna translacja tranzytywnego suspect modelu v0.7.
+
+CMMN tworzy przeglądy dla par bez aktualnej oceny i zadanie naprawy dla invalid. Model musi utrzymać case aktywny, dopóki wymagane oceny/naprawa są otwarte. Po naprawie treści TB nowa epoka zachowuje ważną ocenę TA i wymaga oceny nowej pary TB→R. Dopiero aktualne valid dla obu relacji pozwala zakończyć kampanię jako rozliczoną. Milestone kampanii nie jest W04. Konkretny XML i zachowanie sentries będą sprawdzane testem; F0 nie deklaruje, że już działają.
+
+#### Macierz oczekiwań przed kodem
+
+Bazowe dane syntetyczne: R@1, TA@1, TB@1, dwie relacje valid dla tych par; CheckRun z wynikiem fail zachowany kontrolnie. Zatwierdzona propozycja CP1 zmienia R@1→R@2. Pierwsza nowa kampania ma dokładnie dwa przeglądy; żaden wynik CheckRun nie staje się pass przez ocenę relacji.
+
+| Test / pokrycie planu | Wywołanie / wariant | Oczekiwany wynik i odpowiedzialność |
+|---|---|---|
+| F1-T01 / pkt 1 | CP1 zatwierdzone; osobno brak decyzji, odmowa, zła treść/wersja i rola A próbująca decide/apply | Tylko właściwa zgoda U pozwala wykonać zmianę. Odmowy zachowują domenę i zadania. Własne reguły; wzorce istniejących testów zgód, nie port całego YAML. |
+| F1-T02 / pkt 2 | apply CP1; powtórz commandId; osobno zmień payload przy tym samym ID; dwa równoczesne identyczne wywołania | R@2 raz, jedna nowa kampania, dwa właściwe przeglądy; replay lub conflict zgodnie z kontraktem, bez duplikatu. Domena + transakcja + CMMN. |
+| F1-T03 / pkt 3 | recordAssessment(TA@1,R@2,valid) | Treść/wersja TA bez zmian, jedna aktualna ocena, zadanie TA zakończone; CheckRun fail pozostaje fail. Domena + task API. |
+| F1-T04 / pkt 4 | TB@1/R@2 invalid; potem zatwierdzona naprawa TB@2 i nowa ocena valid | Widoczny invalid i zadanie naprawy. Sama deklaracja „naprawione” bez nowej oceny nie daje valid. TA nie wymaga ponownego przeglądu; kampania kończy się dopiero po aktualnym valid TB@2/R@2. |
+| F1-T05 / pkt 5 | Odczytaj R@2/epokę E2; zmień R@3 i spróbuj ocenić starą parę. Osobno zmień TA. | Stale dla zmiany dowolnego końca. Osobna próba izoluje walidację pary: aktualna aggregate revision, epoch i taskId dla TB@2/R@2, ale przesłana ocena TB@1/R@2; odmowa musi wynikać z tuple, nie CAS lub starego taskId. Brak zmiany oceny/zadania nowej kampanii. Dwa wątki z barierą, bez sleep: oba odczytują tę samą revision, zmiana wygrywa CAS, stara ocena przegrywa. |
+| F1-T06 / pkt 6 | Wstrzyknij wyjątek po CAS, po rozpoczęciu nowej kampanii i po zakończeniu zadania, przed commit | Wycofane dane, receipt i skutki CMMN. Odczyt z nowej transakcji/połączenia potwierdza stan sprzed polecenia; biblioteczne wyjątki nie są traktowane jako zaliczone sprawdziany domeny. |
+| F1-T07 / pkt 7 | Proces JVM1 zapisuje otwarte zadania i kończy się; JVM2 otwiera tę samą bazę plikową | Te same ID, wersje, decyzje i liczba zadań; ponowienie komendy nie duplikuje pracy. Osobno nowa zmiana po zakończeniu kampanii tworzy nową instancję bez zmiany starych ocen. |
+| F1-T08 / pkt 8 | view po valid TA i invalid TB | TA: brak działania; TB: wersje, przyczyna, właściciel naprawy i następny krok; osobno fail CheckRun. Brak twierdzenia o odbiorze/testach pass. |
+
+Kontrola czułości: czasowo wyłącz sprawdzenie tuple rewizji i uruchom izolowany wariant T05 z aktualnym CAS/taskId/epoch; osobno wyłącz zapis receipt i użyj wariantu powtórzenia T02. Każdy wariant ma tylko jeden celowo naruszony warunek; odpowiednie testy muszą rzeczywiście oblać z właściwego powodu. Przywróć kod i wykonaj GREEN. Nie mutujemy Flowable. Testy domenowe są izolowane; integracyjne obejmują realny silnik i H2. Nie uruchamiamy TLC ani testów aplikacji vcs_lite. R ma odtworzyć całą małą macierz z czystą bazą; porównanie z Pythonem dotyczy tylko wspólnych reguł zgody/odmowy, nie nowej semantyki powiązań lub trwałości.
+
+#### Konkretny setup F1 do osobnej zgody
+
+Odczytano istniejący lokalny JDK: `/Applications/PyCharm.app/Contents/jbr/Contents/Home`, `java -version` i `javac -version` dały **21.0.10**, JBR `21.0.10+7-b1163.110`. Nic nie instalowano. Maven nie jest dostępny w PATH. Proponowane wersje są przypięte do próby, nie deklaracją aktualności na zawsze:
+
+- Flowable **8.0.0**, `org.flowable:flowable-cmmn-spring` i jego silnik; dependencyManagement `org.flowable:flowable-dependencies:8.0.0`. POM źródłowy ustala minimalny target Java17. Dla prób kompilacja `release=17`, wykonanie na sprawdzonym JDK21.
+- Spring JDBC/Tx **7.0.3**, H2 **2.4.240**, Jackson databind z grupy `tools.jackson.core` **3.0.1**, JUnit Jupiter **6.0.1**, SLF4J simple **2.0.17** — zgodnie z odczytanym BOM Flowable. JUnit Jupiter nie musi oznaczać numeru głównego 5; nie kopiujemy starych numerów z tutoriala.
+- Apache Maven **3.10.0**, archiwum binarne z oficjalnej strony Apache + SHA512. Plugin compiler **3.14.0**, surefire **3.5.4**, resources **3.3.1**; przypięte w POM. W F1 zachowamy drzewo faktycznie rozwiązanych zależności i hashe POM; F0 nie wykonało resolution ani kompilacji.
+- Pobrania tylko po zgodzie F1: dystrybucja Maven z Apache; artefakty/pluginy i ich zależności z Maven Central. Osobny katalog `artifacts/flowable-fit/tooling`, repo lokalne `artifacts/flowable-fit/m2`, bazy i raporty w `artifacts/flowable-fit/runs`. Bez modyfikacji globalnego PATH, JDK, ~/.m2, systemu ani zależności Pythona; bez uruchamiania serwera/portu/GUI.
+- Granice F1: do 30 min setupu; 1 GiB łącznych pobrań/cache/rozpakowanych narzędzi, 100 MiB danych prób, do 2 MiB zachowanych źródeł i raportów w Git. Limit rozmiaru to propozycja do zgody, nie zmierzony koszt. Przekroczenie kończy setup raportem; żadnego przełączenia na Docker lub instalacji systemowej bez nowego zakresu.
+- Izolacja: nowa gałąź `trial/flowable-fit`, kod w `experiments/flowable-fit/`; istniejący rdzeń/model bez zmian. Repo przechowuje POM, jeden XML CMMN, małe klasy domeny/adaptera/widoku i testy; bez JAR, dumpów baz oraz pełnych kopii dokumentacji. PLAN pozostaje rejestrem wyniku, STAN punktem wznowienia; katalog artefaktów aktualizujemy tylko dla faktycznie utworzonych plików.
+
+Planowana komenda po przygotowaniu plików (dziś **niewykonana**, katalog prototypu nie istnieje): `artifacts/flowable-fit/tooling/apache-maven-3.10.0/bin/mvn -B -ntp -s experiments/flowable-fit/settings.xml -Dmaven.repo.local="$PWD/artifacts/flowable-fit/m2" -f experiments/flowable-fit/pom.xml test`. Lokalny plik settings ograniczy repozytoria do Central; launcher użyje wskazanego JDK dla procesu, bez globalnych ustawień. Test restartu uruchomi dwa osobne procesy JVM i wskaże jawny katalog bazy; pliki robocze nie trafią do Git.
+
+Warunek pierwszego kroku F1: potwierdzić rozwiązanie przypiętych bibliotek i kompilację minimalnego testu transakcji w limicie setupu. Udokumentowane API jest podstawą projektu, nie dowodem zgodności całego zestawu binarnego. Następnie T01/T03/T05 w RED/GREEN, integracja T02/T04/T06/T07, widok T08 i R; jedna runda korekt, dotychczasowy limit F1 180 min A+R zachowany. Nie zwiększamy budżetu, jeśli setup okaże się trudniejszy.
+
+#### Źródła F0, ograniczenia i decyzje agenta
+
+- [POM wydania 8.0.0](https://raw.githubusercontent.com/flowable/flowable-engine/flowable-8.0.0/pom.xml) i [BOM zależności](https://raw.githubusercontent.com/flowable/flowable-engine/flowable-8.0.0/modules/flowable-dependencies/pom.xml): konkretne wersje zamiast mieszania tutoriali.
+- [Spring integration](https://www.flowable.com/open-source/docs/cmmn/ch04-Spring): wspólny DataSource i manager transakcji. [CMMN API](https://www.flowable.com/open-source/docs/cmmn/ch03-API): zadania, zmienne, historia i testy. [CMMN constructs](https://www.flowable.com/open-source/docs/cmmn/ch06-cmmn): sentries i warunki zakończenia; XML trzeba jeszcze sprawdzić wykonawczo.
+- [CmmnHistoryService 8.0.0](https://raw.githubusercontent.com/flowable/flowable-engine/flowable-8.0.0/modules/flowable-cmmn-api/src/main/java/org/flowable/cmmn/api/CmmnHistoryService.java) pokazuje usuwanie i reaktywację: nie traktujemy historii silnika jako niezmiennego odbioru. [CmmnRuntimeService 8.0.0](https://raw.githubusercontent.com/flowable/flowable-engine/flowable-8.0.0/modules/flowable-cmmn-api/src/main/java/org/flowable/cmmn/api/CmmnRuntimeService.java) udostępnia m.in. start/terminate i zmienne.
+- [Maven — oficjalna dystrybucja](https://maven.apache.org/download.cgi): planowane pobranie 3.10.0 i checksum. Nie pobierano ani nie uruchamiano Maven w F0.
+
+FLOW-DA03: oceny związane z rewizjami obu końców i treścią propozycji, bo sam status zadania nie określa aktualności. FLOW-DA04: jedna tabela domenowa i jawny SQL CAS we wspólnej transakcji, bo osobne getVariable/setVariable nie zapewniają ochrony przed zapisem wyniku ze starego odczytu. FLOW-DA05: kampania per epoka bez reaktywacji historii; oddziela życie produktu od zadań. FLOW-DA06: F1 ma wykazać trwały przebieg i koszt integracji, a nie ponownie „odkrywać” reguły zgód już badane w E2. Wszystkie decyzje z 2026-11-01 są propozycją eksperymentu, bez zmiany przyjętego modelu.
+
+**Otwarte / właściciel A:** rozstrzygnięcie wykonawcze transakcji, sentries i kompatybilności dopiero w F1; żadne z tych zachowań nie jest obecnie PASS. **U:** decyzja o konkretnym F1 i pobraniach. **R:** końcowy przegląd F0 wykonany, werdykt poniżej. Ryzyko główne: na jednym małym scenariuszu utrzymanie Java/Spring/CMMN może kosztować więcej niż daje; dodatnie testy nie są dowodem opłacalności.
+
+
+**Rozliczenie F0 i recenzja — 2026-11-01:** A 19:51:01–19:57:58 UTC = 417 s; doliczono konserwatywnie 120 s na zapis, kontrolę, commit i odpowiedź końcową: **537 s / 45 min**. R: 19:51:19–19:52:48 = 89 s oraz 19:56:56–19:57:50 = 54 s, razem **143 s / 15 min**. Łącznie **680 s = 11 min 20 s / 60 min**, z rezerwą finalizacji; to nakład A+R, nie pomiar czasu U.
+
+R `flowable_f0_review`: **F0 gotowe do decyzji U o F1; brak otwartych blokerów kontraktu**. R niezależnie sprawdził źródła i gotową propozycję, potwierdził wersje zależności i granice. Uwzględniono jedną rundę korekt: test starej pary rewizji izoluje ten warunek od CAS/taskId/epoki; zachowanie wcześniejszej valid dla identycznej pary nie jest przyjęciem nowej oceny. Ocena R dotyczy planu, nie poprawności integracji ani wyboru platformy. Kontrole dokumentów: katalog 633/633 bez błędów, diff whitespace poprawny, model/kod/testy/skrypty/zależności/WLASCIWOSCI bez zmian wobec tagu startowego. Nie uruchamiano Flowable ani testów domeny; odczyt wersji istniejącego JDK nie jest instalacją.
+
+**D1 do decyzji po F0:** wykonać F1 według powyższego kontraktu, do 180 min A+R (A140/R40, z rezerwą raportu), z lokalnym pobraniem Maven3.10.0 oraz przypiętych zależności Flowable8.0.0/Spring/H2/Jupiter z Apache i Maven Central do izolowanego artifacts/flowable-fit; limit danych/setupu jak wyżej. Jedna gałąź `trial/flowable-fit`, jeden model CMMN, osiem rodzin testów, jedna runda korekt i raport także przy niepowodzeniu. Bez instalacji systemowych, publikacji, produktu vcs_lite i automatycznego wyboru Flowable. Dlaczego: sprawdzimy trwałe zadania, atomowość i rzeczywisty koszt integracji na jednym scenariuszu. Przy odmowie zachowujemy F0 i nie rozpoczynamy prototypu. Zmienia po zgodzie: PLAN/STAN — start izolowanego F1 i dopuszczone lokalne zależności; nie zmienia YAML, DoD 9 ani odbiorów E3/E4/E5. Przejrzane: FLOW-FIT-01/F0, KARTA-CELU-I-ZAKRESU, WSPOLPRACA §2 pkt4/5, STAN/DEC-PRO-021, reguły zgód i raport E4. Zgoda na F1 jest odrębna od przyjętego F0.
