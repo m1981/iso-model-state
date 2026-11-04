@@ -12,6 +12,8 @@ Zgoda: DEC-PRO-001, 2026-10-23, użytkownik: „d1 tak” na DoD 1–10 i stos n
 
 ## Bieżąca mapa prac i miejsca odbioru — 2026-10-29
 
+**Aktualny kierunek 2026-11-04:** DEC-PRO-022 zamyka ewaluację Flowable po F0; F1 pominięte. Bieżąca dostawa: [PY-01](#proste-narzędzie-python--kierunek-i-następny-przyrost-py-01), jeden działający przypadek zmiany w lokalnym CLI. Realizacja PY-01 przyjęta przez DEC-PRO-023 i wykonana funkcjonalnie; DoD 5 ma jawne ograniczenie śladu TDD, zaakceptowane przy odbiorze przez U — DEC-PRO-024. Historyczne bramki poniżej pozostają nierozliczone.
+
 Ta mapa porządkuje istniejące zobowiązania, nie dodaje etapu ani nie nadaje statusu odbioru. DEC-PRO-016 zamknęła izolowaną próbę praktyczną vcs_lite z wynikiem technicznym dodatnim w dopasowanym zakresie i procesowym częściowym. Aktualizacja 2026-10-30: kampania E3-LIMIT-01 zakończyła się wynikiem nierozstrzygniętym; E3 pozostaje nieodebrane, bez automatycznej kontynuacji. Zachowujemy pozostałe zobowiązania E3–E5 i otwarty odbiór N1–N3. Szczegółowy punkt wznowienia: [STAN](docs/STAN.md).
 
 | Kolejność / etap | Wynik i stan | Warunek zakończenia / źródło kryteriów |
@@ -203,7 +205,93 @@ Dostawa po wykonaniu: niewielki korpus i manifest źródeł w replay/, minimalny
 
 **Wynik wykonania E4-PLAN-01, 2026-11-01:** [raport E4](docs/E4-RAPORT.md), sześć opisanych przypadków z pochodzeniem. Źródła i niezależny R nie potwierdziły gotowych kontrprzykładów modelowych C01/C02; uruchomiono regułę stop przed adapterem, bez testów wykonawcy. E4-AC01 częściowo, AC02 nieukończone, AC03 niespełnione, AC04/05 niewykonane; raport ograniczeń dostarczony. E4 i E3 nieodebrane, DoD 9 bez zmiany. Kolejna implementacja wymaga najpierw uzgodnienia wiarygodnej podstawy przypadków i zakresu; bez automatycznego E5.
 
+## Proste narzędzie Python — kierunek i następny przyrost PY-01
+
+2026-11-04. **Kierunek przyjęty — DEC-PRO-022:** pomijamy Flowable, F1 nie będzie wykonywane. Zachowujemy wyniki F0 jako materiał projektowy. **PY-01 przyjęte — DEC-PRO-023, U 2026-11-04: „wykoanj D1”. Dostawa odebrana jako ograniczony prototyp funkcjonalny — DEC-PRO-024, „d1 tak”; rozliczenie i ograniczenia poniżej.** Wybór Pythona nie odbiera E3/E4 i nie znosi ich ograniczeń ani DoD całego badania.
+
+**Efekt dla operatora:** lokalny program pamięta zatwierdzoną zmianę wymagania i pokazuje, które powiązane testy wymagają przeglądu lub naprawy, również po ponownym uruchomieniu. Pierwsza dostawa obejmuje jeden jawnie syntetyczny przykład eksportu CSV: zmiana z „wszystkie rekordy” na „tylko aktywne”; test nagłówków pozostaje odpowiedni, test liczby rekordów wymaga poprawki. Nie przedstawiamy go jako odtworzenia historii vcs_lite.
+
+**Zakres PY-01:** małe CLI w Pythonie, lokalny magazyn transakcyjny, jeden przypadek R/TA/TB i dwa stałe powiązania. Operacje: propozycja, decyzja U, zastosowanie zmiany, ocena powiązania i odczyt stanu. Wykorzystać istniejące testy zgód jako wzorce oraz domenowy kontrakt F0 (bez CMMN, kampanii silnika, Javy i nowych zależności). Lista pracy wynika z aktualnych wersji i ocen; nie tworzymy osobnego silnika zadań. CLI ma pomoc, wynik maszynowy i zrozumiałe komunikaty odmowy z następnym krokiem.
+
+**Kontrakt przed kodem:** propozycja jest niezmienna i zgoda wskazuje jej dokładną treść, przedmiot, wersję i operację. Ocena dotyczy obu wersji końców relacji. Ocena valid nie zmienia treści testu ani wyniku jego wykonania; invalid wymaga naprawy i aktualnej oceny. Ponowiona identyczna komenda nie ma drugiego skutku; zmieniona treść pod tym samym ID daje konflikt. Zapis całej komendy jest atomowy. Role jak w kontrakcie F0: A proponuje, U decyduje i stosuje, A/R ocenia; nie nadajemy A prawa akceptacji. Testowy kontekst roli nie jest zabezpieczeniem przed agentem mającym dostęp do pliku bazy lub poleceń operatora — produkcyjna granica zaufania pozostaje poza tą dostawą.
+
+**DoD przyrostu:**
+1. CLI odtwarza pełny przykład: zatwierdzona zmiana R → dwa przeglądy → TA valid bez zmiany treści → TB invalid → zatwierdzona poprawka TB → aktualna ocena TB; ważna ocena TA zachowana.
+2. Brak zgody, odmowa, niewłaściwa rola, treść lub wersja blokują operację bez zmiany danych. Nieaktualna ocena dowolnego końca relacji jest odrzucana.
+3. Powtórzenie polecenia, także po restarcie, nie dubluje skutków; konflikt danych/wersji jest jawny. Kontrolowany przeplot dwóch zmian oraz wstrzyknięty błąd potwierdzają brak częściowego zapisu.
+4. Nowy proces odczytuje te same wersje, decyzje i otwarte sprawy z pliku magazynu. Widok podaje przedmiot, wersję, przyczynę, właściciela i następne działanie; negatywny CheckRun pozostaje negatywny niezależnie od ocen powiązań.
+5. TDD: testy oblewają z właściwego powodu przed implementacją, następnie przechodzą; wyłączenie kontroli wersji i ochrony przed powtórzeniem jest wykrywane. Niezależny R odtwarza przykład i sprawdziany; brak otwartych blokerów. Krótka instrukcja i wynik w istniejącym PLAN/STAN.
+
+**Wykonanie po zgodzie:** najpierw ustalić kontrakt komend i mapę „wykorzystane / rozszerzone / poza zakresem” względem v0.7, następnie testy reguł, implementacja z trwałym zapisem i CLI, na końcu niezależna recenzja oraz pokaz operatorowi. Ocenę relacji traktować jako jawne rozszerzenie prototypu, nie milczącą zmianę znaczenia T11 w odebranym modelu. Kod izolować od wykonawcy symulacji; używać istniejącego środowiska i bibliotek standardowych. Nie zmieniać model/process.yaml, G/S/L/F ani danych rzeczywistego produktu.
+
+**Granica zakończenia:** dostarczyć ten przykład i rozliczyć każde kryterium, także jako niespełnione, jeśli wystąpi blokada; bez automatycznego rozszerzenia na graf całego repozytorium, GUI, integracje Git/CI, uruchamianie testów produktu czy odbiór wydania W04. Stan rozliczonych przeglądów nie oznacza gotowości ani akceptacji wydania. DoD PY-01 nie zastępuje DoD badania.
+
+**Dalsza droga:** po PY-01 krótki pokaz użytkownikowi i wybór jednej rzeczywistej zmiany do pilotażu; przed pilotażem osobno uzgodnić dostęp, granicę zaufania i dopuszczalny narzut. Dopiero wynik użycia uzasadni następne funkcje lub zakończenie próby. Nie otwieramy równoległej listy nowych badań.
+
+**Rejestr / PY-DA01 (decyzja agenta, 2026-11-04):** wykorzystać scenariusz i sprawdziany z F0 oraz istniejące PLAN/STAN, bo pozwala to przejść do używalnego przyrostu bez ponownego projektowania i mnożenia raportów. Zapisano wybór technologii, zamknięto dalszą ewaluację Flowable i przygotowano zakres PY-01; kodu nie zmieniano. Właściciel propozycji: A; decyzji o realizacji i wyjątku kolejności przed domknięciem E4: U. Podstawa odrębnej zgody: WSPOLPRACA §2 pkt 1/5 oraz dotychczasowa bramka DEC-PRO-011/020. Zatwierdzenie PY-01 dopuści wyłącznie powyższą lokalną implementację i rozszerzenie prototypu, bez automatycznego odbioru E3/E4 lub rozpoczęcia pełnego E5.
+
+### PY-01 — kontrakt wykonawczy przed kodem (2026-11-04)
+
+- **Mapowanie:** wykorzystujemy wzorce P02/T05 i testy zgody/odmowy oraz atomowej odmowy; rozszerzamy zgodę o digest niezmiennej propozycji i T11 o ocenę pary wersji (wyłącznie w prototypie). Nie implementujemy całego YAML, zakresów wydań, W04/W06 ani dowodów S/L. Nie przenosimy wyników E2 na nowy kod bez testów.
+- **Interfejs:** `PYTHONPATH=src .venv/bin/python -m isowork --db PATH [--actor A|U|R] [--subject ID] [--json] COMMAND`. `init-demo` (tylko U) tworzy wyłącznie nowy magazyn syntetyczny; `status` (A/U/R) odczytuje. `propose`, `decide`, `apply`, `assess` wymagają `--command-id` i `--expected-revision` (numer stanu z ostatniego status). Propozycja: ID, artifact R/TA/TB, base-version, content. Decyzja: proposal, digest, resolution approved/rejected, reason. Zastosowanie: proposal, digest. Ocena: test TA/TB, test-version, requirement-version, verdict valid/invalid, reason.
+- **Wyniki:** JSON zawiera status applied/replayed albo rejected, kod błędu, komunikat i następny krok; status pokazuje wersję magazynu, powiązania, propozycje i CheckRun. Kody wyjścia: 0 sukces/odczyt, 1 odmowa reguły, 2 błędne wejście lub magazyn. Nieznane argumenty i pola są błędem. `--actor/--subject` to jawnie symulowany kontekst lokalny, nie uwierzytelnienie; nie stosować do niezaufanego agenta w produkcji.
+- **Niezmienność:** decyzja jest jednorazowa; odmowy nie można nadpisać zgodą — potrzebna nowa propozycja. Propozycji nie edytujemy, a zastosowanej nie wykorzystujemy ponownie. Propozycja z identyczną bieżącą treścią jest odrzucana jako no_change; osąd merytorycznej trafności zmiany nadal należy do oceniającego. Ocena jest jednorazowa dla pary wersji; invalid nie może stać się valid bez nowej wersji co najmniej jednego końca. Nie zmieniamy historycznych ocen lub CheckRun. Stan suspect wyliczamy jako brak oceny bieżącej pary; valid niezmienionej pary pozostaje ważne.
+- **Trwałość:** SQLite z biblioteki standardowej, jeden agregat JSON z numerem revision i osobna tabela receipts. Jedna transakcja zapisuje stan i receipt; blokada zapisu oraz sprawdzenie expected-revision chronią konkurencyjne polecenia. Najpierw identyczny receipt (pełna komenda wraz z tożsamością), dopiero potem aktualność wersji: retry po sukcesie zwraca zapisany wynik mimo starego expected-revision. Identyczne ID z inną treścią/tożsamością daje command_conflict. Odmowy niczego nie zapisują i nie rezerwują ID; późniejsze ponowienie po poprawie warunków jest nową próbą, nie odtworzeniem odmowy. Nie deklarujemy exactly-once sieci ani odporności na awarię sprzętu.
+- **PY-DA02 (decyzja agenta):** jeden agregat i lista pracy wyliczana z ocen ograniczają liczbę źródeł stanu. `src/isowork/` pozostaje oddzielone od `src/isomodel/`; brak nowych zależności. Przykład i testy mają używać plików tymczasowych, a baza demonstracyjna w ignorowanym artifacts/; nie zapisywać dumpów w Git.
+- **Rejestr:** zgoda DEC-PRO-023 zapisana przed implementacją; niezależny R `py01_review` rozpoczął przegląd kontraktu. Dalsze wyniki RED/GREEN, kontroli czułości, restartu i R zostaną dopisane w tej sekcji.
+
+### PY-01 — uruchomienie i wynik
+
+**Dostawa 2026-11-04:** `src/isowork/` (reguły, magazyn SQLite, CLI), cztery pliki `tests/test_py01_*.py`; bez nowych zależności i zmian modelu v0.7. DEC-PRO-023 upoważnia do wykonania, nie jest odbiorem. Wynik funkcjonalny dodatni, ograniczenie historycznego śladu TDD jawne poniżej.
+
+Z katalogu głównego repozytorium, w istniejącym środowisku:
+
+```sh
+PYTHONPATH=src .venv/bin/python -m isowork --help
+mkdir -p artifacts
+PYTHONPATH=src .venv/bin/python -m isowork --db artifacts/my-py01.db --actor U init-demo
+PYTHONPATH=src .venv/bin/python -m isowork --db artifacts/my-py01.db propose --command-id cp1 --expected-revision 0 --proposal-id cp1 --artifact R --base-version 1 --content 'Eksport zawiera tylko aktywne rekordy.'
+PYTHONPATH=src .venv/bin/python -m isowork --db artifacts/my-py01.db status
+```
+
+Pierwsze wykonanie tworzy nowy plik; ponowne init-demo odmawia bez nadpisania. `status` pokazuje dokładną treść, digest, właściciela U i następny krok. Dalsze polecenia `decide --help`, `apply --help`, `assess --help` opisują wymagane argumenty; zawsze z tym samym `--db`. U przekazuje digest obejrzanej propozycji, agent nie rozstrzyga za niego. Numer `--expected-revision` pochodzi z aktualnego statusu. Retry po utracie odpowiedzi zachowuje całą oryginalną komendę, ID i kontekst wykonawcy; nie podmieniamy mu numeru revision. Zmiana treści polecenia wymaga nowego ID. `--json` podaje się przed nazwą operacji; wynik i błąd są maszynowe, a `next_action` w odmowie podpowiada działanie.
+
+**Cały przykład bez ręcznego przepisywania ID/digest:** test poniżej uruchamia każdy krok jako osobny proces, na nowej tymczasowej bazie. Decyzje U są danymi syntetycznymi testu, nie rzeczywistymi akceptacjami operatora:
+
+```sh
+.venv/bin/python -m pytest tests/test_py01_cli.py::test_full_demo_restart_repair_and_human_readable_view -q
+.venv/bin/python -m pytest tests/test_py01_rules.py tests/test_py01_store.py tests/test_py01_cli.py tests/test_py01_sensitivity.py -q
+```
+
+**Pokaz wykonany:** zmiana R@1→R@2 daje dwa suspect; TA@1→R@2 otrzymuje valid bez zmiany TA, TB@1→R@2 invalid („Test nadal oczekuje liczby wszystkich rekordów”). Zatwierdzona poprawka TB@2 i nowa ocena dają dwa valid. Pierwotne oceny, decyzje i CheckRun fail pozostają. Przeglądy są rozliczone; wynik testów produktu i odbiór nie są przez to zaliczone. Lokalna baza pokazu, stan revision=9, zachowana poza Git:
+
+```sh
+PYTHONPATH=src .venv/bin/python -m isowork --db artifacts/py01-demo-djeew2l3/work.db status
+```
+
+| Kryterium | Wynik / dowód |
+|---|---|
+| DoD 1 — cały przebieg | PASS: test CLI odtwarza zmianę, oba przeglądy, naprawę i ponowną ocenę; także wykonany pokaz z bazą powyżej. |
+| DoD 2 — blokady zgody i wersji | PASS: testy reguł i CLI; role, brak/odmowa, digest i oba końce relacji. Nie jest to produkcyjne uwierzytelnianie. |
+| DoD 3 — ponowienia i atomowość | PASS: jednoczesny duplikat, konflikt treści/tożsamości, stare revision, przeplot zastosowania R@3 z oceną R@2, błędy po zapisie stanu i receipt. Każda kontrola odczytu otwiera nowe połączenie. |
+| DoD 4 — restart i czytelny stan | PASS: osobne procesy CLI, zachowane dane i retry, powód/właściciel/następny krok; CheckRun fail pozostaje fail. |
+| DoD 5 — TDD, czułość, R, instrukcja | GREEN, dwa mutanty i R: PASS. Ślad TDD: częściowy na poziomie pojedynczych predykatów; szczegóły poniżej. Instrukcja dostarczona. Nie deklarujemy bezwarunkowego spełnienia całego DoD 5. |
+
+**Weryfikacja A:** końcowe 64 testy PY-01 PASS (4,23 s). Dwa mutanty wykonują się na tymczasowej kopii pakietu: wyłączenie sprawdzenia obu wersji powoduje dwa FAIL `DID NOT RAISE`; wyłączenie zapisu receipt powoduje FAIL ponowienia (`stale_revision` zamiast replay). Oryginały pozostają niezmienione. Kontrola katalogu: 641/641 plików sklasyfikowanych, zero błędów, osiem autosprawdzeń. Kontrola modelu: 413 sprawdzeń OK (struktura i odwołania, nie dowód G/S/L). `git diff --check` bez błędów. Szersza regresja `.venv/bin/python -m pytest -q`: 572 PASS / 37 FAIL w 139,27 s; niepowodzenia dotyczyły wcześniejszych testów TLC, z błędem Java RMI `Listen failed on port: 0` w sandboxie. Po automatycznie dopuszczonym wykonaniu poza sandboxem test kontrolny TLC: 1 PASS (1,93 s), następnie wyłącznie pozostałe nieudane `pytest --lf -q`: 36 PASS (367,77 s). Tym samym rozliczono wszystkie 37 niepowodzeń; nie zmieniano silnika, Javy/JAR ani modelu. Ostatnia korekta receipt została dodatkowo objęta końcowym przebiegiem 64 testów PY-01. To wyniki kilku jawnych przebiegów, nie jeden pełny przebieg po ostatniej korekcie ani nowy odbiór E3.
+
+**Ślad TDD, bez rekonstrukcji historii:** najpierw testy wobec pustych zachowań warstw — reguły 23 FAIL, magazyn 21 FAIL, CLI 9 FAIL; potem odpowiednio GREEN. Część testów zatrzymywała się jednak na brakujących danych przygotowania (`cp1`/`view`), zanim dotarła do docelowego predykatu. Te logi nie dowodzą indywidualnego RED każdej reguły; nie da się tego odtworzyć wstecz jako faktu historycznego. W korektach magazynu regresje napisano przed poprawką: uszkodzony payload (cztery nowe FAIL i jeden istniejący PASS), później uszkodzony receipt (trzy FAIL); oba zestawy po korekcie GREEN. Mutacje dają oddzielny dowód czułości, nie zastępują historycznego TDD. Lokalne logi robocze `/tmp/py01-*-red.txt` przejrzano, ale nie stanowią trwałego archiwum repo; zachowujemy tutaj wynik i ograniczenie zamiast dumpów.
+
+**Niezależny R `py01_review`:** kontrakt przed kodem bez blokerów; zasugerował odrzucenie no-op oraz jawne role init/status (uwzględnione). Odtworzył 53 testy, własny pełny przebieg CLI i próby odmów/wersji/replay. Wskazał traceback przy uszkodzonym payload; po korekcie odtworzył 61 testów, w tym mutanty i własny przykład, zamykając ustalenie. Następnie przejrzał korektę receipt i odtworzył trzy nowe warianty PASS. Końcowy werdykt: **brak otwartych blokerów funkcjonalnych**, zachować ograniczenie śladu TDD. R nie zmieniał plików i nie dokonuje odbioru. Osobno potwierdził, że ten zapis raportu wiernie oddaje jego wyniki i nie zawyża śladu TDD; szerszą regresję odtwarzał A, nie R.
+
+**PY-DA03 (decyzja agenta):** rejestr wykonania, instrukcję i wynik R utrzymujemy tutaj; katalog indeksuje osiem nowych plików źródeł/testów. Nie kopiujemy logów TLC, baz ani drugiego archiwum recenzenta. Propozycja odbioru: przyjąć ograniczoną dostawę funkcjonalną z jawnym ograniczeniem TDD; odrębne E3/E4, produkcyjna granica zaufania i pomiar narzutu pozostają otwarte. Następny krok po odbiorze to przygotowanie jednej rzeczywistej próby z uzgodnionymi danymi i narzutem, nie automatyczne wdrożenie.
+
+**Odbiór PY-01 — DEC-PRO-024, 2026-11-04:** U „d1 tak” przyjął ograniczony prototyp funkcjonalny z opisanym ograniczeniem śladu TDD. Odbiór nie zmienia wyniku DoD 5 na pełny PASS, nie stanowi odbioru E3/E4 ani zgody na wdrożenie lub pracę na danych rzeczywistego produktu. Przyjęty przedmiot: osiem plików `src/isowork/*.py` i `tests/test_py01_*.py` z powyższym raportem i instrukcją. Identyfikator treści źródeł/testów SHA-256: `2b99cc3bfa857045f974c65d896c01c707e0ce7cb4b978ccaf0dbea39072f162`; obliczony z posortowanych ścieżek, dla każdej wiersz UTF-8 `ścieżka + NUL + hex SHA-256 pliku + LF`, następnie SHA-256 całego zestawienia. Odebrane źródła i testy zapisano na polecenie U w commicie `858fb23` (`feat: add persistent Python change-review CLI for PY-01`); nie nadano zgody na push.
+
+**Punkt wznowienia przed próbą — 2026-11-04:** U zlecił „zrob commit(y) przed ta proba”, a następnie zapowiedział „zaraz opisze zadanie”. Zapisujemy dotychczasową dostawę; czekamy na opis zadania U przed wyborem projektu i zmiany. Wcześniej rekomendowane vcs_lite nie przesądza miejsca nowej próby. Zadanie powinno mieć mały, ręcznie sprawdzalny zbiór zależności. Gotowa propozycja ma wskazać zmianę i źródło potrzeby, oczekiwany wpływ, sposób wprowadzenia prawdziwych danych zamiast init-demo, granicę uprawnień operatora/agenta, izolację oraz proponowany próg narzutu. Kryterium użyteczności: operator po przerwie rozpoznaje, co zatwierdził, co wymaga przeglądu i co zrobić dalej, bez ręcznego naprawiania stanu narzędzia. Mierzyć czynności/czas operatora i fałszywe alarmy, nie deklarować oszczędności na podstawie samych zielonych testów. Właściciel przygotowania: A; zakres, dostęp i próg narzutu przed wykonaniem zatwierdza U. To punkt wznowienia przygotowania, nie zgoda na pilotaż ani nowy przyrost kodu.
+
 ## Propozycja sprawdzenia Flowable — FLOW-FIT-01
+
+**Aktualizacja 2026-11-04 — DEC-PRO-022: ewaluacja zakończona po F0; F1 pominięte na polecenie U. Poniżej historyczny plan i wynik, nie aktualne polecenie realizacji.**
 
 2026-11-01. **Status: F0 przyjęte przez DEC-PRO-021, 2026-11-01; F0 zakończone: analiza, kontrakt i niezależna recenzja bez otwartych blokerów poniżej. Punkt startowy ec8208f / flowable-evaluation-start. F1 nie rozpoczęte i wymaga osobnej zgody.** Cel: ustalić, czy osadzony silnik CMMN upraszcza lekki proces operator–agent względem obecnego wykonawcy, na jednym scenariuszu zmiany wymagania i przeglądu wpływu. Flowable jest kandydatem, nie wybraną architekturą produktu. To nie kontynuacja zamkniętej kampanii E4-PLAN-01 ani odbiór E3/E4/E5. Nie zmieniamy teraz DoD 9 ani process.yaml.
 

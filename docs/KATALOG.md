@@ -12,6 +12,7 @@ Katalog pomaga ustalić, gdzie jest potrzebna informacja, jaki ma status i czego
 | Wykonać N1–N3 i sprawdzić postęp | [Plan pakietu](PRZYROST-MODEL-INFORMACJI.md), [rejestr](registers/n1-n3-changes.yaml) |
 | Rozstrzygnąć regułę współpracy lub eskalacji | [WSPOLPRACA](WSPOLPRACA.md) |
 | Sprawdzić reguły symulacji | [process.yaml](../model/process.yaml), [właściwości](WLASCIWOSCI.md), [interpretacje](INTERPRETACJE.md) |
+| Wypróbować lokalne narzędzie Python | [PY-01 — instrukcja i wynik](../PLAN.md#py-01--uruchomienie-i-wynik) |
 | Odtworzyć badania | [README — instrukcje](../README.md), [TLA — instrukcje](../tla/README.md) |
 | Sprawdzić wykonanie i zakres dowodu | Raport danego E2/E3 i wskazany w nim manifest; patrz grupy poniżej. |
 
@@ -71,7 +72,8 @@ Tabela jest widokiem `docs/registers/artifacts.yaml`. Pełne członkostwo grup j
 | [informative-history](../informative/NORMA.md) | 3 | Materiały założycielskie, wskazanie normy i historyczny przegląd vcs-lite. | informative / snapshot | Daty i zakres w nagłówkach; nie aktualny plan. |
 | [model-proposals](../model/proposals/change-authorization.md) | 10 | Przyjęte historyczne propozycje i diagnostyki poprzednich modeli. | informative / historical | Źródło aktualnych reguł: model/process.yaml. Diagnostyki odtwarzają także dawne luki. |
 | [runtime](../src/isomodel/__init__.py) | 18 | Bieżący wykonawca, parser, kontrola właściwości i translatory badań. | implementation / maintained | Kod nie ustanawia nowych reguł; zgodność badają testy i manifesty. |
-| [tests](../tests/conftest.py) | 41 | Bieżące testy, fixture i wyrocznie. | verification / maintained | Istnienie testu nie jest dowodem aktualnego wykonania. |
+| [py01-runtime](../src/isowork/core.py) | 4 | Lokalny prototyp zmiany, przeglądu wpływu i trwałego zapisu; CLI. | implementation / maintained | DEC-PRO-023, kontrakt i instrukcja w PLAN; osobno od modelu v0.7, bez produkcyjnego auth. |
+| [tests](../tests/conftest.py) | 45 | Bieżące testy, fixture i wyrocznie. | verification / maintained | Istnienie testu nie jest dowodem aktualnego wykonania. |
 | [mutants](../mutants/e2_hardening.json) | 9 | Celowo naruszające reguły dane do oceny czułości sprawdzeń. | verification / maintained | Nie modele dopuszczone do prowadzenia projektu; część nazw zachowuje historyczne przypadki. |
 | [scripts](../scripts/check_model.py) | 9 | Lokalne skrypty badań i generowania raportów/widoków. | implementation / maintained | Kod wyjścia nie oznacza odbioru U; ograniczenia w instrukcjach. |
 | [tla-instructions](../tla/README.md) | 1 | Instrukcje narzędzi i odtworzenia badań. | informative / maintained | Raporty i manifesty identyfikują konkretne wyniki. |

@@ -16,6 +16,12 @@ Jedna lista z opisem mocy i podstaw: [katalog — moc dokumentów](docs/KATALOG.
 
 Identyfikatory tego repozytorium mają prefiks `PRO`.
 
+## Lokalne narzędzie Python — PY-01
+
+`src/isowork/` udostępnia CLI dla jednego syntetycznego przypadku: zatwierdzona zmiana wymagania, przegląd dwóch testów i zachowanie stanu w SQLite. [Instrukcja, kryteria i wynik](PLAN.md#py-01--uruchomienie-i-wynik) opisują zastosowanie. Uruchomienie pomocy: `PYTHONPATH=src .venv/bin/python -m isowork --help`. Sam program korzysta wyłącznie z biblioteki standardowej; istniejące `.venv` wystarcza do jego testów.
+
+To osobny, ograniczony prototyp: role w CLI są symulowane, bez produkcyjnego uwierzytelniania. Nie wykonuje odbioru wydania i nie zastępuje modelu v0.7 ani nierozstrzygniętych dowodów E3.
+
 ## Uruchomienie sprawdzeń E2 i E3
 
 `uv run --locked pytest -q` instaluje zależności z `uv.lock` w lokalnym `.venv` i uruchamia testy. Wymagany Python 3.12+. Kolejne uruchomienia z dostępną pamięcią pakietów mogą użyć `--offline`. Pełny zestaw obejmuje teraz rzeczywiste TLC: wymaga lokalnego JAR i Javy według [instrukcji E3.1](tla/README.md); brak narzędzia nie pomija testów.

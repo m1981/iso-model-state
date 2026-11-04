@@ -402,6 +402,17 @@ groups:
   - src/isomodel/tla_loop.py
   - src/isomodel/tla_projection.py
   - src/isomodel/tlc.py
+- id: py01-runtime
+  purpose: Lokalny prototyp Python do zatwierdzonej zmiany i przeglądu dwóch powiązań, z CLI i trwałym zapisem.
+  authority: implementation
+  status: maintained
+  basis: DEC-PRO-023 i kontrakt PY-01 w PLAN; rozszerzenie prototypu, nie nowa wersja process.yaml ani produkcyjna granica zaufania.
+  owner: A
+  files:
+  - src/isowork/__init__.py
+  - src/isowork/__main__.py
+  - src/isowork/core.py
+  - src/isowork/store.py
 - id: tests
   purpose: Bieżące testy, fixture i wyrocznie.
   authority: verification
@@ -433,6 +444,10 @@ groups:
   - tests/test_impact_translation.py
   - tests/test_loader.py
   - tests/test_model_contract.py
+  - tests/test_py01_rules.py
+  - tests/test_py01_store.py
+  - tests/test_py01_cli.py
+  - tests/test_py01_sensitivity.py
   - tests/test_question_probes.py
   - tests/test_questions.py
   - tests/test_reachability.py
