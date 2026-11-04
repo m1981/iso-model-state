@@ -402,6 +402,31 @@ groups:
   - src/isomodel/tla_loop.py
   - src/isomodel/tla_projection.py
   - src/isomodel/tlc.py
+- id: py02-brief
+  purpose: Zachowany materiał przygotowania próby; nie przekazywać wykonawcom ze względu na metadane obserwacji.
+  authority: operational
+  status: historical
+  basis: DEC-PRO-025; wykonawczo zastąpiony neutralnym TASK w osobnej przestrzeni, rejestr w PLAN.
+  owner: A
+  files:
+  - docs/preparations/py02/BRIEF.md
+- id: py02-bootstrap
+  purpose: Jednorazowy adapter rzeczywistych danych próby i testy wiązania źródeł oraz odmowy nadpisania.
+  authority: implementation
+  status: maintained
+  basis: DEC-PRO-025 i kontrakt PY-02 w PLAN; bez zmiany odebranego API PY-01.
+  owner: A
+  files:
+  - docs/preparations/py02/bootstrap.py
+  - docs/preparations/py02/test_bootstrap.py
+- id: py02-review
+  purpose: Niezależny przegląd dostawy produktu i spójności wskazówek procesu, z kontrolą jednej korekty dokumentów.
+  authority: evidence
+  status: snapshot
+  basis: PY-02, DEC-PRO-025/026; nie zastępuje odbioru użytkownika ani dowodów pełnego modelu.
+  owner: R
+  files:
+  - docs/preparations/py02/REVIEW.md
 - id: py01-runtime
   purpose: Lokalny prototyp Python do zatwierdzonej zmiany i przeglądu dwóch powiązań, z CLI i trwałym zapisem.
   authority: implementation
