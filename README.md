@@ -1,6 +1,6 @@
 # iso-model-state
 
-Projekt rozwija i sprawdza sposób współpracy operatora z agentem: zachowanie kontekstu, kontrolę zatwierdzeń i skutków zmian. [Przyjęta karta celu i zakresu](docs/KARTA-CELU-I-ZAKRESU.md) określa korzyści i pierwsze zastosowanie na jednym rzeczywistym projekcie. Podstawą techniczną jest model stanów produktów pracy według ISO/IEC 29110-5-1-2 (profil Basic), wraz z dowodami poprawności.
+Projekt rozwija i sprawdza sposób współpracy operatora z agentem: zachowanie kontekstu, kontrolę zatwierdzeń i skutków zmian. [Przyjęta karta celu i zakresu](docs/KARTA-CELU-I-ZAKRESU.md) określa korzyści i pierwsze zastosowanie na jednym rzeczywistym projekcie. Bieżącą podstawą dalszej dostawy jest [przyjęty profil PY-P1 i CLI-D1–D8](docs/PROPOZYCJA-KOREKTY-CELU-I-DOD.md), DEC-PRO-028. Model stanów według ISO/IEC 29110-5-1-2 (profil Basic) i dotychczasowe dowody zachowujemy jako odniesienie, z jawnymi granicami wyników.
 
 **Wejście do projektu:** [katalog dokumentów i artefaktów](docs/KATALOG.md) wskazuje przeznaczenie, moc i status plików. Bieżące zadanie i decyzje są w [STAN.md](docs/STAN.md); zakres i kolejność w [PLAN.md](PLAN.md).
 
@@ -8,7 +8,7 @@ Nową sesję z agentem zaczynaj treścią [PROMPT-STARTOWY.md](PROMPT-STARTOWY.m
 
 ## Źródła wiążące
 
-Jedna lista z opisem mocy i podstaw: [katalog — moc dokumentów](docs/KATALOG.md#moc-dokumentów). Katalog jest indeksem opisowym; sam wpis nie zatwierdza treści. Reguły procesu pochodzą z modelu i przyjętych decyzji, a nie z kodu, raportu czy diagramu.
+Jedna lista z opisem mocy i podstaw: [katalog — moc dokumentów](docs/KATALOG.md#moc-dokumentów). Katalog jest indeksem opisowym; sam wpis nie zatwierdza treści. Semantykę symulacji określa model i przyjęte decyzje; zakres przyszłego CLI określa profil PY-P1 z mapą różnic. Kod, raport i diagram nie ustanawiają samodzielnie reguł.
 
 ## Informacyjne (niewiążące)
 
@@ -24,13 +24,15 @@ To osobny, ograniczony prototyp: role w CLI są symulowane, bez produkcyjnego uw
 
 ## Uruchomienie sprawdzeń E2 i E3
 
+To odtwarzanie badań modelu referencyjnego. E3/E4 pozostały nieodebrane i od DEC-PRO-028 nie są bramkami PY-P1; poniższe instrukcje nie uruchamiają nowej kampanii.
+
 `uv run --locked pytest -q` instaluje zależności z `uv.lock` w lokalnym `.venv` i uruchamia testy. Wymagany Python 3.12+. Kolejne uruchomienia z dostępną pamięcią pakietów mogą użyć `--offline`. Pełny zestaw obejmuje teraz rzeczywiste TLC: wymaga lokalnego JAR i Javy według [instrukcji E3.1](tla/README.md); brak narzędzia nie pomija testów.
 
 Po korekcie DEC-PRO-006 usunięto wykazane wcześniej luki G3/G6: mutant G3 usuwa wszystkie wyjścia z `deferred`, a każde przejście ma adnotacje ISO, łącznie obejmujące 14 efektów PM/SI. Przyjęte uzasadnienie korekty zachowano w `model/proposals/e2-structure.yaml`; testy czytają model wiążący. Przyrost WIT1 dodaje wykonanie ścieżki, testy bramek i wybrane mutanty. Sam wynik testów nie jest odbiorem. E2 v0.7 odebrano przez DEC-PRO-012; aktualny stan etapów jest w `docs/STAN.md`.
 
 `src/isomodel/` wczytuje model i wykonuje przyjęte przejścia, w tym uwagi W03/W05. Korpus ma świadków 28/28 przejść; niezależne wyrocznie S1–S15 badają WIT i generowane sekwencje Hypothesis. Projekcja grafu G1/G3 nie dowodzi całej osiągalności ani braku zakleszczeń. Pełne dowody czasowe pozostają w E3.
 
-**Model v0.7 wdraża DEC-PRO-010.** Późna blokada zatrzymuje odbiór, T10 zachowuje budżet odrzuceń, pusty zakres respektuje globalne bramki, a wpływ zmiany spoza zakresu unieważnia gotowość. [Raport E2](docs/E2-RAPORT.md) zawiera odtwarzalne wyniki i granice badania; **E2 v0.7 odebrano przez DEC-PRO-012**. E3.1–E3.4 wykonane: [lokalne T03](docs/E3-01-RAPORT.md), [wielokrokowy wycinek T01–T03](docs/E3-02-RAPORT.md), [tworzenie i linie bazowe PLAN–REQ](docs/E3-03-RAPORT.md), [zgoda i wpływ zmiany](docs/E3-04-RAPORT.md). E3 jako etap pozostaje w toku. [Przyjęty pakiet zmian](model/proposals/e2-hardening.md).
+**Model v0.7 wdraża DEC-PRO-010.** Późna blokada zatrzymuje odbiór, T10 zachowuje budżet odrzuceń, pusty zakres respektuje globalne bramki, a wpływ zmiany spoza zakresu unieważnia gotowość. [Raport E2](docs/E2-RAPORT.md) zawiera odtwarzalne wyniki i granice badania; **E2 v0.7 odebrano przez DEC-PRO-012**. E3.1–E3.4 wykonane: [lokalne T03](docs/E3-01-RAPORT.md), [wielokrokowy wycinek T01–T03](docs/E3-02-RAPORT.md), [tworzenie i linie bazowe PLAN–REQ](docs/E3-03-RAPORT.md), [zgoda i wpływ zmiany](docs/E3-04-RAPORT.md). E3 zamknięto jako badanie nierozstrzygnięte, bez odbioru; jego dokończenie nie jest bieżącym zadaniem (DEC-PRO-028). [Przyjęty pakiet zmian](model/proposals/e2-hardening.md).
 
 `.venv/bin/python scripts/run_e2.py --output artifacts/e2` odtwarza raport i pełne dane. Kod wyjścia **0** oznacza powodzenie sprawdzeń, **1** niepowodzenie sprawdzeń, **2** błąd przygotowania raportu. Skrypt nie odczytuje decyzji odbioru; generowany status awaiting_acceptance nie zastępuje DEC-PRO-012 i bieżącego STAN.md. Testy diagnostyczne są zielone, gdy prawidłowo odtwarzają znaną lukę — nie są dowodem jej naprawy.
 

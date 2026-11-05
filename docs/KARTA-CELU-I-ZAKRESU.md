@@ -1,6 +1,6 @@
 # Karta celu i zakresu projektu iso-model-state
 
-Data przyjęcia: 2026-10-24. Status: **przyjęta — DEC-PRO-007**, odpowiedź użytkownika: „d1 tak”. Karta jest dokumentem zamiaru i określa cel użytkowy. Obowiązujące etapy E2–E5 i DoD pozostają w [PLAN.md](../PLAN.md).
+Data przyjęcia: 2026-10-24. Status: **przyjęta — DEC-PRO-007**, odpowiedź użytkownika: „d1 tak”. Karta jest dokumentem zamiaru i określa cel użytkowy. Aktualny kierunek techniczny, etapy A–E i odniesienie do CLI-D1–D8 wskazuje [PLAN.md](../PLAN.md), zgodnie z DEC-PRO-028 (2026-11-06). Cel użytkowy i kryteria korzyści poniżej pozostają bez zmiany.
 
 ## Cel użytkowy
 
@@ -28,7 +28,7 @@ Przećwiczymy trzy sytuacje:
 2. Odrzucenie propozycji lub niejednoznaczna odpowiedź: poprawa, kolejka pytań i rozstrzygnięcie bez domyślania się zgody.
 3. Zmiana zaakceptowanego elementu: ocena wpływu na zależności, wymagane zatwierdzenia i następne wydanie z zachowaniem wcześniejszego odbioru.
 
-`vcs-lite` jest wskazanym w obecnym planie projektem do odtworzenia historii. Dostęp do tej historii pozostaje do uzgodnienia. Proponowany pilotaż bieżącej pracy obejmie jeden uzgodniony przypadek; jego wybór i granice ustalimy przed rozpoczęciem.
+Historyczny plan wskazywał `vcs-lite` do odtworzenia historii; E4 zakończyło się ograniczeniami źródeł. Późniejsze próby P0–P4 i PY-02 mają własne wyniki i odbiory. Kolejną próbę K1–K3 określa przyjęty profil PY-P1; jej start, projekt i granice wymagają ustalenia przed wykonaniem.
 
 Poza pierwszym zastosowaniem są: zarządzanie wieloma zespołami, rozbudowany interfejs graficzny, certyfikacja lub pełny audyt zgodności z normą oraz przewidywanie czasu, kosztu i produktywności. Obecna symulacja bada dopuszczalne przebiegi procesu.
 
@@ -51,17 +51,19 @@ Poza pierwszym zastosowaniem są: zarządzanie wieloma zespołami, rozbudowany i
 | Narzędzie pomaga podjąć działanie | Operator potrafi na podstawie raportu ustalić, co wymaga poprawy, przeglądu lub decyzji |
 | Koszt procesu jest akceptowalny | W pilotażu mierzymy czas przygotowania decyzji i utrzymania zapisów oraz liczbę fałszywych alarmów; porównujemy z dotychczasową pracą. Dopuszczalny narzut ustalamy przed pilotażem |
 
-Powyższe kryteria uzupełniają ocenę korzyści. Obowiązujący DoD techniczny, w tym dowody w podanych granicach, pozostaje w PLAN.md.
+Powyższe kryteria określają ocenę korzyści. Techniczną bramką dalszej dostawy jest CLI-D1–D8 w profilu PY-P1 wskazanym przez PLAN.md (DEC-PRO-028); nie oznacza to wykazania wszystkich korzyści ani oszczędności czasu U.
 
 ## Jak kierować dalszymi pracami
 
 Każdy kolejny przyrost powinien wskazywać: **problem operatora → regułę procesu → sprawdzalny przypadek → dowód działania → koszt obsługi**. Pozwala to oceniać wartość pracy technicznej i utrzymywać zakres.
 
-| Obecny etap | Jego znaczenie dla celu użytkowego |
+Poniższa tabela zachowuje motywację historycznych E2–E5. Bieżąca realizacja celu przebiega przez kroki A–E profilu PY-P1; dawne E3/E4 nie są obowiązkowymi bramkami tego profilu.
+
+| Historyczny etap | Jego znaczenie dla celu użytkowego |
 |---|---|
 | E2 — wykonanie i testy modelu | Sprawdza, czy reguły poprawnie obsługują sytuacje, z którymi spotka się operator |
 | E3 — dowody w granicach instancji | Ogranicza ryzyko obejść i zakleszczeń niewidocznych w pojedynczych przykładach |
 | E4 — odtworzenie historii projektu | Sprawdza, czy model rozpoznaje znane problemy i poprawne przebiegi rzeczywistej pracy |
 | E5 — zastosowanie w szablonie | Dostarcza sposób użycia; proponowany ograniczony pilotaż pozwoli ocenić użyteczność i nakład pracy |
 
-Bieżący stan realizacji i następny krok są w [STAN.md](STAN.md). Przyjęcie karty nie oznacza osiągnięcia jej celów ani odbioru etapu. Ewentualna zmiana zakresu lub kolejności E2–E5 wymaga osobnej decyzji.
+Bieżący stan realizacji i następny krok są w [STAN.md](STAN.md). Przyjęcie karty nie oznacza osiągnięcia jej celów ani odbioru etapu. DEC-PRO-028 zmieniła kierunek techniczny; kolejne zmiany przyjętego zakresu lub kolejności nadal wymagają osobnej decyzji.

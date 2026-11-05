@@ -8,8 +8,8 @@ Katalog pomaga ustalić, gdzie jest potrzebna informacja, jaki ma status i czego
 |---|---|
 | Zrozumieć cel i granice | [Karta celu i zakresu](KARTA-CELU-I-ZAKRESU.md) |
 | Wznowić pracę, znaleźć decyzję lub sprawę otwartą | [STAN — bieżący punkt wznowienia](STAN.md) |
-| Sprawdzić etapy, DoD i powrót do E3 | [PLAN](../PLAN.md) |
-| Wykonać N1–N3 i sprawdzić postęp | [Plan pakietu](PRZYROST-MODEL-INFORMACJI.md), [rejestr](registers/n1-n3-changes.yaml) |
+| Sprawdzić bieżące etapy i DoD | [PLAN](../PLAN.md), [przyjęty profil PY-P1](PROPOZYCJA-KOREKTY-CELU-I-DOD.md) |
+| Sprawdzić dostawę i osobny status odbioru N1–N3 | [Plan pakietu](PRZYROST-MODEL-INFORMACJI.md), [rejestr](registers/n1-n3-changes.yaml) |
 | Rozstrzygnąć regułę współpracy lub eskalacji | [WSPOLPRACA](WSPOLPRACA.md) |
 | Sprawdzić reguły symulacji | [process.yaml](../model/process.yaml), [właściwości](WLASCIWOSCI.md), [interpretacje](INTERPRETACJE.md) |
 | Wypróbować lokalne narzędzie Python | [PY-01 — instrukcja i wynik](../PLAN.md#py-01--uruchomienie-i-wynik) |
@@ -19,6 +19,8 @@ Katalog pomaga ustalić, gdzie jest potrzebna informacja, jaki ma status i czego
 ## Moc dokumentów
 
 Źródła wiążące według DEC-PRO-015 obejmują: `docs/WSPOLPRACA.md`, `docs/KARTA-CELU-I-ZAKRESU.md`, `PLAN.md`, `model/process.yaml`, `docs/WLASCIWOSCI.md`, `docs/INTERPRETACJE.md`, `docs/STAN.md` wraz z decyzjami DEC-PRO. Kontrakt współpracy ma pierwszeństwo zgodnie z instrukcją startową. Sprzeczność modelu, właściwości i zaakceptowanej decyzji wymaga wyjaśnienia — nie wybieramy automatycznie najnowszego pliku.
+
+**DEC-PRO-028 przyjmuje profil PY-P1:** [cel, zakres, design i CLI-D1–D8](PROPOZYCJA-KOREKTY-CELU-I-DOD.md) wiążą dalszą dostawę w zakresie tej decyzji. Model v0.7 i WLASCIWOSCI zachowują moc dla referencyjnej symulacji; pełne E3/E4 nie są bramką profilu. Nowy kontrakt komend i implementacja jeszcze nie powstały. Historyczny program w PLAN oraz wcześniejsze polecenia nie uruchamiają automatycznie dawnych badań.
 
 **DEC-PRO-015 rozstrzyga CA-MI-01:** [PROMPT-STARTOWY](../PROMPT-STARTOWY.md) jest instrukcją operacyjną pochodną wobec źródeł wiążących. Nadal prowadzi rozpoczęcie sesji, ale nie może sam zmieniać reguł, zakresu ani odbiorów. [Przyjęte rozstrzygnięcie](preparations/n1/authority-proposal.md). Katalog opisuje istniejącą moc dokumentów; nie nadaje jej przez sam wpis.
 
@@ -39,9 +41,9 @@ Tabela jest widokiem `docs/registers/artifacts.yaml`. Pełne członkostwo grup j
 |---|---:|---|---|---|
 | [collaboration](../docs/WSPOLPRACA.md) | 1 | Kontrakt współpracy i eskalacji. | binding / maintained | Dokument kontraktu; pierwszeństwo określa PROMPT-STARTOWY. |
 | [intent](../docs/KARTA-CELU-I-ZAKRESU.md) | 1 | Cel użytkowy, granice i kryteria sukcesu. | binding / maintained | DEC-PRO-007 |
-| [plan](../PLAN.md) | 1 | Etapy, DoD i uzgodniona kolejność prac. | binding / maintained | DEC-PRO-001/011/014 |
-| [model](../model/process.yaml) | 1 | Obowiązujące reguły automatu, aktorzy i instancja badania. | binding / maintained | v0.7 / DEC-PRO-010 |
-| [properties](../docs/WLASCIWOSCI.md) | 1 | Właściwości, założenia i świadkowie do sprawdzenia. | binding / maintained | DEC-PRO-005–010 |
+| [plan](../PLAN.md) | 1 | Etapy, DoD i uzgodniona kolejność prac. | binding / maintained | DEC-PRO-028 dla bieżącego kierunku; wcześniejsze decyzje dla oznaczonej historii. |
+| [model](../model/process.yaml) | 1 | Wiążące reguły referencyjnego automatu v0.7, aktorzy i instancja badania; nie pełny kontrakt CLI. | binding / maintained | v0.7 / DEC-PRO-010 |
+| [properties](../docs/WLASCIWOSCI.md) | 1 | Właściwości, założenia, świadkowie i dawny DoD modelu referencyjnego; nie bramka PY-P1. | binding / maintained | DEC-PRO-005–010 |
 | [interpretations](../docs/INTERPRETACJE.md) | 1 | Rozstrzygnięcia interpretacyjne dla modelu. | binding / maintained | INT i przypisane decyzje DEC-PRO |
 | [state](../docs/STAN.md) | 1 | Bieżący punkt wznowienia, decyzje i oznaczona historia. | binding / maintained | Status sekcji jest istotny: historia nie stanowi aktualnego polecenia. |
 | [entry](../PROMPT-STARTOWY.md) | 1 | Kolejność wejścia do sesji i operacyjne wskazówki. | operational / maintained | DEC-PRO-015: instrukcja pochodna wobec źródeł wiążących; nie ustanawia nowych zasad. |
@@ -74,7 +76,7 @@ Tabela jest widokiem `docs/registers/artifacts.yaml`. Pełne członkostwo grup j
 | [runtime](../src/isomodel/__init__.py) | 18 | Bieżący wykonawca, parser, kontrola właściwości i translatory badań. | implementation / maintained | Kod nie ustanawia nowych reguł; zgodność badają testy i manifesty. |
 | [py02-brief](preparations/py02/BRIEF.md) | 1 | Historyczny materiał przygotowania, nie do przekazania wykonawcom. | operational / historical | DEC-PRO-025; zastąpiony neutralnym TASK, rejestr w PLAN. |
 | [py02-bootstrap](preparations/py02/bootstrap.py) | 2 | Jednorazowy adapter rzeczywistych danych i jego testy. | implementation / maintained | DEC-PRO-025; kontrakt PY-02 w PLAN, bez zmiany API. |
-| [direction-proposal](PROPOZYCJA-KOREKTY-CELU-I-DOD.md) | 1 | Korekta celu i DoD, mapa pełnego modelu, design strukturalny i czynnościowy. | informative / pending_decision | Propozycja po tagu py-02-complete; nie zmienia obowiązujących zobowiązań przed zgodą U. |
+| [direction-proposal](PROPOZYCJA-KOREKTY-CELU-I-DOD.md) | 1 | Przyjęty cel i DoD PY-P1, mapa modelu, design docelowy i kroki A–E. | scoped / maintained | DEC-PRO-028: przyjęty profil i krok A; B–E bez automatycznego startu. Nazwa pliku zachowana. |
 | [py02-report](PY-02-RAPORT.md) | 1 | Cel, teza, diagramy, wyniki i wnioski do dalszej pracy. | record / snapshot | DEC-PRO-027; synteza prowadzącego, bez zmiany planu lub uruchomienia nowego przyrostu. |
 | [py02-review](preparations/py02/REVIEW.md) | 1 | Niezależny przegląd produktu, dowodów i wskazówek procesu. | evidence / snapshot | DEC-PRO-025/026; brak blokera produktu, jeden nieblokujący fałszywy alarm, nie odbiór U. |
 | [py01-runtime](../src/isowork/core.py) | 4 | Lokalny prototyp zmiany, przeglądu wpływu i trwałego zapisu; CLI. | implementation / maintained | DEC-PRO-023, kontrakt i instrukcja w PLAN; osobno od modelu v0.7, bez produkcyjnego auth. |

@@ -2,7 +2,27 @@
 
 ## Cel
 
-Cel użytkowy przyjęty przez DEC-PRO-007 (2026-10-24, „d1 tak”): **opracować i sprawdzić na jednym rzeczywistym projekcie lekki sposób współpracy operatora z agentem, który zachowuje kontekst, pilnuje zatwierdzeń i pokazuje skutki zmian**. Zakres pierwszego zastosowania, rezultaty i kryteria korzyści określa [karta celu i zakresu](docs/KARTA-CELU-I-ZAKRESU.md). Przyjęcie karty zachowuje poniższy DoD oraz plan E2–E5.
+Cel użytkowy przyjęty przez DEC-PRO-007 (2026-10-24, „d1 tak”): **opracować i sprawdzić na jednym rzeczywistym projekcie lekki sposób współpracy operatora z agentem, który zachowuje kontekst, pilnuje zatwierdzeń i pokazuje skutki zmian**. Zakres pierwszego zastosowania, rezultaty i kryteria korzyści określa [karta celu i zakresu](docs/KARTA-CELU-I-ZAKRESU.md). Kierunek techniczny i kryteria dalszej dostawy zmienia DEC-PRO-028 poniżej; cel użytkowy pozostaje bez zmiany.
+
+## Bieżący cel techniczny i DoD — DEC-PRO-028, 2026-11-06
+
+Obowiązuje [przyjęty profil PY-P1](docs/PROPOZYCJA-KOREKTY-CELU-I-DOD.md): **lokalne narzędzie Python dla jednego operatora, współpracujących agentów i jednego repozytorium**, kontrolujące wersje materiałów, konkretne zgody, przegląd wpływu, wyniki sprawdzeń i niezmienny odbiór. Dokładne brzmienie celu (§2), zakres i wyłączenia (§3), design (§4–5) oraz **CLI-D1–D8 (§7)** mają jeden kanoniczny zapis w tym dokumencie. To kryteria przyszłej dostawy, nie deklaracja istniejących możliwości prototypu.
+
+E3/E4 zakończono jako badania z nierozstrzygniętymi/niespełnionymi zobowiązaniami; **nie są odebrane**, lecz ich dokończenie przestaje być bramką PY-P1. Dawny E5 nie jest automatycznym zleceniem. YAML v0.7, jego właściwości, implementacja `isomodel` i dowody pozostają odniesieniem. `isowork` rozwijamy według jawnego kontraktu profilu i mapy różnic, bez deklaracji pełnego ISO, pełnego grafu ani gwarancji ukończenia dowolnego projektu.
+
+| Kolejność | Wynik | Stan / granica zgody |
+|---|---|---|
+| A — podstawa | Spójny cel, CLI-D1–D8, status starych zobowiązań i punkt wznowienia | DEC-PRO-028: wdrożenie dokumentacyjne; kod bez zmiany. |
+| B — ergonomia | Prawidłowy next_action dla już zatwierdzonej naprawy, TDD i regresja | Następny do przygotowania konkretny zakres i limit; bez startu kodowania. |
+| C — materiał i wyniki | Jawny import/rejestr, aktualność dowodów, trwałość i eksport | Osobny kontrakt, limit i zgoda przed przyrostem. |
+| D — powiązania i wydania | Relacje, blokady, przegląd, niezmienny odbiór | Kontrakt i granice integracji przed kodem. |
+| E — sprawdzian | K1–K3, przekazanie i recenzja, raport CLI-D1–D8 | Osobna zgoda; do 180 min A/R, jedna runda korekt, 15 min rezerwy raportu. |
+
+Cel użytkowy DEC-PRO-007 pozostaje bez zmiany. N1–N3 zachowują osobny otwarty odbiór; nie wymuszają już powrotu do E3. Pełny zakres i warunki kroków: §8 przyjętego profilu. Właściciel następnego kroku: A, przygotowanie B. Bieżące decyzje i granice wykonania: [STAN](docs/STAN.md).
+
+## Historyczny cel techniczny i program E0–E5
+
+**Poniższe sekcje zachowują plany, kontrakty prób i wyniki z kolejnych dat. Dawne nakazy dokończenia E3/E4, kolejność E0–E5 i DoD 1–10 nie są bieżącą bramką PY-P1 (DEC-PRO-028).** Instrukcje odtworzenia i przyjęte wyniki poszczególnych dostaw pozostają ważne w ich zakresie; historyczny plan nie jest nowym poleceniem wykonania. Powrót do wcześniejszego celu: gałąź `trial/archive-change` na `e48ced0`; zamknięcie PY-02: tag `py-02-complete` na `0f185b2`. Nie trzeba cofać ani usuwać nowych commitów.
 
 Cel techniczny wspierający ten zamiar:
 
@@ -12,7 +32,7 @@ Zgoda: DEC-PRO-001, 2026-10-23, użytkownik: „d1 tak” na DoD 1–10 i stos n
 
 ## Bieżąca mapa prac i miejsca odbioru — 2026-10-29
 
-**Do decyzji, 2026-11-06:** [konkretna propozycja korekty celu, DoD i projektu PY-P1](docs/PROPOZYCJA-KOREKTY-CELU-I-DOD.md). PY-02 zamknięto i utrwalono tagiem `py-02-complete` na `0f185b2`. Nowa propozycja nie zmienia jeszcze celu, DoD ani statusów dawnych etapów; zgoda dotyczyłaby aktualizacji dokumentów, bez automatycznej implementacji.
+**Aktualizacja statusu, 2026-11-06:** korekta przyjęta jako DEC-PRO-028; bieżąca mapa jest powyżej. Dalsza tabela to historyczny stan poprzedniego programu. PY-02 zamknięto i utrwalono tagiem `py-02-complete` na `0f185b2`.
 
 **Aktualny kierunek 2026-11-04:** DEC-PRO-022 zamyka ewaluację Flowable po F0; F1 pominięte. Bieżąca dostawa: [PY-01](#proste-narzędzie-python--kierunek-i-następny-przyrost-py-01), jeden działający przypadek zmiany w lokalnym CLI. Realizacja PY-01 przyjęta przez DEC-PRO-023 i wykonana funkcjonalnie; DoD 5 ma jawne ograniczenie śladu TDD, zaakceptowane przy odbiorze przez U — DEC-PRO-024. Historyczne bramki poniżej pozostają nierozliczone.
 

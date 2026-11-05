@@ -1,6 +1,8 @@
-# Korekta celu technicznego i DoD po PY-02 — propozycja do decyzji
+# Cel techniczny i DoD po PY-02 — przyjęty profil PY-P1
 
-Data: **2026-11-06**. Status: **propozycja, nie obowiązujący kontrakt**. Punkt odniesienia: commit `0f185b2dd7415f1b5ca0e2a51d02b6a7d48147d4`, tag **`py-02-complete`**. Użytkownik zlecił przygotowanie korekty i projektu rozwiązania; nie zatwierdził jeszcze poniższych zmian przyjętych zobowiązań. Dokument nie uruchamia implementacji.
+Data: **2026-11-06**. Status: **przyjęty zakres — DEC-PRO-028**, cytat U: „D1 tak.”. Zatwierdzono cel techniczny, profil PY-P1, CLI-D1–D8 i aktualizację dokumentów (krok A). Ten plik jest kanonicznym zapisem przyjętego profilu; zachowuje dotychczasową nazwę, aby nie zrywać odnośników. Nie uruchamia kodowania B–D, kampanii E, wdrożenia ani nowych zależności.
+
+Punkt odniesienia: tag **`py-02-complete`** → `0f185b2dd7415f1b5ca0e2a51d02b6a7d48147d4`. Propozycja przed podpisem: `e48ced0` na zachowanej gałęzi `trial/archive-change`. Wdrożenie dokumentacyjne decyzji: `feature/py-p1-contract`. §9–10 zachowują listę wpływu i treść przedstawionej decyzji; określenia „proponowany” w uzasadnieniu opisują projekt docelowy, nie brak zgody ani istniejącą implementację.
 
 ## 1. Logika korekty
 
@@ -16,7 +18,7 @@ Proponowana zmiana dotyczy sposobu dochodzenia do celu i rodzaju deklarowanych g
 
 PY-02 wykazało użyteczność pakietu CLI + dziennik + adapter w jednym przypadku. Nie dowiodło zbędności pozostałych reguł ani równoważności `isowork` z YAML. E3 wykazało brak pełnego wyniku w przyjętych granicach, nie niemożliwość jakiegokolwiek pełniejszego dowodu. Dlatego proponujemy **zmianę zobowiązania**, a nie zmianę etykiety istniejących wyników.
 
-## 2. Nowe brzmienie celu technicznego — do przyjęcia
+## 2. Przyjęty cel techniczny
 
 > Dostarczyć lokalne narzędzie Python dla jednego operatora, współpracujących agentów i jednego repozytorium, które w jawnie określonym profilu rejestruje wersje materiałów, propozycje i decyzje, wskazuje wymagane przeglądy wpływu, wiąże wyniki sprawdzeń z materiałem oraz utrwala niezmienny odbiór wydania. Wykazać jego zachowanie testami reguł, sekwencji i niezależną próbą użycia, podając granice zaufania, pokrycia i postępu. Nie deklarować pełnej zgodności z ISO, dowodu całej przestrzeni stanów ani gwarancji ukończenia dowolnego projektu.
 
@@ -134,7 +136,7 @@ Każda mutacja przechodzi kontrolę kształtu wejścia, roli, ID ponowienia, ocz
 
 ## 6. Korekta dawnych DoD 1–10
 
-Tabela określa proponowane skutki decyzji; dotychczasowa treść w [WLASCIWOSCI](WLASCIWOSCI.md) pozostaje dziś wiążąca.
+Tabela określa skutki DEC-PRO-028. Treść w [WLASCIWOSCI](WLASCIWOSCI.md) pozostaje kontraktem modelu referencyjnego v0.7; jej pełne spełnienie nie jest bramką PY-P1.
 
 | Dawny punkt | Proponowana korekta dla dalszej dostawy |
 |---|---|
@@ -149,7 +151,7 @@ Tabela określa proponowane skutki decyzji; dotychczasowa treść w [WLASCIWOSCI
 | 9 — jedno YAML i wykrycie wskazanych historii | Kontrakt profilu + mapa do modelu + odtwarzalne przypadki z poprawnymi wyroczniami. Nie wymagać alarmów dla C01/C02, których podstawy nie potwierdzono; E4 nie staje się zaliczone. |
 | 10 — R i odbiór U | Zachować dla skończonej dostawy profilu. |
 
-## 7. Nowe kryteria odbioru profilu — propozycja CLI-D1–D8
+## 7. Przyjęte kryteria odbioru profilu — CLI-D1–D8
 
 1. **CLI-D1 — zakres i kontrakt:** wszystkie 28 przejść oraz rodziny G/S/L/F rozliczone w mapie; zamknięty zestaw komend, typów, pól, błędów, ról i granic źródeł. Każda deklarowana reguła ma ID, źródło/model lub jawną decyzję projektową oraz przypadki sprawdzające.
 2. **CLI-D2 — dane i trwałość:** niezmienne wersje/oceny/decyzje/odbiór przez interfejs; poprawne referencje i wersja schematu; restart zachowuje stan. Identyczny retry nie powiela skutku, konflikt i awaria transakcji nie pozostawiają częściowych zapisów. Materiał i dowody można wyeksportować i odtworzyć bez ręcznego SQL oraz nieudokumentowanych ścieżek /tmp.
@@ -164,7 +166,7 @@ Tabela określa proponowane skutki decyzji; dotychczasowa treść w [WLASCIWOSCI
 
 ## 8. Realizacja etapami i granica zakończenia
 
-| Krok po ewentualnej zgodzie | Wynik | Bramka |
+| Krok po DEC-PRO-028 | Wynik | Bramka |
 |---|---|---|
 | A. Uzgodnienie podstawy | Aktualizacja celu/DoD i statusu dawnych zobowiązań, mapa zakresu; jeden spójny punkt wznowienia. | Zgoda U na ten dokument; brak implementacji w samym kroku A. |
 | B. Mały przyrost ergonomii | Poprawka znanego next_action z PY-02, własny RED/GREEN i regresja komunikatów. | Osobny konkretny zakres i limit przed kodem; nie uruchamia całego PY-P1. |
@@ -176,9 +178,9 @@ DoD określa skończony zakres, ale nie gwarantuje, że każda implementacja go 
 
 ## 9. Dokładny wpływ decyzji i lista kontrolna zmiany
 
-**Dziś:** powstała propozycja i odnośniki. Kod, YAML, treść dotychczasowego DoD i status E3/E4 bez zmiany. Propozycja została sprawdzona redakcyjnie/strukturalnie przez autora, nie stanowi nowego niezależnego dowodu ani recenzji implementacji.
+**Stan przygotowania przed DEC-PRO-028 (historyczny):** powstała propozycja i odnośniki. Kod, YAML, treść dotychczasowego DoD i status E3/E4 bez zmiany. Propozycja została sprawdzona redakcyjnie/strukturalnie przez autora, nie stanowi nowego niezależnego dowodu ani recenzji implementacji.
 
-**Po D1: tak:**
+**Zakres wdrożenia przyjęty przez D1: tak / DEC-PRO-028:**
 
 - `PLAN.md`: zastąpić bieżący cel techniczny i bramkę dalszej dostawy kryteriami CLI-D1–D8; historyczne E0–E5 i wyniki zachować z czytelnym statusem starego programu.
 - `docs/WLASCIWOSCI.md`: zachować definicje G/S/L/F i dawny DoD jako kontrakt modelu v0.7; oznaczyć, że pełne spełnienie tego kontraktu nie jest już warunkiem odbioru PY-P1. Nie zmieniać formuł ani dopisywać PASS.
@@ -190,7 +192,7 @@ DoD określa skończony zakres, ale nie gwarantuje, że każda implementacja go 
 
 Podstawa przeglądu autora: [karta celu](KARTA-CELU-I-ZAKRESU.md), [PLAN](../PLAN.md), pełny DoD/G/S/L/F w [WLASCIWOSCI](WLASCIWOSCI.md), wszystkie 28 przejść i dwa efekty końcowe [modelu](../model/process.yaml), [E3](E3-05-RAPORT.md), [E4](E4-RAPORT.md), [PY-02](PY-02-RAPORT.md) i [jego recenzja](preparations/py02/REVIEW.md). E3/E4 nie zostały zaliczone; przyjęcie nowej podstawy nie fałszuje ich wyników. Nie ustalano nowej interpretacji konkretnych zapisów normy bez analizy odpowiednich źródeł.
 
-## 10. Decyzja gotowa do podpisu
+## 10. Treść przyjętej decyzji
 
 **D1. Przyjąć powyższy cel techniczny, zakres PY-P1 i CLI-D1–D8 jako nową podstawę dalszej pracy oraz zaktualizować wskazane dokumenty zamiaru; wycofać pełne E3/E4 z obowiązkowych bramek tego zakresu, zachowując ich wyniki i ograniczenia.** Zgoda obejmuje krok A i kierunek projektu; nie uruchamia kodowania B–D, kampanii E, wdrożenia ani nowych zależności.
 
@@ -198,4 +200,4 @@ Dlaczego: zachowuje cel użytkowy i kontrolę ryzyk, a odbiór narzędzia wiąż
 
 Decyzja agenta do podważenia, **DIR-DA01, 2026-11-06:** przygotować jedną propozycję łączącą korektę celu, rozliczenie pełnego modelu, architekturę i nowe DoD, aby użytkownik zatwierdzał spójną podstawę zamiast serii oderwanych wyjątków. Status propozycji zachowany do rzeczywistej decyzji U.
 
-Kontrola dokumentacyjna autora: 28/28 ID przejść obecnych w mapie; 11 lokalnych odnośników z istniejącymi celami; dwa bloki Mermaid (bez renderowania w tej turze); katalog 647/647 bez błędów, osiem autosprawdzeń, `git diff --check` poprawny. YAML, pełny dotychczasowy DoD, karta celu i runtime są bajtowo zgodne z tagiem `py-02-complete`. Nie uruchamiano nowych testów produktu ani kampanii formalnej.
+Historyczna kontrola propozycji przed podpisem (e48ced0): 28/28 ID przejść obecnych w mapie; 11 lokalnych odnośników z istniejącymi celami; dwa bloki Mermaid (bez renderowania w tej turze); katalog 647/647 bez błędów, osiem autosprawdzeń, `git diff --check` poprawny. YAML, pełny dotychczasowy DoD, karta celu i runtime są bajtowo zgodne z tagiem `py-02-complete`. Nie uruchamiano nowych testów produktu ani kampanii formalnej.
