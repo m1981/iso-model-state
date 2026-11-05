@@ -419,6 +419,14 @@ groups:
   files:
   - docs/preparations/py02/bootstrap.py
   - docs/preparations/py02/test_bootstrap.py
+- id: direction-proposal
+  purpose: Gotowa propozycja korekty celu technicznego, DoD i projektu profilu CLI po zamknięciu PY-02.
+  authority: informative
+  status: pending_decision
+  basis: Polecenie U z 2026-11-06; do zatwierdzenia przez U, bez zmiany obecnego DoD ani uruchamiania implementacji.
+  owner: A
+  files:
+  - docs/PROPOZYCJA-KOREKTY-CELU-I-DOD.md
 - id: py02-report
   purpose: Synteza celu, tezy, konstrukcji i wyników odebranej próby oraz rekomendacje dalszej pracy.
   authority: record

@@ -12,6 +12,8 @@ Zgoda: DEC-PRO-001, 2026-10-23, użytkownik: „d1 tak” na DoD 1–10 i stos n
 
 ## Bieżąca mapa prac i miejsca odbioru — 2026-10-29
 
+**Do decyzji, 2026-11-06:** [konkretna propozycja korekty celu, DoD i projektu PY-P1](docs/PROPOZYCJA-KOREKTY-CELU-I-DOD.md). PY-02 zamknięto i utrwalono tagiem `py-02-complete` na `0f185b2`. Nowa propozycja nie zmienia jeszcze celu, DoD ani statusów dawnych etapów; zgoda dotyczyłaby aktualizacji dokumentów, bez automatycznej implementacji.
+
 **Aktualny kierunek 2026-11-04:** DEC-PRO-022 zamyka ewaluację Flowable po F0; F1 pominięte. Bieżąca dostawa: [PY-01](#proste-narzędzie-python--kierunek-i-następny-przyrost-py-01), jeden działający przypadek zmiany w lokalnym CLI. Realizacja PY-01 przyjęta przez DEC-PRO-023 i wykonana funkcjonalnie; DoD 5 ma jawne ograniczenie śladu TDD, zaakceptowane przy odbiorze przez U — DEC-PRO-024. Historyczne bramki poniżej pozostają nierozliczone.
 
 Ta mapa porządkuje istniejące zobowiązania, nie dodaje etapu ani nie nadaje statusu odbioru. DEC-PRO-016 zamknęła izolowaną próbę praktyczną vcs_lite z wynikiem technicznym dodatnim w dopasowanym zakresie i procesowym częściowym. Aktualizacja 2026-10-30: kampania E3-LIMIT-01 zakończyła się wynikiem nierozstrzygniętym; E3 pozostaje nieodebrane, bez automatycznej kontynuacji. Zachowujemy pozostałe zobowiązania E3–E5 i otwarty odbiór N1–N3. Szczegółowy punkt wznowienia: [STAN](docs/STAN.md).
