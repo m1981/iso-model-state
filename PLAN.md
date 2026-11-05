@@ -293,7 +293,7 @@ PYTHONPATH=src .venv/bin/python -m isowork --db artifacts/py01-demo-djeew2l3/wor
 
 ## PY-02 — przygotowana próba nowego widoku startowego (2026-11-04–05)
 
-**Status bieżący: wykonane, czeka na odbiór — DEC-PRO-025/026, 2026-11-05.** U zatwierdził zakres i zażądał nieujawniania materiałów obserwacji subagentom. Przygotowanie i decyzja poniżej zachowują kontekst wcześniejszej propozycji. Oryginalny [BRIEF](docs/preparations/py02/BRIEF.md) pozostaje materiałem przygotowania i **nie jest przekazywany wykonawcom**; neutralny TASK w osobnej kopii zastępuje go wykonawczo. Aktualne ścieżki i przebieg: rejestr wykonania poniżej.
+**Status bieżący: odebrane i zamknięte — DEC-PRO-027, 2026-11-05.** U zatwierdził zakres i zażądał nieujawniania materiałów obserwacji subagentom. Przygotowanie i decyzja poniżej zachowują kontekst wcześniejszej propozycji. Oryginalny [BRIEF](docs/preparations/py02/BRIEF.md) pozostaje materiałem przygotowania i **nie jest przekazywany wykonawcom**; neutralny TASK w osobnej kopii zastępuje go wykonawczo. Aktualne ścieżki i przebieg: rejestr wykonania poniżej.
 
 ### Zakres i materiał
 
@@ -398,7 +398,9 @@ A2 `default_view_implementation` uruchomiony **23:26:08 UTC**, `fork_turns=none`
 
 ### PY-02 — wynik do odbioru (2026-11-05)
 
-**Werdykt prowadzącego według reguły ustalonej przed próbą: użyteczne w sprawdzonym zakresie — pakiet CLI + dziennik + adapter.** To pojedynczy przypadek bez grupy kontrolnej, nie dowód wzrostu produktywności, pełnej zgodności ISO ani samowystarczalności CLI. Odbiór użytkownika jeszcze nie nastąpił.
+[Zapis celu, tezy, konstrukcji i wniosków z diagramami](docs/PY-02-RAPORT.md) — synteza prowadzącego z 2026-11-06; nie zmienia poniższych kryteriów, wyniku ani zakresu kolejnych prac.
+
+**Werdykt prowadzącego według reguły ustalonej przed próbą: użyteczne w sprawdzonym zakresie — pakiet CLI + dziennik + adapter.** To pojedynczy przypadek bez grupy kontrolnej, nie dowód wzrostu produktywności, pełnej zgodności ISO ani samowystarczalności CLI. Użytkownik przyjął wynik odpowiedzią „D1 tak” — **DEC-PRO-027, 2026-11-05**. PY-02 zamknięte z powyższymi ograniczeniami.
 
 | Kryterium | Wynik i granice |
 |---|---|
@@ -418,7 +420,7 @@ A2 `default_view_implementation` uruchomiony **23:26:08 UTC**, `fork_turns=none`
 
 **Praktyczne wnioski:** korzyść wykazana to zachowanie zatwierdzeń i ciągłości pracy oraz jawne rozliczenie różnego wpływu na dwa testy. Największa luka użytkowa CLI: nie przyjmuje nowych wyników wykonania ani pełnego grafu wpływu; wymaga adaptera, dziennika i ręcznego transportu decyzji. Błędny next_action może zwiększać biurokrację, mimo że reguły zapisu działają poprawnie. Nie przenosimy kosztownej oprawy tej próby na każdą jednowierszową zmianę produktu. Ewentualny następny przyrost powinien usuwać konkretny wykazany koszt, z osobnym zakresem; nie uruchamiamy go automatycznie.
 
-**Sprawy otwarte:** U — odbiór PY-02 z jawnymi ograniczeniami; A — po odpowiedzi zapisać rozstrzygnięcie i zamknąć próbę. A — zachować jeden znany fałszywy alarm oraz braki importu/wyników jako ograniczenia do ewentualnej przyszłej decyzji, bez teraz przydzielonej implementacji. Ręczna ocena UI/pełny restart OS nie należą do zaliczonych dowodów i nie blokują uzgodnionego zakresu tej próby; wdrożenie do oryginalnego produktu wymaga osobnego polecenia. E3/E4 pozostają nieodebrane, bez automatycznej kontynuacji.
+**Zamknięcie / DEC-PRO-027:** U przyjął PY-02 z jawnymi ograniczeniami, odbiór zapisano w STAN. Nie pozostaje zadanie wykonawcze tej próby. A — zachować jeden znany fałszywy alarm oraz braki importu/wyników jako ograniczenia do ewentualnej przyszłej decyzji, bez teraz przydzielonej implementacji. Ręczna ocena UI/pełny restart OS nie należą do zaliczonych dowodów i nie blokują uzgodnionego zakresu tej próby; wdrożenie do oryginalnego produktu wymaga osobnego polecenia. E3/E4 pozostają nieodebrane, bez automatycznej kontynuacji.
 
 ## Propozycja sprawdzenia Flowable — FLOW-FIT-01
 

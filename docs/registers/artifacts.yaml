@@ -419,6 +419,14 @@ groups:
   files:
   - docs/preparations/py02/bootstrap.py
   - docs/preparations/py02/test_bootstrap.py
+- id: py02-report
+  purpose: Synteza celu, tezy, konstrukcji i wyników odebranej próby oraz rekomendacje dalszej pracy.
+  authority: record
+  status: snapshot
+  basis: DEC-PRO-027, PLAN/PY-02 i niezależny REVIEW; rekomendacje nie są zatwierdzonym zakresem kolejnego przyrostu.
+  owner: A
+  files:
+  - docs/PY-02-RAPORT.md
 - id: py02-review
   purpose: Niezależny przegląd dostawy produktu i spójności wskazówek procesu, z kontrolą jednej korekty dokumentów.
   authority: evidence
