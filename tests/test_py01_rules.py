@@ -177,3 +177,72 @@ def test_digest_binds_target_version_and_content(state):
     state = change(state)
     digests.append(propose(state, 'R', 'Nowa treść.', 'cp2')['proposals']['cp2']['digest'])
     assert len(set(digests)) == 4
+
+
+@pytest.mark.parametrize('resolution,verb', [(None, 'decide'), ('approved', 'apply')])
+def test_invalid_link_points_to_existing_proposal_without_duplicate_consent(state, resolution, verb):
+    from isowork.core import build_view
+    state = assess(change(state), 'TB', 'invalid')
+    state = propose(state, 'TB', 'Sprawdź aktywne rekordy.', 'repair')
+    if resolution:
+        state = decide(state, 'repair', resolution)
+    before = deepcopy(state)
+    view = build_view(state)
+    link = view['links'][1]
+    assert link['owner'] == 'U'
+    assert 'repair' in link['next_action'] and verb in link['next_action']
+    assert 'Zaproponuj' not in link['next_action']
+    assert link['verdict'] == 'invalid' and view['review_complete'] is False
+    assert state == before and view['check_runs'] == before['check_runs']
+
+
+@pytest.mark.parametrize('kind', ['rejected', 'stale', 'applied', 'other_artifact'])
+def test_invalid_link_does_not_reuse_ineligible_proposal(state, kind):
+    from isowork.core import build_view
+    state = change(state)
+    target = 'TA' if kind == 'other_artifact' else 'TB'
+    state = decide(propose(state, target, 'Pierwsza treść.', 'ineligible'), 'ineligible',
+                   'rejected' if kind == 'rejected' else 'approved')
+    if kind == 'applied':
+        state = apply(state, 'ineligible')
+    if kind == 'stale':
+        state = change(state, 'TB', 'Nowsza treść.', 'newer')
+    state = assess(state, 'TB', 'invalid')
+    link = build_view(state)['links'][1]
+    assert link['owner'] == 'A' and 'Zaproponuj' in link['next_action']
+    assert 'ineligible' not in link['next_action']
+    assert 'apply' not in link['next_action']
+
+
+@pytest.mark.parametrize('resolutions', [(None, None), ('approved', 'approved'), ('approved', None)])
+def test_multiple_current_proposals_require_choice_not_automatic_selection(state, resolutions):
+    from isowork.core import build_view
+    state = assess(change(state), 'TB', 'invalid')
+    for pid, resolution in zip(('repair-a', 'repair-b'), resolutions):
+        state = propose(state, 'TB', 'Treść ' + pid, pid)
+        if resolution:
+            state = decide(state, pid, resolution)
+    before = deepcopy(state)
+    link = build_view(state)['links'][1]
+    assert link['owner'] == 'U' and 'Wybierz' in link['next_action']
+    for pid, resolution in zip(('repair-a', 'repair-b'), resolutions):
+        assert f'{pid} ({resolution or "pending"})' in link['next_action']
+    assert state == before and link['verdict'] == 'invalid'
+    state['proposals'] = dict(reversed(list(state['proposals'].items())))
+    assert build_view(state)['links'][1] == link
+
+
+def test_guidance_returns_to_review_after_apply_then_finishes_after_assessment(state):
+    from isowork.core import build_view
+    state = assess(change(state), 'TA', 'valid')
+    state = assess(state, 'TB', 'invalid')
+    state = decide(propose(state, 'TB', 'Sprawdź aktywne rekordy.', 'repair'), 'repair')
+    state = apply(state, 'repair')
+    link = build_view(state)['links'][1]
+    assert link['verdict'] == 'suspect' and link['owner'] == 'A/R'
+    assert 'Oceń' in link['next_action'] and 'apply' not in link['next_action']
+    state = assess(state, 'TB', 'valid')
+    view = build_view(state)
+    assert view['links'][1]['owner'] is None
+    assert view['links'][1]['next_action'] == 'Brak działania dla tego powiązania.'
+    assert view['review_complete'] is True

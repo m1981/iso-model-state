@@ -24,7 +24,7 @@ MESSAGES = {
     'stale_assessment': ('Ocena dotyczy nieaktualnej pary wersji.', 'Odczytaj aktualne wersje testu i wymagania; wykonaj nowy przegląd.'),
     'stale_revision': ('Stan zmienił się od ostatniego odczytu.', 'Odczytaj status, sprawdź zmianę i przygotuj aktualne polecenie.'),
     'command_conflict': ('ID polecenia użyto dla innej treści lub tożsamości.', 'Odtwórz dokładną pierwotną komendę albo użyj nowego ID dla nowej operacji.'),
-    'repair_required': ('Ta para wersji ma ocenę invalid.', 'Zaproponuj rzeczywistą poprawkę; po zgodzie i zmianie oceń nową parę.'),
+    'repair_required': ('Ta para wersji ma ocenę invalid.', 'Odczytaj status i sprawdź istniejące propozycje oraz ich następny krok; po rzeczywistej zmianie oceń nową parę.'),
     'assessment_exists': ('Ta para wersji ma już niezmienną ocenę.', 'Odczytaj status; retry wykonaj z oryginalnym ID polecenia.'),
     'no_change': ('Proponowana treść jest identyczna z bieżącą.', 'Przygotuj rzeczywistą zmianę; sam numer wersji nie stanowi naprawy.'),
 }

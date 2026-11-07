@@ -165,3 +165,63 @@ def test_corrupt_receipt_is_reported_without_mutation(tmp_path, broken_receipt):
     assert result.returncode == 2
     assert json.loads(result.stdout)['code'] == 'store_error'
     assert 'Traceback' not in result.stderr and path.read_bytes() == before
+
+
+def test_existing_repair_guidance_survives_restart_and_respects_gates(tmp_path):
+    path = tmp_path / 'guidance.db'
+    ok(path, 'init-demo', actor='U')
+    change(path)
+    cmd(path, 'assess', 'bad-tb', '--test', 'TB', '--test-version', '1',
+        '--requirement-version', '2', '--verdict', 'invalid', '--reason', 'Wymaga poprawki.')
+    result = cmd(path, 'propose', 'repair', '--proposal-id', 'repair', '--artifact', 'TB',
+                 '--base-version', '1', '--content', 'Sprawdź aktywne rekordy.')
+    digest = result['result']['digest']
+    pending = view(path)
+    assert pending['links'][1]['owner'] == 'U'
+    assert 'repair' in pending['links'][1]['next_action']
+    assert 'decide' in pending['links'][1]['next_action']
+    result = cli(path, 'apply', '--command-id', 'no-consent', '--expected-revision',
+                 str(pending['revision']), '--proposal-id', 'repair', '--digest', digest, actor='U')
+    assert json.loads(result.stdout)['code'] == 'missing_approval'
+    assert view(path) == pending
+    cmd(path, 'decide', 'consent', '--proposal-id', 'repair', '--digest', digest,
+        '--resolution', 'approved', '--reason', 'Zgoda na tę treść.', actor='U')
+    approved = view(path)
+    link = approved['links'][1]
+    assert link['owner'] == 'U' and 'apply' in link['next_action']
+    assert 'repair' in link['next_action'] and link['verdict'] == 'invalid'
+    assert link['next_action'] in cli(path, 'status', machine=False).stdout
+    # Odmowa próby nadpisania oceny nie kieruje do zbędnej propozycji.
+    args = ['assess', '--command-id', 'overwrite', '--expected-revision', str(approved['revision']),
+            '--test', 'TB', '--test-version', '1', '--requirement-version', '2',
+            '--verdict', 'valid', '--reason', 'Próba pominięcia naprawy.']
+    refusal = json.loads(cli(path, *args).stdout)
+    assert refusal['code'] == 'repair_required' and 'status' in refusal['next_action']
+    assert 'Zaproponuj' not in refusal['next_action']
+    assert refusal['next_action'] in cli(path, *args, machine=False).stderr
+    result = cli(path, 'apply', '--command-id', 'wrong-role', '--expected-revision',
+                 str(approved['revision']), '--proposal-id', 'repair', '--digest', digest)
+    assert json.loads(result.stdout)['code'] == 'forbidden'
+    assert view(path) == approved
+    cmd(path, 'apply', 'apply-repair', '--proposal-id', 'repair', '--digest', digest, actor='U')
+    assert view(path)['links'][1]['verdict'] == 'suspect'
+    cmd(path, 'assess', 'fixed', '--test', 'TB', '--test-version', '2',
+        '--requirement-version', '2', '--verdict', 'valid', '--reason', 'Naprawa sprawdzona.')
+    final = view(path)
+    assert final['links'][1]['owner'] is None
+    assert len(final['proposals']) == 2
+    assert final['check_runs'] == pending['check_runs']
+
+
+def test_repair_required_redirects_to_current_status(tmp_path):
+    path = tmp_path / 'repair-required.db'
+    ok(path, 'init-demo', actor='U')
+    change(path)
+    cmd(path, 'assess', 'invalid', '--test', 'TB', '--test-version', '1',
+        '--requirement-version', '2', '--verdict', 'invalid', '--reason', 'Wymaga naprawy.')
+    result = cli(path, 'assess', '--command-id', 'retry-review', '--expected-revision',
+                 str(view(path)['revision']), '--test', 'TB', '--test-version', '1',
+                 '--requirement-version', '2', '--verdict', 'valid', '--reason', 'Próba.')
+    error = json.loads(result.stdout)
+    assert error['code'] == 'repair_required'
+    assert 'status' in error['next_action'] and 'Zaproponuj' not in error['next_action']

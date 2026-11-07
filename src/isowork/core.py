@@ -150,19 +150,26 @@ def demo_state():
     }
 
 
+def repair_guidance(test, proposals):
+    """Wskazówka nie ocenia, czy treść propozycji rzeczywiście naprawia test."""
+    candidates = sorted((p for p in proposals if p['artifact'] == test
+                         and p['status'] in ('pending', 'approved')), key=lambda p: p['id'])
+    if not candidates:
+        return 'A', 'Zaproponuj poprawkę; po zgodzie i zmianie wykonaj nowy przegląd.'
+    if len(candidates) > 1:
+        choices = ', '.join(f"{p['id']} ({p['status']})" for p in candidates)
+        return 'U', (f'Wybierz właściwą propozycję dotyczącą testu: {choices}. '
+                     'Dla pending podejmij decyzję (decide); zatwierdzoną można zastosować (apply). '
+                     'Po zmianie wymagany jest nowy przegląd.')
+    proposal = candidates[0]
+    if proposal['status'] == 'pending':
+        action = f"Sprawdź treść istniejącej propozycji {proposal['id']} i podejmij decyzję (decide)."
+    else:
+        action = f"Zastosuj zatwierdzoną propozycję {proposal['id']} (apply)."
+    return 'U', action + ' Po zmianie wymagany jest nowy przegląd; sama propozycja nie dowodzi naprawy.'
+
+
 def build_view(state):
-    links = []
-    for test in ('TA', 'TB'):
-        tv, rv = state['artifacts'][test]['current'], state['artifacts']['R']['current']
-        found = [a for a in state['assessments'] if a['test'] == test
-                 and a['test_version'] == tv and a['requirement_version'] == rv]
-        verdict = found[-1]['verdict'] if found else 'suspect'
-        links.append(dict(test=test, test_version=tv, requirement_version=rv, verdict=verdict,
-                          reason=found[-1]['reason'] if found else 'Brak oceny bieżącej pary wersji.',
-                          owner='A/R' if verdict == 'suspect' else ('A' if verdict == 'invalid' else None),
-                          next_action={'suspect': 'Oceń aktualność powiązania i podaj uzasadnienie.',
-                                       'invalid': 'Zaproponuj poprawkę; po zgodzie i zmianie wykonaj nowy przegląd.',
-                                       'valid': 'Brak działania dla tego powiązania.'}[verdict]))
     proposals = []
     for ident, proposal in state['proposals'].items():
         decision = proposal['decision']
@@ -178,6 +185,21 @@ def build_view(state):
         else:
             stage, owner, action = 'pending', 'U', 'Sprawdź treść i podejmij decyzję approved/rejected.'
         proposals.append(dict(id=ident, **deepcopy(proposal), status=stage, owner=owner, next_action=action))
+    links = []
+    for test in ('TA', 'TB'):
+        tv, rv = state['artifacts'][test]['current'], state['artifacts']['R']['current']
+        found = [a for a in state['assessments'] if a['test'] == test
+                 and a['test_version'] == tv and a['requirement_version'] == rv]
+        verdict = found[-1]['verdict'] if found else 'suspect'
+        owner = 'A/R' if verdict == 'suspect' else ('A' if verdict == 'invalid' else None)
+        action = {'suspect': 'Oceń aktualność powiązania i podaj uzasadnienie.',
+                  'invalid': 'Zaproponuj poprawkę; po zgodzie i zmianie wykonaj nowy przegląd.',
+                  'valid': 'Brak działania dla tego powiązania.'}[verdict]
+        if verdict == 'invalid':
+            owner, action = repair_guidance(test, proposals)
+        links.append(dict(test=test, test_version=tv, requirement_version=rv, verdict=verdict,
+                          reason=found[-1]['reason'] if found else 'Brak oceny bieżącej pary wersji.',
+                          owner=owner, next_action=action))
     return dict(revision=state['revision'], artifacts=deepcopy(state['artifacts']),
                 links=links, proposals=proposals, check_runs=deepcopy(state['check_runs']),
                 review_complete=all(link['verdict'] == 'valid' for link in links),

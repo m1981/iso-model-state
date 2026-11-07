@@ -13,12 +13,34 @@ E3/E4 zakończono jako badania z nierozstrzygniętymi/niespełnionymi zobowiąza
 | Kolejność | Wynik | Stan / granica zgody |
 |---|---|---|
 | A — podstawa | Spójny cel, CLI-D1–D8, status starych zobowiązań i punkt wznowienia | DEC-PRO-028: wdrożenie dokumentacyjne; kod bez zmiany. |
-| B — ergonomia | Prawidłowy next_action dla już zatwierdzonej naprawy, TDD i regresja | Następny do przygotowania konkretny zakres i limit; bez startu kodowania. |
+| B — ergonomia | Prawidłowy next_action dla już zatwierdzonej naprawy, TDD i regresja | Wykonane technicznie 2026-11-07, DEC-PRO-029; wynik i granice w PY-P1-B poniżej. |
 | C — materiał i wyniki | Jawny import/rejestr, aktualność dowodów, trwałość i eksport | Osobny kontrakt, limit i zgoda przed przyrostem. |
 | D — powiązania i wydania | Relacje, blokady, przegląd, niezmienny odbiór | Kontrakt i granice integracji przed kodem. |
 | E — sprawdzian | K1–K3, przekazanie i recenzja, raport CLI-D1–D8 | Osobna zgoda; do 180 min A/R, jedna runda korekt, 15 min rezerwy raportu. |
 
-Cel użytkowy DEC-PRO-007 pozostaje bez zmiany. N1–N3 zachowują osobny otwarty odbiór; nie wymuszają już powrotu do E3. Pełny zakres i warunki kroków: §8 przyjętego profilu. Właściciel następnego kroku: A, przygotowanie B. Bieżące decyzje i granice wykonania: [STAN](docs/STAN.md).
+Cel użytkowy DEC-PRO-007 pozostaje bez zmiany. N1–N3 zachowują osobny otwarty odbiór; nie wymuszają już powrotu do E3. Pełny zakres i warunki kroków: §8 przyjętego profilu. Właściciel następnego kroku: A, przygotowanie kontraktu i limitu C bez rozpoczęcia implementacji. Bieżące decyzje i granice wykonania: [STAN](docs/STAN.md).
+
+## PY-P1-B — korekta next_action, 2026-11-07
+
+**Polecenie U:** „wykonaj next_action” — DEC-PRO-029, wykonanie małego kroku B po objaśnieniu celu. Limit wykonania: 60 min pracy prowadzącego, jedna runda korekty; przy przekroczeniu raport nieukończenia. Bez nowych zależności, migracji bazy, zmian autoryzacji, importera lub wydań. Zakres dotyczy wskazówek, nie semantycznej oceny treści naprawy. Źródła: CLI-D3, ustalenie PY-02 revision 7 w REVIEW oraz istniejące reguły propose/decide/apply/assess.
+
+**Kontrakt i DoD przed kodem:**
+
+- B1: `invalid` przy jednej niezastosowanej, aktualnej propozycji zmiany tego testu wskazuje U i ID propozycji: `pending` → decyzja, `approved` → zastosowanie. Nie żąda nowej propozycji ani ponownej zgody. Powiązanie pozostaje `invalid` do zmiany i nowego przeglądu.
+- B2: propozycje odrzucone, nieaktualne, zastosowane lub dotyczące innego elementu nie są wskazywane jako bieżąca naprawa. Kilka aktualnych propozycji oznacza jawny wybór U ze wskazaniem ID i statusów; narzędzie nie wybiera zwycięzcy. Nie rozpoznaje znaczenia tekstu — istniejąca propozycja dotycząca testu nie jest dowodem, że go naprawia.
+- B3: po zastosowaniu wraca obowiązek oceny nowej pary wersji (`suspect`), po ocenie `valid` brak działania. Odczyt nie zmienia danych, wyniku testu ani `review_complete`; odmowy, digest i role pozostają chronione przez istniejące reguły.
+- B4: błąd `repair_required` kieruje do bieżącego `status`, zamiast bezwarunkowo żądać nowej propozycji. JSON i tekst pokazują zgodne wskazówki; sekwencja CLI obejmuje restart, brak zgody, zgodę, odmowę nieuprawnionego apply, zmianę i ponowną ocenę.
+- B5: zapis rzeczywistego RED/GREEN, regresja całego `tests/test_py01_*.py`, wykrycie mutanta wskazówki; raport i punkt wznowienia bez zmiany historycznego PY-02. To weryfikacja poprawki, nie odbiór całego PY-P1 ani pomiar zadowolenia/czasu U.
+
+**Decyzja agenta B-DA01:** korzystać z wyliczonych statusów propozycji, nie tworzyć drugiego zestawu reguł zgody ani nowego schematu; zachować ostrożność przy kilku propozycjach i braku wiedzy o znaczeniu ich treści. Szczegóły wyniku poniżej.
+
+**Wynik B1–B5, 2026-11-07:** wykonane technicznie. Wyliczony status propozycji służy także wskazówce przy `invalid`; pojedyncza aktualna propozycja kieruje do U/decide lub U/apply z ID, kilka pokazuje uporządkowany wybór. Odrzucone, stare, zastosowane i obce propozycje nie są kandydatami. `repair_required` kieruje do aktualnego statusu. Nie zmieniono funkcji transition, magazynu, schematu, modelu v0.7 ani historycznych dowodów PY-02. Stara para pozostaje invalid; zmiana tworzy parę suspect wymagającą oceny. Brak automatycznego wykonania komendy lub ponownej zgody.
+
+- **RED:** przed edycją produkcyjnego kodu: `pytest -q tests/test_py01_rules.py tests/test_py01_cli.py` → **7 FAIL / 45 PASS**. Błędy dotyczą wskazówek pending/approved, wyboru wielu propozycji, sekwencji CLI i komunikatu repair_required. Przypadki graniczne chroniące istniejące zachowanie były już zielone; nie przedstawiamy ich jako nowych czerwonych testów.
+- **GREEN:** ten sam zestaw po korekcie → **52 PASS**. Pełne polecenie: `.venv/bin/python -m pytest -q tests/test_py01_rules.py tests/test_py01_cli.py tests/test_py01_store.py tests/test_py01_sensitivity.py docs/preparations/py02/test_bootstrap.py` → **79 PASS (77 prototypu + 2 adaptera)**, 5,67 s. Zawiera trzy izolowane mutanty, w tym nowy `approved_guidance`: usunięcie approved z kandydatów wywołuje oczekiwany AssertionError w teście właściwej wskazówki.
+- **Dowody:** trzy małe logi lokalne `artifacts/py-p1-b/{red,green,regression}.log`, bez nowych plików śledzonych lub kopiowania danych produktu. SHA-256 ocenionego core.py: `d38860d5c59b476c2403dbc899a40c9f99491faf6f1f4b20bf0aad80c733c0af`; CLI: `60c193e43ea23ec1eb760a437f2ec2f81bdd6da471f5c0aecd7fac96cf754248`. Testy i kontrakt w tym samym przyroście Git pozwalają odtworzyć sprawdzenia.
+- **Niezależny R:** osobny przebieg `next_action_review`, bez historii tworzenia i bez edycji, nie znalazł ustaleń blokujących ani istotnych B1–B4. Odtworzył **77 PASS / 5,71 s** czterech test_py01_*.py, w tym mutant; sprawdził logi RED/GREEN. Dodatkowo sprawdził zgodę przed oceną invalid (kolejność źródłowego PY-02), starą pending i propozycję dotyczącą R. Wskazane doprecyzowanie liczby 79 wobec 77 uwzględniono powyżej. Raport końcowy i STAN dopisał prowadzący po recenzji; nie jest to odbiór U.
+- **Kontrola dokumentacyjna:** katalog 647/647, osiem autosprawdzeń, zero błędów; `git diff --check` poprawny. Nie uruchamiano kampanii TLC ani pełnego PY-P1. Limit 60 min nie został przekroczony; aktywny czas U i oszczędność nie były mierzone.
 
 ## Historyczny cel techniczny i program E0–E5
 

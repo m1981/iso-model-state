@@ -1,4 +1,4 @@
-"""Dwa izolowane mutanty: produkcyjne źródła pozostają niezmienione."""
+"""Izolowane mutanty: produkcyjne źródła pozostają niezmienione."""
 import os
 from pathlib import Path
 import shutil
@@ -10,7 +10,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 
 
-@pytest.mark.parametrize('mutation', ['endpoint_versions', 'receipt'])
+@pytest.mark.parametrize('mutation', ['endpoint_versions', 'receipt', 'approved_guidance'])
 def test_checks_detect_removed_guard(tmp_path, mutation):
     package = tmp_path / 'src' / 'isowork'
     shutil.copytree(ROOT / 'src' / 'isowork', package, ignore=shutil.ignore_patterns('__pycache__'))
@@ -21,6 +21,14 @@ def test_checks_detect_removed_guard(tmp_path, mutation):
         test = 'tests/test_py01_rules.py::test_stale_assessment_checks_each_endpoint'
         evidence = 'DID NOT RAISE'
         count = '2 failed'
+    elif mutation == 'approved_guidance':
+        path = package / 'core.py'
+        before = "p['status'] in ('pending', 'approved')"
+        after = "p['status'] in ('pending',)"
+        test = ('tests/test_py01_rules.py::'
+                'test_invalid_link_points_to_existing_proposal_without_duplicate_consent[approved-apply]')
+        evidence = 'AssertionError'
+        count = '1 failed'
     else:
         path = package / 'store.py'
         before = "connection.execute('INSERT INTO receipts VALUES (?, ?, ?)',\n                                   (command['command_id'], request_digest, canonical(response)))"
